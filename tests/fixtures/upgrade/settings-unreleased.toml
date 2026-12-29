@@ -1,0 +1,150 @@
+# Every setting an unreleased version of 2026-12-18 had (45ef67d), with made-up values.
+access_log_reads = true
+access_point_pattern = "{owner}-{point}"
+account_regional_names = false
+aws_console_domain = "console.aws.amazon.com"
+backup_cents_per_gb_month = 5
+backup_role_arn = ""
+backup_role_name = "tidewater-buckets-backup"
+backup_vault = "tidewater-buckets"
+change_roles = []
+check_time = "04:15"   # after the backup
+connect_template_url = "https://example-bucket.s3.us-east-1.amazonaws.com/connect-s3.yaml"   # of a later version
+console_start = ["tidewater-console", "start"]
+console_url = ""
+cors_any_origin = false
+cors_max_age_seconds = 3600
+cost_tags = ["Owner"]
+default_environment = ""
+default_retention = ""
+default_sensitivity = ""
+default_storage = "smart"
+directory_refresh_hours = 24
+endpoint_url = ""
+environments = ["dev", "prod"]
+event_accounts = []
+express_cents_per_hundred_gb = 1100
+files_role = ""
+files_role_name = "tidewater-s3-files"
+forgotten_after_days = 90
+grant_accounts = []
+group_grants = false
+home_lead = false
+identity_center_region = ""
+identity_store_id = ""
+inventory_prefix = "inventory"
+kms_alias = "alias/tidewater-buckets"
+kms_everywhere = false
+kms_sensitivities = ["confidential", "restricted"]
+log_bucket_pattern = "s3-access-logs-{account}-{region}"
+log_retention_days = 365
+managed_by = "tidewater-buckets"
+max_retention_days = 3650
+menu_label = "Archive"
+min_retention_days = 1
+monthly_budget_dollars = 25
+name_pattern = "{scope}-{environment}-{region_short}-{code}"
+naming_file = ""
+old_version_days = 45
+org_accounts_from = "settings"
+org_refresh_hours = 24
+org_role_arn = ""
+org_role_name = "tidewater-buckets-org-read"
+org_trusted = []
+overview_d = true
+overview_needs_you = true   # of a later version
+owner_directory = ""
+owners_from_buckets = true
+plugin_id = "buckets"
+regions = ["eu-west-1", "us-east-1"]
+replication_accounts = []
+replication_role_arn = ""
+replication_role_name = "tidewater-s3-replication"
+replication_transfer_cents_per_gb = 2
+request_metrics_cents_per_month = 480
+request_metrics_offer = true
+required_tags = ["Owner"]
+reserved_names = ["example-taken"]
+role_arn = ""
+role_name = "tidewater-buckets"
+role_trusted = []
+runner_user_name = "tidewater-s3-runner"
+sample = false
+scan_buckets = []
+scan_cents_per_gb = 9
+scan_deny_threats = false
+sensitivities = ["public", "internal", "confidential", "restricted"]
+serve_host = "127.0.0.1"
+serve_port = 21999
+serve_url = ""
+share_link_max_hours = 168
+size_limit_gb = 200
+size_warn_percent = 75
+stale_check_hours = 40
+state_dir = "/nonexistent/example-state"
+stats_refresh_hours = 1
+storage_lens_prefix = "storage-lens"
+storage_lens_report = true
+tables_cents_per_hundred_gb_month = 265
+tables_noncurrent_days = 10
+tables_storage_class = "standard"
+tables_unreferenced_days = 3
+tag_rules_file = ""
+tag_suggestions = ["project", "env", "owner", "cost-center"]
+tiering_archive_days = 90
+tiering_deep_days = 180
+tip_growth_percent = 20
+tip_min_saving_cents = 100
+token_file = "/nonexistent/example.token"
+unfinished_upload_days = 5
+website_cents_per_hundred_gb = 850
+website_cents_per_million_requests = 100
+website_price_class = "PriceClass_200"
+website_sensitivities = [   # who may be served
+  "public",
+  "internal",
+]
+website_wait_minutes = 35
+
+[access_log_buckets]
+"eu-west-1" = "example-logs-euw1"
+
+[exposure_weights]
+"public_blocked" = 40
+"own_account" = 25
+"tls_only" = 20
+"encrypted" = 15
+
+[extra_tags]
+"Team" = "Data and reports"
+
+[group_roles]
+
+[kms_keys]
+"eu-west-1" = "arn:aws:kms:eu-west-1:111122223333:alias/example-key"
+
+[layouts]
+"lake" = ["landing=30", "raw"]
+
+[network_default]
+
+[org_accounts]
+
+[owner_groups]
+"sales" = "Sales team"
+
+[owner_people]
+"ana-ruiz" = "Ana Ruíz"
+
+[retention_presets]
+"short" = 30
+"long" = 400
+
+[size_limits]
+"example-project" = 50
+
+[transition_presets]
+"ia" = "STANDARD_IA:30"
+"instant" = "GLACIER_IR:60"
+"archive" = "GLACIER:90"
+"deep" = "DEEP_ARCHIVE:180"

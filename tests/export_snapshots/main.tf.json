@@ -1,0 +1,174 @@
+{
+  "//": "Excludes objects and retention already set on objects. Review before import.",
+  "import": [
+    {
+      "id": "example-project",
+      "to": "aws_s3_bucket.this"
+    },
+    {
+      "id": "example-project",
+      "to": "aws_s3_bucket_public_access_block.this"
+    },
+    {
+      "id": "example-project",
+      "to": "aws_s3_bucket_ownership_controls.this"
+    },
+    {
+      "id": "example-project",
+      "to": "aws_s3_bucket_versioning.this"
+    },
+    {
+      "id": "example-project",
+      "to": "aws_s3_bucket_server_side_encryption_configuration.this"
+    },
+    {
+      "id": "example-project",
+      "to": "aws_s3_bucket_policy.this"
+    },
+    {
+      "id": "example-project",
+      "to": "aws_s3_bucket_lifecycle_configuration.this"
+    }
+  ],
+  "provider": {
+    "aws": {
+      "region": "us-east-1"
+    }
+  },
+  "resource": {
+    "aws_s3_bucket": {
+      "this": {
+        "bucket": "example-project",
+        "lifecycle": {
+          "prevent_destroy": true
+        },
+        "tags": {
+          "DataSensitivity": "internal",
+          "Environment": "dev",
+          "Folders": "incoming=7",
+          "ManagedBy": "tidewater-s3",
+          "Owner": "sales",
+          "Purpose": "exports",
+          "RetentionDays": "90"
+        }
+      }
+    },
+    "aws_s3_bucket_lifecycle_configuration": {
+      "this": {
+        "bucket": "example-project",
+        "rule": [
+          {
+            "expiration": [
+              {
+                "days": 90
+              }
+            ],
+            "filter": [
+              {
+                "prefix": ""
+              }
+            ],
+            "id": "expire-objects",
+            "status": "Enabled"
+          },
+          {
+            "expiration": [
+              {
+                "expired_object_delete_marker": true
+              }
+            ],
+            "filter": [
+              {
+                "prefix": ""
+              }
+            ],
+            "id": "expire-old-versions",
+            "noncurrent_version_expiration": [
+              {
+                "noncurrent_days": 7
+              }
+            ],
+            "status": "Enabled"
+          },
+          {
+            "abort_incomplete_multipart_upload": [
+              {
+                "days_after_initiation": 7
+              }
+            ],
+            "filter": [
+              {
+                "prefix": ""
+              }
+            ],
+            "id": "abort-unfinished-uploads",
+            "status": "Enabled"
+          },
+          {
+            "expiration": [
+              {
+                "days": 7
+              }
+            ],
+            "filter": [
+              {
+                "prefix": "incoming/"
+              }
+            ],
+            "id": "expire-folder:incoming/",
+            "status": "Enabled"
+          }
+        ]
+      }
+    },
+    "aws_s3_bucket_ownership_controls": {
+      "this": {
+        "bucket": "example-project",
+        "rule": [
+          {
+            "object_ownership": "BucketOwnerEnforced"
+          }
+        ]
+      }
+    },
+    "aws_s3_bucket_policy": {
+      "this": {
+        "bucket": "example-project",
+        "policy": "{\"Statement\": [{\"Action\": \"s3:*\", \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\"}}, \"Effect\": \"Deny\", \"Principal\": \"*\", \"Resource\": [\"arn:aws:s3:::example-project\", \"arn:aws:s3:::example-project/*\"], \"Sid\": \"DenyWithoutTLS\"}, {\"Action\": \"s3:*\", \"Condition\": {\"NumericLessThan\": {\"s3:TlsVersion\": \"1.2\"}}, \"Effect\": \"Deny\", \"Principal\": \"*\", \"Resource\": [\"arn:aws:s3:::example-project\", \"arn:aws:s3:::example-project/*\"], \"Sid\": \"DenyTLSBelow12\"}], \"Version\": \"2012-10-17\"}"
+      }
+    },
+    "aws_s3_bucket_public_access_block": {
+      "this": {
+        "block_public_acls": true,
+        "block_public_policy": true,
+        "bucket": "example-project",
+        "ignore_public_acls": true,
+        "restrict_public_buckets": true
+      }
+    },
+    "aws_s3_bucket_server_side_encryption_configuration": {
+      "this": {
+        "bucket": "example-project",
+        "rule": [
+          {
+            "apply_server_side_encryption_by_default": [
+              {
+                "sse_algorithm": "AES256"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "aws_s3_bucket_versioning": {
+      "this": {
+        "bucket": "example-project",
+        "versioning_configuration": [
+          {
+            "status": "Enabled"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 cors --json",
+  "description": "With no choice: the bucket's CORS rules. With read, upload, read-upload or off: a plan, and with --apply what was made.",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "cors_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        },
+        "words": {
+          "type": "string"
+        },
+        "warning": {
+          "type": "string"
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "bucket",
+        "region",
+        "cors_rules",
+        "words",
+        "warning",
+        "risks"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$ref": "../common.json#/$defs/planned"
+    }
+  ]
+}

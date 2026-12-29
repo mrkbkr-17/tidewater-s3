@@ -1,0 +1,14 @@
+{
+  "id": "s3-sample",
+  "serve": ["-m", "tidewater_s3.cli", "serve", "--sample", "--open", "--port", "{port}"],
+  "width": 800,
+  "height": 552,
+  "shots": [
+    {"name": "your-buckets", "path": "/p/s3-sample/s3-sample-overview", "from": "main >> text=/^Total size$/i", "above": 30},
+    {"name": "who-can-open-it", "path": "/p/s3-sample/s3-sample?open=ledger-prod-use1-f2a8", "steps": [{"click": "Access"}],
+     "from": "[role=dialog] >> text=/^Who has access$/", "above": 14},
+    {"name": "new-bucket", "path": "/p/s3-sample/s3-sample",
+     "steps": [{"click": "New bucket"}, {"pick": "Project", "with": "crm"}, {"search": "Owner", "with": "Ana Ruiz (ana.ruiz)"}, {"click": "prod"}],
+     "from": "[role=dialog] >> text=/^Bucket name$/"}
+  ]
+}

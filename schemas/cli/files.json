@@ -1,0 +1,815 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 files --json",
+  "description": "One page of a folder.",
+  "type": "object",
+  "properties": {
+    "bucket": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "prefix": {
+      "type": "string"
+    },
+    "up": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "versions": {
+      "type": "boolean"
+    },
+    "next": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "count": {
+      "type": "integer"
+    },
+    "searched": {
+      "type": "boolean"
+    },
+    "example": {
+      "type": "boolean"
+    },
+    "folders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "kind": {
+            "const": "folder"
+          }
+        },
+        "required": [
+          "name",
+          "key",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "kind": {
+            "const": "file"
+          },
+          "size": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "storage_class": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "archive": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Null for a file that can be read at once. Not told for Intelligent-Tiering files in an archive tier.",
+            "properties": {
+              "state": {
+                "enum": [
+                  "archived",
+                  "restoring",
+                  "restored"
+                ]
+              },
+              "until": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "state",
+              "until"
+            ],
+            "additionalProperties": false
+          },
+          "modified": {
+            "type": "string"
+          },
+          "deleted": {
+            "type": "boolean"
+          },
+          "version_count": {
+            "type": "integer"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "version_id": {
+                  "type": "string"
+                },
+                "latest": {
+                  "type": "boolean"
+                },
+                "deleted": {
+                  "type": "boolean"
+                },
+                "size": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "storage_class": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "archive": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "Null for a file that can be read at once. Not told for Intelligent-Tiering files in an archive tier.",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "archived",
+                        "restoring",
+                        "restored"
+                      ]
+                    },
+                    "until": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "until"
+                  ],
+                  "additionalProperties": false
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "metadata": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "With --metadata: content type, content encoding, cache control and user metadata S3 keeps for this file or version; null for a delete marker or when it could not be read.",
+                  "properties": {
+                    "content_type": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "content_encoding": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "cache_control": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "user_metadata": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "content_type",
+                    "content_encoding",
+                    "cache_control",
+                    "user_metadata"
+                  ],
+                  "additionalProperties": false
+                },
+                "s3_checksum": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "With --checksums: the checksum S3 keeps for this file or version, as S3 writes it (base64; -N at its end when it is of N parts); its fields are null when S3 keeps none. Null for a delete marker or when it could not be read.",
+                  "properties": {
+                    "algorithm": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "S3's name for it, such as SHA256, CRC32 or CRC64NVME."
+                    },
+                    "value": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "of": {
+                      "enum": [
+                        "whole",
+                        "parts",
+                        null
+                      ],
+                      "description": "Of the whole file, or worked out from the checksums of the parts it was sent in."
+                    }
+                  },
+                  "required": [
+                    "algorithm",
+                    "value",
+                    "of"
+                  ],
+                  "additionalProperties": false
+                },
+                "tags": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "With --tag: the tags S3 keeps for this file or version; null for a delete marker or when they could not be read.",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "replication": {
+                  "enum": [
+                    "completed",
+                    "pending",
+                    "failed",
+                    "copy",
+                    "none",
+                    "other",
+                    "not-read",
+                    null
+                  ],
+                  "description": "With --replication: whether S3 copied this file or version to another bucket; null for a delete marker."
+                },
+                "replication_late": {
+                  "type": "boolean",
+                  "description": "With --replication, only for a pending one: whether it was written more than 24 hours ago."
+                },
+                "encrypted_with": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "With --encryption: how this file or version is encrypted; null for a delete marker. A file encrypted with its uploader's key (customer-key) has it with --metadata, --object-lock or --replication too.",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "s3",
+                        "kms",
+                        "kms-dual-layer",
+                        "customer-key",
+                        "none",
+                        "other",
+                        "not-read"
+                      ]
+                    },
+                    "kms_key": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bucket_key": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "kms_key",
+                    "bucket_key"
+                  ],
+                  "additionalProperties": false
+                },
+                "object_lock": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "mode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "retain_until": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "legal_hold": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "retain_until",
+                    "legal_hold"
+                  ],
+                  "additionalProperties": false
+                },
+                "other_owner": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "Only when acls_on is true: whether the file belongs to another account, which this bucket's account cannot open. Null when not known, and for a delete marker."
+                },
+                "acl": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "description": "With --acl: this file's or version's own ACL, the grants to others than its owner; null for a delete marker, when it could not be read, and where ACLs are off for the bucket. An account is named by the start of its canonical ID only.",
+                  "properties": {
+                    "grants": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "who": {
+                            "type": "string"
+                          },
+                          "can": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "public": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "who",
+                          "can",
+                          "public"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "public": {
+                      "type": "boolean",
+                      "description": "A grant lets anyone in, or anyone with an AWS account. acl_view.blocked says whether the bucket's Block Public Access stops it."
+                    }
+                  },
+                  "required": [
+                    "grants",
+                    "public"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version_id",
+                "latest",
+                "deleted",
+                "size",
+                "storage_class",
+                "archive",
+                "modified"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "metadata": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "With --metadata: content type, content encoding, cache control and user metadata S3 keeps for this file or version; null for a delete marker or when it could not be read.",
+            "properties": {
+              "content_type": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "content_encoding": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cache_control": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "user_metadata": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "content_type",
+              "content_encoding",
+              "cache_control",
+              "user_metadata"
+            ],
+            "additionalProperties": false
+          },
+          "s3_checksum": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "With --checksums: the checksum S3 keeps for this file or version, as S3 writes it (base64; -N at its end when it is of N parts); its fields are null when S3 keeps none. Null for a delete marker or when it could not be read.",
+            "properties": {
+              "algorithm": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "S3's name for it, such as SHA256, CRC32 or CRC64NVME."
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "of": {
+                "enum": [
+                  "whole",
+                  "parts",
+                  null
+                ],
+                "description": "Of the whole file, or worked out from the checksums of the parts it was sent in."
+              }
+            },
+            "required": [
+              "algorithm",
+              "value",
+              "of"
+            ],
+            "additionalProperties": false
+          },
+          "tags": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "With --tag: the tags S3 keeps for this file or version; null for a delete marker or when they could not be read.",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "replication": {
+            "enum": [
+              "completed",
+              "pending",
+              "failed",
+              "copy",
+              "none",
+              "other",
+              "not-read",
+              null
+            ],
+            "description": "With --replication: whether S3 copied this file or version to another bucket; null for a delete marker."
+          },
+          "replication_late": {
+            "type": "boolean",
+            "description": "With --replication, only for a pending one: whether it was written more than 24 hours ago."
+          },
+          "encrypted_with": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "With --encryption: how this file or version is encrypted; null for a delete marker. A file encrypted with its uploader's key (customer-key) has it with --metadata, --object-lock or --replication too.",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "s3",
+                  "kms",
+                  "kms-dual-layer",
+                  "customer-key",
+                  "none",
+                  "other",
+                  "not-read"
+                ]
+              },
+              "kms_key": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "bucket_key": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "kms_key",
+              "bucket_key"
+            ],
+            "additionalProperties": false
+          },
+          "object_lock": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "mode": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "retain_until": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "legal_hold": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "mode",
+              "retain_until",
+              "legal_hold"
+            ],
+            "additionalProperties": false
+          },
+          "other_owner": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Only when acls_on is true: whether the file belongs to another account, which this bucket's account cannot open. Null when not known, and for a delete marker."
+          },
+          "acl": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "With --acl: this file's or version's own ACL, the grants to others than its owner; null for a delete marker, when it could not be read, and where ACLs are off for the bucket. An account is named by the start of its canonical ID only.",
+            "properties": {
+              "grants": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "who": {
+                      "type": "string"
+                    },
+                    "can": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "public": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "who",
+                    "can",
+                    "public"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "public": {
+                "type": "boolean",
+                "description": "A grant lets anyone in, or anyone with an AWS account. acl_view.blocked says whether the bucket's Block Public Access stops it."
+              }
+            },
+            "required": [
+              "grants",
+              "public"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "key",
+          "kind",
+          "size",
+          "storage_class",
+          "archive",
+          "modified"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "agreed_to_pay": {
+      "type": "boolean",
+      "description": "--agree-to-pay was given for another account's bucket."
+    },
+    "requester_pays": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "The bucket is Requester Pays. With agreed_to_pay: S3 said it charged your account. Null when it could not be read."
+    },
+    "folder_marker": {
+      "description": "The file that has the folder's own name, such as the empty one the S3 console makes to show a folder; null when there is none, on later pages, and in a search. Not in files or count.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/properties/files/items"
+        }
+      ]
+    },
+    "acls_on": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Whether ACLs are on for the bucket, so that files can belong to other accounts. Null when it could not be read, and for another account's bucket."
+    },
+    "only_deleted": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Told when a listing without versions shows no file and no folder: true when S3 still keeps old versions or delete markers of files deleted from here, false when it keeps nothing. Null when something is listed, with --versions, in a search, on a later page, for another account's bucket, or when it could not be read."
+    },
+    "mixed_owners": {
+      "type": "boolean",
+      "description": "Only when acls_on is true: the files of this page have more than one owner, and which is the bucket's account could not be read."
+    },
+    "tag_filter": {
+      "type": "object",
+      "description": "With --tag: what was asked for and what was looked at on this page. not_read: files whose tags the sign-in may not read, so they may match too.",
+      "properties": {
+        "asked": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "looked_at": {
+          "type": "integer"
+        },
+        "matched": {
+          "type": "integer"
+        },
+        "no_tags": {
+          "type": "integer"
+        },
+        "not_read": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gone": {
+          "type": "integer"
+        },
+        "folders_left_out": {
+          "type": "integer"
+        },
+        "near": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "asked",
+        "looked_at",
+        "matched",
+        "no_tags",
+        "not_read",
+        "gone",
+        "folders_left_out",
+        "near"
+      ],
+      "additionalProperties": false
+    },
+    "acl_view": {
+      "type": "object",
+      "description": "With --acl: what was looked at on this page. read: false where ACLs are off for the bucket, so none was asked for. shared: files with a grant to anyone but their owner. open_to_anyone: files with an ACL of their own (of any version, with --versions) that lets anyone in. blocked: whether the bucket's Block Public Access ignores public ACLs; null when no file is open, when it could not be read, and for another account's bucket. not_read: files whose ACL the sign-in may not read, which may be open too. gone: files deleted while this ran.",
+      "properties": {
+        "read": {
+          "type": "boolean"
+        },
+        "looked_at": {
+          "type": "integer"
+        },
+        "shared": {
+          "type": "integer"
+        },
+        "open_to_anyone": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocked": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "not_read": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gone": {
+          "type": "integer"
+        },
+        "folders_left_out": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "read",
+        "looked_at",
+        "shared",
+        "open_to_anyone",
+        "blocked",
+        "not_read",
+        "gone",
+        "folders_left_out"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "bucket",
+    "region",
+    "prefix",
+    "up",
+    "versions",
+    "next",
+    "count",
+    "searched",
+    "example",
+    "folders",
+    "files",
+    "agreed_to_pay",
+    "requester_pays",
+    "folder_marker",
+    "acls_on",
+    "only_deleted"
+  ],
+  "additionalProperties": false
+}

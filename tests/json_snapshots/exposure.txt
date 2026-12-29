@@ -1,0 +1,40 @@
+# tw-s3 exposure --json
+(document): object
+.as_of: text
+.known: whole number
+.line: text
+.lowers: list
+.lowers[]: object
+.lowers[].action: text
+.lowers[].buckets: list
+.lowers[].buckets[]: text
+.lowers[].key: text
+.lowers[].label: text
+.lowers[].points: number
+.rows: list
+.rows[]: object
+.rows[].bucket: text
+.rows[].checks: list
+.rows[].checks[]: object
+.rows[].checks[].key: text
+.rows[].checks[].label: text
+.rows[].checks[].line: text
+.rows[].checks[].ok: true/false
+.rows[].lowers: list
+.rows[].lowers[]: object
+.rows[].lowers[].action: text
+.rows[].lowers[].key: text
+.rows[].lowers[].label: text
+.rows[].lowers[].line: text
+.rows[].lowers[].points: whole number
+.rows[].score: whole number
+.segments: whole number
+.tone: text
+.unit: text
+.unknown: list
+.value: whole number
+.weights: object
+.weights.*: whole number
+
+# allowed by the schema file, not in these outputs
+.unknown[]

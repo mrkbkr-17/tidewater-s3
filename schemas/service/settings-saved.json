@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PUT /v1/settings",
+  "description": "The settings after a save, and what happened.",
+  "type": "object",
+  "properties": {
+    "values": {
+      "description": "Each setting on the console's page, by key; group_role_ keys are one for each group.",
+      "type": "object",
+      "properties": {
+        "owner_directory": {
+          "type": "boolean"
+        },
+        "directory_refresh_hours": {
+          "type": "integer"
+        },
+        "owners_from_buckets": {
+          "type": "boolean"
+        },
+        "owner_people": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "owner_groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "group_grants": {
+          "type": "boolean"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name_pattern": {
+          "type": "string"
+        },
+        "reserved_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "account_regional_names": {
+          "type": "boolean"
+        },
+        "default_environment": {
+          "type": "string"
+        },
+        "default_retention": {
+          "type": "string"
+        },
+        "never_delete": {
+          "type": "boolean"
+        },
+        "default_storage": {
+          "type": "string"
+        },
+        "cost_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kms_everywhere": {
+          "type": "boolean"
+        },
+        "retention_presets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "min_retention_days": {
+          "type": "integer"
+        },
+        "max_retention_days": {
+          "type": "integer"
+        },
+        "old_version_days": {
+          "type": "integer"
+        },
+        "unfinished_upload_days": {
+          "type": "integer"
+        },
+        "layouts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "check_time": {
+          "type": "string"
+        },
+        "stale_check_hours": {
+          "type": "integer"
+        },
+        "home_lead": {
+          "type": "boolean"
+        },
+        "menu_label": {
+          "type": "string"
+        },
+        "request_metrics_offer": {
+          "type": "boolean"
+        },
+        "request_metrics_cents_per_month": {
+          "type": "integer"
+        },
+        "stats_refresh_hours": {
+          "type": "integer"
+        },
+        "size_limit_gb": {
+          "type": "integer"
+        },
+        "size_warn_percent": {
+          "type": "integer"
+        },
+        "tip_min_saving_cents": {
+          "type": "integer"
+        },
+        "monthly_budget_dollars": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "owner_directory",
+        "directory_refresh_hours",
+        "owners_from_buckets",
+        "owner_people",
+        "owner_groups",
+        "group_grants",
+        "regions",
+        "name_pattern",
+        "reserved_names",
+        "account_regional_names",
+        "default_environment",
+        "default_retention",
+        "never_delete",
+        "default_storage",
+        "cost_tags",
+        "kms_everywhere",
+        "retention_presets",
+        "min_retention_days",
+        "max_retention_days",
+        "old_version_days",
+        "unfinished_upload_days",
+        "layouts",
+        "check_time",
+        "stale_check_hours",
+        "home_lead",
+        "menu_label",
+        "request_metrics_offer",
+        "request_metrics_cents_per_month",
+        "stats_refresh_hours",
+        "size_limit_gb",
+        "size_warn_percent",
+        "tip_min_saving_cents",
+        "monthly_budget_dollars"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^group_role_": {
+          "type": "string"
+        }
+      }
+    },
+    "base": {
+      "type": "string"
+    },
+    "waiting": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "groups": {
+      "description": "How many Identity Center groups have a sign-in role; left out where that is not known.",
+      "type": "object",
+      "properties": {
+        "matched": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "matched",
+        "total"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/status_line"
+      }
+    },
+    "message": {
+      "type": "string"
+    },
+    "sections": {
+      "description": "The sections and fields of S3's settings, as in /v1/plugin.json but with every Identity Center group and sign-in role: only an admin gets this answer. Draw the page from these.",
+      "$ref": "plugin.json#/properties/settings/properties/sections"
+    }
+  },
+  "required": [
+    "values",
+    "base",
+    "waiting",
+    "status",
+    "message",
+    "sections"
+  ],
+  "additionalProperties": false
+}

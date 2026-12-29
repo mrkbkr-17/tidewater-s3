@@ -1,0 +1,44 @@
+# tw-s3 replicate --json
+(document): object
+.plan: object
+.plan.account_id: text
+.plan.action: text
+.plan.before: object
+.plan.before.destination?: object
+.plan.before.destination.kms_key: text
+.plan.before.destination.region: text
+.plan.before.destination.versioning: text
+.plan.before.replication: null
+.plan.before.tags: object
+.plan.before.tags.*: text
+.plan.bucket: text
+.plan.calls: list
+.plan.calls[]: object
+.plan.calls[].operation: text
+.plan.calls[].parameters: object
+.plan.calls[].purpose: text
+.plan.calls[].service: text
+.plan.checksum: text
+.plan.created_by: text
+.plan.expected: object
+.plan.expected.replication: null or object
+.plan.expected.replication.role: text
+.plan.expected.replication.rules: list
+.plan.kind: text
+.plan.notes: list
+.plan.notes[]: text
+.plan.region: text
+.plan.request: object
+.plan.request.account: text
+.plan.request.deletes: true/false
+.plan.request.destination: text
+.plan.request.existing: true/false
+.plan.request.folder: text
+.plan.request.storage_class: text
+.plan.version: whole number
+.plan_file: null
+.status: text
+
+# allowed by the schema file, not in these outputs
+.plan.calls[].region
+.result

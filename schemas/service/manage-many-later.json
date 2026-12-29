@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PUT /v1/manage-many/later",
+  "description": "The saved choice for buckets made later.",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "enum": [
+        "choose",
+        "manage"
+      ]
+    },
+    "since": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "answers": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "project": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "owner",
+        "project",
+        "environment",
+        "tags"
+      ],
+      "additionalProperties": false
+    },
+    "may": {
+      "type": "boolean"
+    },
+    "why": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "at": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "form": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "form"
+        },
+        "fields": {
+          "$ref": "../pages/form.json#/properties/fields"
+        }
+      },
+      "required": [
+        "kind",
+        "fields"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "mode",
+    "since",
+    "answers",
+    "may",
+    "why",
+    "last",
+    "form"
+  ],
+  "additionalProperties": false
+}

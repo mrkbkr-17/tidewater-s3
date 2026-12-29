@@ -1,0 +1,74 @@
+# tw-s3 cors --json
+(document): object
+.bucket?: text
+.cors_rules?: list
+.cors_rules[]: object
+.cors_rules[].AllowedHeaders: list
+.cors_rules[].AllowedHeaders[]: text
+.cors_rules[].AllowedMethods: list
+.cors_rules[].AllowedMethods[]: text
+.cors_rules[].AllowedOrigins: list
+.cors_rules[].AllowedOrigins[]: text
+.cors_rules[].ExposeHeaders: list
+.cors_rules[].ExposeHeaders[]: text
+.cors_rules[].ID: text
+.cors_rules[].MaxAgeSeconds: whole number
+.plan?: object
+.plan.account_id: text
+.plan.action: text
+.plan.before: object
+.plan.before.cors: list
+.plan.before.cors[]: object
+.plan.before.tags: object
+.plan.before.tags.*: text
+.plan.bucket: text
+.plan.calls: list
+.plan.calls[]: object
+.plan.calls[].operation: text
+.plan.calls[].parameters: object
+.plan.calls[].purpose: text
+.plan.calls[].service: text
+.plan.checksum: text
+.plan.created_by: text
+.plan.expected: object
+.plan.expected.cors: list
+.plan.expected.cors[]: object
+.plan.kind: text
+.plan.notes: list
+.plan.notes[]: text
+.plan.region: text
+.plan.request: object
+.plan.request.origins: list
+.plan.request.origins[]: text
+.plan.request.shape: text
+.plan.version: whole number
+.plan_file?: null
+.region?: text
+.result?: object
+.result.bucket: text
+.result.calls: list
+.result.calls[]: object
+.result.calls[].ok: true/false
+.result.calls[].operation: text
+.result.differences: list
+.result.message: text
+.result.plan_checksum: text
+.result.region: text
+.result.status: text
+.result.undo_file: text
+.risks?: list
+.status?: text
+.warning?: text
+.words?: text
+
+# allowed by the schema file, not in these outputs
+.plan.calls[].region
+.result.calls[].error
+.result.calls[].job_id
+.result.calls[].skipped
+.result.calls[].support
+.result.details
+.result.differences[]
+.result.not_made
+.result.support
+.risks[]

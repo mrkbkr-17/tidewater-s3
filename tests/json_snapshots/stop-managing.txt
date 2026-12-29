@@ -1,0 +1,79 @@
+# tw-s3 stop-managing --json
+(document): object
+.plan: object
+.plan.account_id: text
+.plan.action: text
+.plan.before: object
+.plan.before.encryption: object
+.plan.before.encryption.algorithm: text
+.plan.before.encryption.kms_key: null
+.plan.before.lifecycle: object
+.plan.before.lifecycle.*: object
+.plan.before.logging: object
+.plan.before.logging.bucket: text
+.plan.before.logging.prefix: text
+.plan.before.object_ownership: text
+.plan.before.policy: object
+.plan.before.policy.Statement: list
+.plan.before.policy.Version: text
+.plan.before.public_access_block: object
+.plan.before.public_access_block.BlockPublicAcls: true/false
+.plan.before.public_access_block.BlockPublicPolicy: true/false
+.plan.before.public_access_block.IgnorePublicAcls: true/false
+.plan.before.public_access_block.RestrictPublicBuckets: true/false
+.plan.before.tags: object
+.plan.before.tags.*: text
+.plan.before.versioning: text
+.plan.bucket: text
+.plan.calls: list
+.plan.calls[]: object
+.plan.calls[].operation: text
+.plan.calls[].parameters: object
+.plan.calls[].purpose: text
+.plan.calls[].service: text
+.plan.checksum: text
+.plan.created_by: text
+.plan.expected: object
+.plan.expected.tags: object
+.plan.expected.tags.*: text
+.plan.kind: text
+.plan.notes: list
+.plan.notes[]: text
+.plan.region: text
+.plan.request: object
+.plan.request.environment: text
+.plan.request.folders: list
+.plan.request.owner: text
+.plan.request.project: text
+.plan.request.purpose: text
+.plan.request.region: text
+.plan.request.retention_days: whole number
+.plan.request.scope: text
+.plan.request.sensitivity: text
+.plan.request.transitions: list
+.plan.version: whole number
+.plan_file: null
+.result?: object
+.result.bucket: text
+.result.calls: list
+.result.calls[]: object
+.result.calls[].ok: true/false
+.result.calls[].operation: text
+.result.differences: list
+.result.message: text
+.result.plan_checksum: text
+.result.region: text
+.result.status: text
+.result.undo_file: text
+.status: text
+
+# allowed by the schema file, not in these outputs
+.plan.calls[].region
+.result.calls[].error
+.result.calls[].job_id
+.result.calls[].skipped
+.result.calls[].support
+.result.details
+.result.differences[]
+.result.not_made
+.result.support

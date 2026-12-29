@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/buckets/-/choose/{bucket}",
+  "description": "Why one bucket can't be managed and what to do; after Look again it can say that the bucket can be chosen now.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "detail"
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "tone": {
+      "$ref": "../common.json#/$defs/tone"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/fact"
+      }
+    },
+    "history": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/action"
+      }
+    },
+    "details": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/link"
+      }
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "status",
+    "tone",
+    "facts",
+    "history",
+    "actions",
+    "links"
+  ],
+  "additionalProperties": false
+}

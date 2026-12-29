@@ -1,0 +1,8 @@
+# tw-s3 owners --json
+(document): list
+[]: object
+[].buckets: whole number
+[].kind: text
+[].label: text
+[].value: text
+[].you: true/false

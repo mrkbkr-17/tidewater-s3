@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Runs scripts/check.sh --quick before each save (the full check runs before a release). Turn it on once in a working
+# copy of this repository:
+#   git config core.hooksPath hooks
+exec "$(dirname "$0")/../scripts/check.sh" --quick

@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/user-self-service",
+  "description": "The buckets the signed-in person can use, in the shape of the console's contract (section 5, End user services). Who they are comes only from the signed header.",
+  "type": "object",
+  "properties": {
+    "state": {
+      "enum": [
+        "ready",
+        "reading",
+        "needs_permission",
+        "failed"
+      ]
+    },
+    "as_of": {
+      "type": "string"
+    },
+    "stale": {
+      "type": "boolean"
+    },
+    "refreshing": {
+      "description": "There, and true, only while AWS is being read anew: this is the list from before. Ask again in a few seconds.",
+      "const": true
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "account": {
+      "type": "string"
+    },
+    "kinds": {
+      "description": "Every kind this tool looks for, also when rows is empty.",
+      "type": "array",
+      "items": {
+        "enum": [
+          "bucket"
+        ]
+      }
+    },
+    "unmatched_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "bucket"
+            ]
+          },
+          "sure": {
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "read",
+              "read_write",
+              "admin"
+            ]
+          },
+          "small_print": {
+            "type": "string"
+          },
+          "comes_from": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "how": {
+                  "enum": [
+                    "name",
+                    "group",
+                    "account"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "how"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "owner": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "you": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "you"
+            ],
+            "additionalProperties": false
+          },
+          "can": {
+            "type": "string"
+          },
+          "cant": {
+            "type": "string"
+          },
+          "why_not_sure": {
+            "type": "string"
+          },
+          "if_it_opens": {
+            "type": "string"
+          },
+          "good_to_know": {
+            "type": "string"
+          },
+          "technical": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "open": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "kind",
+          "sure",
+          "comes_from",
+          "technical",
+          "open"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "state",
+    "stale",
+    "complete",
+    "kinds",
+    "unmatched_groups",
+    "rows"
+  ],
+  "additionalProperties": false
+}

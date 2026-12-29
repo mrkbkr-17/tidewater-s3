@@ -1,0 +1,23 @@
+# tw-s3 access --json
+(document): object
+.bucket: text
+.console_url: text
+.copies: list
+.copies[]: object
+.copies[].details: text
+.copies[].key: text
+.copies[].label: text
+.copies[].value: text
+.link: object
+.link.details: text
+.link.key: text
+.link.label: text
+.link.url: text
+.notes: list
+.notes[]: object
+.notes[].details: text
+.notes[].key: text
+.notes[].label: text
+.notes[].value: text
+.region: text
+.sample: true/false

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 reads --json",
+  "description": "Buckets no one has read lately (counts and dates only).",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "line": {
+      "type": "string"
+    },
+    "gb": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "dollars": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "after_days": {
+      "type": "integer"
+    },
+    "as_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "forgotten": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "covered": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "line": {
+            "type": "string"
+          },
+          "last_read": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "logged_since": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gb": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "dollars": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "bucket",
+          "state",
+          "days",
+          "covered",
+          "line",
+          "last_read",
+          "logged_since",
+          "gb",
+          "dollars"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string",
+            "description": "Why, in plain words with what to do next; error is AWS's own code, for scripts."
+          },
+          "details": {
+            "$ref": "../common.json#/$defs/support_details"
+          },
+          "support": {
+            "$ref": "../common.json#/$defs/support"
+          }
+        },
+        "required": [
+          "bucket",
+          "region",
+          "error",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "value",
+    "unit",
+    "line",
+    "gb",
+    "dollars",
+    "after_days",
+    "as_of",
+    "forgotten",
+    "rows",
+    "errors"
+  ],
+  "additionalProperties": false
+}

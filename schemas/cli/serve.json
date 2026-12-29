@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 serve --json",
+  "description": "Written once when the service starts.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "const": "serving"
+    },
+    "url": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "sample": {
+      "type": "boolean"
+    },
+    "plugin_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "url",
+    "version",
+    "open",
+    "sample",
+    "plugin_id"
+  ],
+  "additionalProperties": false
+}

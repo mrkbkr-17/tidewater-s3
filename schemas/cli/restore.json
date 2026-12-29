@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 restore --json",
+  "description": "An older version made the newest. With --deleted: how many files of an undo note were brought back, and each one that was not.",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "from_version": {
+          "type": "string"
+        },
+        "status": {
+          "const": "restored"
+        },
+        "version_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bytes": {
+          "type": "integer"
+        },
+        "parts": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "example": {
+          "type": "boolean"
+        },
+        "replaced_without_id": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "bucket",
+        "key",
+        "from_version",
+        "status",
+        "version_id",
+        "bytes",
+        "parts",
+        "replaced_without_id",
+        "notes",
+        "example"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "folder": {
+          "type": "string"
+        },
+        "undo_note": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "restored",
+            "partly",
+            "not-restored"
+          ]
+        },
+        "file_count": {
+          "type": "integer"
+        },
+        "restored_count": {
+          "type": "integer"
+        },
+        "there_count": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "not_sent": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stopped": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "carry_on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "example": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "bucket",
+        "folder",
+        "undo_note",
+        "status",
+        "file_count",
+        "restored_count",
+        "there_count",
+        "failed",
+        "not_sent",
+        "notes",
+        "stopped",
+        "carry_on",
+        "example"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

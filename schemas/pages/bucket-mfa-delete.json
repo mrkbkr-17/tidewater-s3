@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/buckets/{bucket}/mfa-delete",
+  "description": "How to turn off MFA delete. For a bucket that does not have it on: the bucket's page.",
+  "anyOf": [
+    {
+      "$ref": "../common.json#/$defs/aws_steps_page"
+    },
+    {
+      "$ref": "bucket.json"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/needs",
+  "description": "Items for Home's Needs you feed: one action, or 2 to 4 choices.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "description": "The key of one of the kinds in the manifest's needs_you.",
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "action": {
+            "$ref": "../common.json#/$defs/action"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "../common.json#/$defs/needs_choice"
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "button": {
+            "description": "The words of its button on Home, at most 40 characters: what the card it opens lets you do.",
+            "type": "string"
+          },
+          "tone": {
+            "description": "broken: it does not work now. attention: all else.",
+            "enum": [
+              "broken",
+              "attention"
+            ]
+          },
+          "since": {
+            "description": "Since when it is so, in UTC. Left out when that is not known.",
+            "type": "string"
+          },
+          "since_or_before": {
+            "description": "true: that is when it was first seen, so say or before.",
+            "type": "boolean"
+          },
+          "own_words": {
+            "type": "boolean"
+          },
+          "snooze": {
+            "type": "boolean"
+          },
+          "undo": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "why",
+          "own_words",
+          "snooze"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "action"
+            ]
+          },
+          {
+            "required": [
+              "choices"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "additionalProperties": false
+}

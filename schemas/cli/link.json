@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 link --json",
+  "description": "A share link.",
+  "type": "object",
+  "properties": {
+    "bucket": {
+      "type": "string"
+    },
+    "key": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "hours": {
+      "type": "number"
+    },
+    "ends": {
+      "type": "string"
+    },
+    "works_until": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "example": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "bucket",
+    "key",
+    "url",
+    "hours",
+    "ends",
+    "works_until",
+    "notes",
+    "example"
+  ],
+  "additionalProperties": false
+}

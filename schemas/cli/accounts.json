@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 accounts --json",
+  "description": "The accounts All accounts covers.",
+  "type": "object",
+  "properties": {
+    "source": {
+      "enum": [
+        "settings",
+        "organizations"
+      ]
+    },
+    "read_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "problem": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "organization_accounts": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "accounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "enum": [
+              "settings",
+              "organizations",
+              "both"
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "id",
+          "from"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "left_out": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "words": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "id",
+          "name",
+          "state",
+          "words"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "source",
+    "read_at",
+    "problem",
+    "organization_accounts",
+    "accounts",
+    "left_out"
+  ],
+  "additionalProperties": false
+}

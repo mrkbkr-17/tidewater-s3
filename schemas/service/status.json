@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/status",
+  "description": "The Now box line.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "tone": {
+      "$ref": "../common.json#/$defs/tone"
+    },
+    "line": {
+      "type": "string"
+    },
+    "numbers": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "setup_step": {
+      "description": "Only while AWS is not connected: the id of the tool's setup step that connects it.",
+      "const": "aws-connect"
+    },
+    "off_for_now": {
+      "description": "Only while S3 is off for now: the console leads to Connect again.",
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "tone",
+    "line",
+    "numbers"
+  ],
+  "additionalProperties": false
+}

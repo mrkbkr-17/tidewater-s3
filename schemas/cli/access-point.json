@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 access-point --json",
+  "description": "With list: the bucket's access points. With add or remove: a plan.",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "access_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "network": {
+                "type": "string"
+              },
+              "vpc": {
+                "type": "string"
+              },
+              "managed": {
+                "type": "boolean"
+              },
+              "status": {
+                "enum": [
+                  "ok",
+                  "changed",
+                  "by hand",
+                  "not read"
+                ]
+              },
+              "problems": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "folder": {
+                "type": "string"
+              },
+              "mode": {
+                "type": "string"
+              },
+              "grants": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "principal": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "who": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "principal",
+                    "mode",
+                    "who"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "allows": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "anyone": {
+                "enum": [
+                  "no",
+                  "blocked",
+                  "in the VPC",
+                  "yes"
+                ]
+              },
+              "bucket_network": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "network",
+              "vpc",
+              "managed",
+              "status",
+              "problems",
+              "folder",
+              "mode",
+              "grants",
+              "allows",
+              "anyone",
+              "bucket_network"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "multi_region": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "public_blocked": {
+                "type": "boolean"
+              },
+              "regions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "bucket": {
+                      "type": "string"
+                    },
+                    "region": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "bucket",
+                    "region"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "name",
+              "status",
+              "public_blocked",
+              "regions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "multi_region_error": {
+          "type": "string"
+        },
+        "multi_region_note": {
+          "type": "string"
+        },
+        "multi_region_why": {
+          "type": "string",
+          "description": "Why, in plain words with what to do next."
+        }
+      },
+      "required": [
+        "bucket",
+        "region",
+        "access_points",
+        "multi_region",
+        "multi_region_note"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$ref": "../common.json#/$defs/planned"
+    }
+  ]
+}

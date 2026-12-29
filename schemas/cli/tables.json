@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 tables --json",
+  "description": "With list, with show NAME, or a plan (new, namespace, maintenance, analytics, delete).",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "buckets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "arn": {
+                "type": "string"
+              },
+              "created": {
+                "type": "string"
+              },
+              "managed": {
+                "type": "boolean"
+              },
+              "owner": {
+                "type": "string"
+              },
+              "environment": {
+                "type": "string"
+              },
+              "sensitivity": {
+                "type": "string"
+              },
+              "unread": {
+                "type": "string",
+                "description": "Only when the bucket's tags could not be read: why. Who made it is then not known, and managed is false and owner, environment and sensitivity are empty for that reason."
+              }
+            },
+            "required": [
+              "name",
+              "region",
+              "arn",
+              "created",
+              "managed",
+              "owner",
+              "environment",
+              "sensitivity"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "analytics": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "errors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "reasons": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Why each region in errors could not be read, in plain words with what to do next."
+        }
+      },
+      "required": [
+        "buckets",
+        "analytics",
+        "errors"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "arn": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string"
+        },
+        "managed": {
+          "type": "boolean"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string"
+        },
+        "sensitivity": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "differs",
+            "by hand"
+          ]
+        },
+        "encryption": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "key_trouble": {
+          "type": "object",
+          "description": "Only when there is something to say about the bucket's own KMS key: what is wrong in a few words (empty when it is no problem, such as a key that could not be looked at), the whole sentence, and what to do (empty when there is nothing to do).",
+          "properties": {
+            "trouble": {
+              "type": "string"
+            },
+            "says": {
+              "type": "string"
+            },
+            "fix": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "trouble",
+            "says",
+            "fix"
+          ],
+          "additionalProperties": false
+        },
+        "storage_class": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file_removal": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "unreferenced_days": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "noncurrent_days": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "namespaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tables": {
+          "type": "integer"
+        },
+        "tables_more": {
+          "type": "boolean"
+        },
+        "tables_by_namespace": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "analytics": {
+          "type": "string"
+        },
+        "differences": {
+          "type": "array",
+          "items": {
+            "$ref": "../common.json#/$defs/difference"
+          }
+        },
+        "tags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "region",
+        "arn",
+        "created",
+        "managed",
+        "owner",
+        "environment",
+        "sensitivity",
+        "status",
+        "encryption",
+        "storage_class",
+        "file_removal",
+        "namespaces",
+        "tables",
+        "tables_more",
+        "tables_by_namespace",
+        "analytics",
+        "differences",
+        "tags"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$ref": "../common.json#/$defs/planned"
+    }
+  ]
+}

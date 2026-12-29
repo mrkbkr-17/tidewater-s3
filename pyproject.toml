@@ -1,0 +1,91 @@
+[project]
+name = "tidewater-s3"
+version = "0.8.0"
+description = "Safe S3 buckets: an exact preview of every AWS call, then create, read back and prove it, and a check that no one has loosened it"
+readme = "README.md"
+license = "FSL-1.1-ALv2"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+# The plan, recipe and checks need only the standard library. boto3 is needed to
+# reach AWS (apply, check, and finding the account ID).
+# The shared kit (plan files, apply, AWS access, settings, CLI helpers) is tidewater-toolkit.
+dependencies = ["boto3>=1.35", "tidewater-toolkit>=0.9.5,<0.10"]
+
+[project.scripts]
+# start.py answers --version and --help itself and hands everything else to tidewater_s3.cli:main.
+tw-s3 = "tidewater_s3.start:main"
+# The container image's entry point (install contract v1: setup plan, setup apply, serve).
+tw-s3-image = "tidewater_s3.image:main"
+
+[tool.tidewater.deb]
+# The Debian package (the toolkit's tw-deb; docs/deb-packages.md there), built with scripts/deb.py, which leaves the
+# kit's testing and release helpers out of it. Nothing is published.
+summary = "Safe S3 buckets with an exact preview of every change"
+# apt shows this to everyone.
+maintainer = "Tidewater <packages@tidewater.tools>"
+commands = ["tw-s3"]
+serve = ["tw-s3", "serve"]
+# What stays in AWS when the package goes: apt remove and apt purge show these words (toolkit 0.8.1 before_remove).
+before_remove = ["tw-s3", "uninstall", "--stays-in-aws"]
+# The first /etc/tidewater/s3/settings.toml: state and the console token under /var/lib/tidewater/s3.
+settings = "packaging/settings.toml"
+# The openssl command makes and uses this machine's own key (identity.py): no Python package for it.
+# The console, by two things it says. One that can carry tools, with a versioned Provides (its docs/console-plugins.md, section 8b):
+# a number alone does not tell, as a plain console may have the higher one. 3 is the first whose signed note gives each person one
+# role for this tool (viewer, editor or admin; web.py, signed_role): beside an older one S3 would install and refuse everybody.
+# 4 takes a tool that runs as a user of its own; an older one refuses every call to it.
+# 5 has only admins in the tools' pages; an older one still shows S3 to its viewers and editors, whom S3 refuses.
+# And the console's own version, as one build before 0.3.0-18 said 3 without the roles. This is the one place both are kept.
+depends = ["openssl", "tidewater-console-tools (>= 5)", "tidewater-console (>= 0.3.0-18)"]
+# The service's own user, tidewater-s3: the key for AWS and what the tool keeps are closed to the console and to the other tools.
+own_account = true
+# Setup writes the role and the regions into /etc/tidewater/s3/settings.toml (setup_steps.py), so the file is the service's own.
+own_settings = true
+
+[tool.tidewater.deb.memory]
+# The service is slowed just below this and stopped and started again at it. Measured 2026-12-24 with every day of history the
+# tool keeps, ten people at once and the storage reading going on: 1,000 buckets 514 MB, 2,000 1,081 MB, 5,000 1,960 MB. AWS's
+# own library adds about 60. A server with 2 GB can hold it; an owner with more than 2,000 buckets sets 3G (README, "Memory").
+max = "1536M"
+
+[tool.tidewater.deb.environment]
+TW_S3_SETTINGS = "{etc}/settings.toml"
+# The service's own copy of the secret; {data}/console.token is the console's. Here too, as a settings file from before names that one.
+TW_S3_TOKEN_FILE = "{data}/state/console.token"
+# The service never reads a person's ~/.aws: its own AWS files live with its data.
+AWS_CONFIG_FILE = "{data}/state/aws/config"
+AWS_SHARED_CREDENTIALS_FILE = "{data}/state/aws/credentials"
+
+[tool.tidewater.deb.console_plugin]
+# Plugged into the console at install, with no command: the same id and address as `tw-s3 install` uses, so the two
+# never make a second entry.
+id = "buckets"
+base_url = "http://127.0.0.1:21101"
+
+[tool.uv.sources]
+# The shared kit lives in its own repository and is not on a package index yet, so this says where to get it.
+# Which version: the range in dependencies (and constraints.txt, as uv does not check a range on a Git source). Which commit a release is built with: uv.lock.
+tidewater-toolkit = { git = "https://github.com/mrkbkr-17/tidewater-toolkit.git" }
+
+[tool.tidewater.private-names]
+# For the search for private names (python -m tidewater_toolkit.private_names): more working notes that no public copy holds.
+# docs/images holds pictures, and drawings of pages to come.
+notes = ["docs/design/", "docs/live/", "docs/live-test.md", "docs/plain-words/", "docs/security/", "docs/images/", "docs/screenshots/",
+         "scripts/handoff_index.py", "tests/test_handoff_index.py",
+         "scripts/fresh-start.sh", "scripts/fresh_start.py", "tests/test_fresh_start.py"]
+# The build takes the toolkit from its own repository, and the guide says where to clone this one: these hold the owner's address
+# until both have a public one.
+addresses = ["pyproject.toml", "uv.lock", "docs/from-source.md"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.20"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv.build-backend]
+module-name = "tidewater_s3"

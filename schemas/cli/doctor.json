@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 doctor --json",
+  "description": "What this machine and the settings still need, each with its next step.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "tidewater-s3/doctor"
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "missing"
+      ]
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_set_up": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "ok",
+              "missing",
+              "not set up",
+              "not checked"
+            ]
+          },
+          "words": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "what",
+          "state",
+          "words",
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "kind",
+    "status",
+    "missing",
+    "not_set_up",
+    "parts"
+  ],
+  "additionalProperties": false
+}

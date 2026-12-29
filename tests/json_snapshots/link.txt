@@ -1,0 +1,11 @@
+# tw-s3 link --json
+(document): object
+.bucket: text
+.ends: text
+.example: true/false
+.hours: number
+.key: text
+.notes: list
+.notes[]: text
+.url: text
+.works_until: text

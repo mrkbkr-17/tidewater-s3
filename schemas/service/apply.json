@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POST /v1/apply",
+  "description": "What was made, and the read-back.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "done",
+        "differs",
+        "refused",
+        "failed"
+      ]
+    },
+    "message": {
+      "description": "What the console says in place of its own words and of the result's message; left out when it has nothing to add.",
+      "type": "string"
+    },
+    "result": {
+      "$ref": "../common.json#/$defs/apply_result"
+    }
+  },
+  "required": [
+    "status",
+    "result"
+  ],
+  "additionalProperties": false
+}

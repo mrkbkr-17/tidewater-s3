@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POST /v1/setup/connect/certificate, template, link, file, parse, test, save, where, disconnect, pause, resume and budget",
+  "description": "Connect AWS in the console's setup (a packaged install only): the answer of each of the calls, in that order; where has two shapes (connected or not). link is always empty; upload is AWS's page where the setup file is uploaded. ok is null when a test could not be tried yet; it is never true then. where and disconnect are for Settings, Disconnect from AWS: stays is what stays on the buckets, was is null when nothing was connected, another_way is empty or one sentence. state is on, paused (off for now, the key is kept), left (disconnected, and its stack was in AWS then) or off (not connected); pause and resume answer it alone. budget is the optional monthly budget as AWS has it: null when there is none (when it can't be read the answer is a refusal, never null); amount and spent are dollars, spent is null until AWS has worked it out, points are percentages, emails are the addresses AWS warns, read_at is when AWS was asked (UTC). joint is there, and true, only when the stack holds all tools and not S3 alone.",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "certificate": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "certificate"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "template": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "template"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "link": {
+          "type": "string"
+        },
+        "upload": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "link",
+        "upload",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "const": "tidewater-s3-setup.yaml"
+        },
+        "level": {
+          "enum": [
+            "look",
+            "full"
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "level",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "account": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "stack": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "account",
+        "region",
+        "stack"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "sentence": {
+                "type": "string"
+              },
+              "exact": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ok",
+              "title",
+              "sentence",
+              "exact"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "checks"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "saved": {
+          "const": true
+        }
+      },
+      "required": [
+        "saved"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "on",
+            "paused"
+          ]
+        },
+        "connected": {
+          "const": true
+        },
+        "account": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "stack": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string"
+        },
+        "stays": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title",
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "text",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        "deletes_read": {
+          "const": true
+        },
+        "joint": {
+          "const": true
+        }
+      },
+      "required": [
+        "state",
+        "connected",
+        "account",
+        "region",
+        "stack",
+        "role",
+        "link",
+        "stays"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "left",
+            "off"
+          ]
+        },
+        "connected": {
+          "const": false
+        },
+        "stack": {
+          "type": "string"
+        },
+        "another_way": {
+          "type": "string"
+        },
+        "joint": {
+          "const": true
+        }
+      },
+      "required": [
+        "state",
+        "connected",
+        "stack",
+        "another_way"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "was": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "account": {
+                  "type": "string"
+                },
+                "region": {
+                  "type": "string"
+                },
+                "stack": {
+                  "type": "string"
+                },
+                "link": {
+                  "type": "string"
+                },
+                "joint": {
+                  "const": true
+                }
+              },
+              "required": [
+                "account",
+                "region",
+                "stack",
+                "link"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "connected": {
+          "const": false
+        },
+        "stays": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title",
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "text",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        "read_deleted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "was",
+        "connected",
+        "stays"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "paused",
+            "on"
+          ]
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "number"
+                },
+                "spent": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "emails": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "read_at": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "amount",
+                "spent",
+                "points",
+                "emails",
+                "read_at"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "budget"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

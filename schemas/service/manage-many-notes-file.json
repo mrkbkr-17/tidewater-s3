@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/manage-many/notes",
+  "description": "Buckets to know about as a CSV file: every row, in one part.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "csv"
+    },
+    "text": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "integer"
+    },
+    "after": {
+      "type": "null"
+    },
+    "total": {
+      "type": "integer"
+    },
+    "read_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "kind",
+    "text",
+    "rows",
+    "after",
+    "total",
+    "read_at"
+  ],
+  "additionalProperties": false
+}

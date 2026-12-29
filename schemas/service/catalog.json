@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/catalog",
+  "description": "One part of the list of every bucket S3 manages, for the Catalog tool, in the shape every tool sends. null is not known, never 0. facts: only those that are known. next: ask again with ?after=NEXT for the part after this one; null in the last. words: why there is no list or an older one; empty when state is ok.",
+  "type": "object",
+  "properties": {
+    "from": {
+      "const": "s3"
+    },
+    "state": {
+      "enum": [
+        "ok",
+        "never",
+        "failed"
+      ]
+    },
+    "words": {
+      "type": "string"
+    },
+    "read_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "next": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "things": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^s3:"
+          },
+          "kind": {
+            "const": "bucket"
+          },
+          "name": {
+            "type": "string"
+          },
+          "place": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rows": {
+            "type": "null"
+          },
+          "bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "facts": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "enum": [
+                    "Files",
+                    "Project",
+                    "Environment",
+                    "Encryption"
+                  ]
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "columns": {
+            "type": "array",
+            "maxItems": 0
+          },
+          "use": {
+            "type": "null"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^/p/"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "place",
+          "description",
+          "owner",
+          "rows",
+          "bytes",
+          "facts",
+          "columns",
+          "use",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "from",
+    "state",
+    "words",
+    "read_at",
+    "next",
+    "things"
+  ],
+  "additionalProperties": false
+}

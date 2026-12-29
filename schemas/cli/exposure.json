@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 exposure --json",
+  "description": "The exposure score of 100 and what lowers it.",
+  "type": "object",
+  "properties": {
+    "value": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": "string"
+    },
+    "segments": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "tone": {
+      "anyOf": [
+        {
+          "$ref": "../common.json#/$defs/tone"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "line": {
+      "type": "string"
+    },
+    "as_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "weights": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "known": {
+      "type": "integer"
+    },
+    "unknown": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "lowers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "enum": [
+              "public_blocked",
+              "own_account",
+              "tls_only",
+              "encrypted"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "points": {
+            "type": "number"
+          },
+          "buckets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "action": {
+            "enum": [
+              "repair",
+              "review"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "points",
+          "buckets",
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "enum": [
+                    "public_blocked",
+                    "own_account",
+                    "tls_only",
+                    "encrypted"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "ok": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "label",
+                "ok",
+                "line"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "lowers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "enum": [
+                    "public_blocked",
+                    "own_account",
+                    "tls_only",
+                    "encrypted"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "string"
+                },
+                "points": {
+                  "type": "integer"
+                },
+                "action": {
+                  "enum": [
+                    "repair",
+                    "review"
+                  ]
+                }
+              },
+              "required": [
+                "key",
+                "label",
+                "line",
+                "points",
+                "action"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "bucket",
+          "score",
+          "checks",
+          "lowers"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "value",
+    "unit",
+    "segments",
+    "tone",
+    "line",
+    "as_of",
+    "weights",
+    "known",
+    "unknown",
+    "lowers",
+    "rows"
+  ],
+  "additionalProperties": false
+}

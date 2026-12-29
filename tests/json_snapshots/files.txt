@@ -1,0 +1,127 @@
+# tw-s3 files --json
+(document): object
+.acls_on: true/false
+.agreed_to_pay: true/false
+.bucket: text
+.count: whole number
+.example: true/false
+.files: list
+.files[]: object
+.files[].archive: null
+.files[].deleted?: true/false
+.files[].encrypted_with?: object
+.files[].encrypted_with.bucket_key: true/false
+.files[].encrypted_with.kind: text
+.files[].encrypted_with.kms_key: text
+.files[].key: text
+.files[].kind: text
+.files[].metadata?: object
+.files[].metadata.cache_control: null
+.files[].metadata.content_encoding: null
+.files[].metadata.content_type: text
+.files[].metadata.user_metadata: object
+.files[].modified: text
+.files[].name: text
+.files[].object_lock?: object
+.files[].object_lock.legal_hold: null
+.files[].object_lock.mode: null
+.files[].object_lock.retain_until: null
+.files[].replication?: text
+.files[].s3_checksum?: object
+.files[].s3_checksum.algorithm: text
+.files[].s3_checksum.of: text
+.files[].s3_checksum.value: text
+.files[].size: null or whole number
+.files[].storage_class: null or text
+.files[].tags?: object
+.files[].tags.*: text
+.files[].version_count?: whole number
+.files[].versions?: list
+.files[].versions[]: object
+.files[].versions[].archive: null
+.files[].versions[].deleted: true/false
+.files[].versions[].encrypted_with?: null or object
+.files[].versions[].encrypted_with.bucket_key: true/false
+.files[].versions[].encrypted_with.kind: text
+.files[].versions[].encrypted_with.kms_key: text
+.files[].versions[].latest: true/false
+.files[].versions[].metadata?: null or object
+.files[].versions[].metadata.cache_control: null
+.files[].versions[].metadata.content_encoding: null
+.files[].versions[].metadata.content_type: text
+.files[].versions[].metadata.user_metadata: object
+.files[].versions[].modified: text
+.files[].versions[].object_lock?: null or object
+.files[].versions[].object_lock.legal_hold: null
+.files[].versions[].object_lock.mode: null
+.files[].versions[].object_lock.retain_until: null
+.files[].versions[].replication?: null or text
+.files[].versions[].s3_checksum?: null or object
+.files[].versions[].s3_checksum.algorithm: text
+.files[].versions[].s3_checksum.of: text
+.files[].versions[].s3_checksum.value: text
+.files[].versions[].size: null or whole number
+.files[].versions[].storage_class: null or text
+.files[].versions[].version_id: text
+.folder_marker: null
+.folders: list
+.folders[]: object
+.folders[].key: text
+.folders[].kind: text
+.folders[].name: text
+.next: null
+.only_deleted: null
+.prefix: text
+.region: text
+.requester_pays: true/false
+.searched: true/false
+.tag_filter?: object
+.tag_filter.asked: list
+.tag_filter.asked[]: text
+.tag_filter.folders_left_out: whole number
+.tag_filter.gone: whole number
+.tag_filter.looked_at: whole number
+.tag_filter.matched: whole number
+.tag_filter.near: list
+.tag_filter.no_tags: whole number
+.tag_filter.not_read: list
+.up: null or text
+.versions: true/false
+
+# allowed by the schema file, not in these outputs
+.acl_view
+.files[].acl
+.files[].archive.state
+.files[].archive.until
+.files[].metadata.user_metadata.*
+.files[].other_owner
+.files[].replication_late
+.files[].versions[].acl
+.files[].versions[].archive.state
+.files[].versions[].archive.until
+.files[].versions[].metadata.user_metadata.*
+.files[].versions[].other_owner
+.files[].versions[].replication_late
+.files[].versions[].tags
+.folder_marker.acl
+.folder_marker.archive
+.folder_marker.deleted
+.folder_marker.encrypted_with
+.folder_marker.key
+.folder_marker.kind
+.folder_marker.metadata
+.folder_marker.modified
+.folder_marker.name
+.folder_marker.object_lock
+.folder_marker.other_owner
+.folder_marker.replication
+.folder_marker.replication_late
+.folder_marker.s3_checksum
+.folder_marker.size
+.folder_marker.storage_class
+.folder_marker.tags
+.folder_marker.version_count
+.folder_marker.versions
+.mixed_owners
+.tag_filter.near[]
+.tag_filter.not_read[]

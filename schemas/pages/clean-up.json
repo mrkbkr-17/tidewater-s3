@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/clean-up",
+  "description": "What costs money for nothing, one page of it, the highest monthly price first, and under it the rule every bucket should have.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "description": "summary: nothing to clean up, one card says so. Else list.",
+      "enum": [
+        "list",
+        "summary"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          },
+          "open": {
+            "$ref": "../common.json#/$defs/page_address"
+          },
+          "action": {
+            "$ref": "../common.json#/$defs/action"
+          },
+          "line": {
+            "type": "string"
+          },
+          "cells": {
+            "type": "object",
+            "properties": {
+              "cost": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "sort": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "sort"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "size": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "sort": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "sort"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "save": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "sort": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "sort"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "what": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "warn": {
+                        "description": "What cannot be undone: drawn in red on a line of its own.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "warn"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "cost",
+              "size",
+              "what"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "status",
+          "tone",
+          "open",
+          "line",
+          "cells"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "empty": {
+      "type": "string"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/action"
+      }
+    },
+    "noun": {
+      "$ref": "../common.json#/$defs/noun"
+    },
+    "search": {
+      "$ref": "../common.json#/$defs/search"
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "end": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "long": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "../common.json#/$defs/page_address"
+        },
+        "title": {
+          "type": "string"
+        },
+        "q": {
+          "type": "string"
+        },
+        "matched": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "pager": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "integer"
+            },
+            "pages": {
+              "type": "integer"
+            },
+            "ask": {
+              "const": "page"
+            },
+            "from": {
+              "type": "integer"
+            },
+            "to": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            },
+            "previous": {
+              "type": "boolean"
+            },
+            "next": {
+              "type": "boolean"
+            },
+            "previous_label": {
+              "type": "string"
+            },
+            "next_label": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "page",
+            "pages",
+            "ask",
+            "from",
+            "to",
+            "total",
+            "previous",
+            "next",
+            "previous_label",
+            "next_label"
+          ],
+          "additionalProperties": false
+        },
+        "pick": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "const": "show"
+            },
+            "label": {
+              "type": "string"
+            },
+            "as": {
+              "const": "chips"
+            },
+            "value": {
+              "enum": [
+                "all",
+                "old",
+                "uploads",
+                "idle",
+                "empty",
+                "going",
+                "kept"
+              ]
+            },
+            "choices": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "enum": [
+                      "all",
+                      "old",
+                      "uploads",
+                      "idle",
+                      "empty",
+                      "going",
+                      "kept"
+                    ]
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "value",
+                  "label",
+                  "count"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "key",
+            "label",
+            "as",
+            "value",
+            "choices"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "source",
+        "title",
+        "q",
+        "matched",
+        "total",
+        "pager",
+        "pick"
+      ],
+      "additionalProperties": false
+    },
+    "board": {
+      "description": "What is wrong or not known, then the numbers; under the list the card Rule to keep it clean, and its buckets when they are open.",
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/board_row"
+      }
+    },
+    "head": {
+      "$ref": "../common.json#/$defs/head"
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    },
+    "cards": {
+      "description": "With summary only, and empty: the card is in board.",
+      "type": "array",
+      "maxItems": 0
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "line",
+    "board"
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "properties": {
+        "kind": {
+          "const": "list"
+        },
+        "rows": true,
+        "empty": true,
+        "actions": true,
+        "noun": true,
+        "search": true,
+        "columns": true,
+        "long": true
+      },
+      "required": [
+        "rows",
+        "empty",
+        "actions",
+        "noun",
+        "search",
+        "columns",
+        "long"
+      ]
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "summary"
+        },
+        "cards": true,
+        "board": true
+      },
+      "required": [
+        "cards",
+        "board"
+      ]
+    }
+  ]
+}

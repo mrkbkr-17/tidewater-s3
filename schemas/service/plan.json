@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POST /v1/plan",
+  "description": "The exact changes a request would make. Nothing is changed.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "planned",
+        "nothing to do"
+      ]
+    },
+    "plan": {
+      "$ref": "../common.json#/$defs/plan"
+    },
+    "shown": {
+      "description": "The plan with policies as JSON, for reading.",
+      "$ref": "../common.json#/$defs/plan"
+    },
+    "summary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bucket": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string"
+    },
+    "confirm_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "apply": {
+      "const": "/v1/apply"
+    },
+    "cost": {
+      "type": "string"
+    },
+    "confirm_label": {
+      "type": "string"
+    },
+    "warn": {
+      "description": "It turns something off: the console draws it red.",
+      "const": true
+    },
+    "back": {
+      "description": "The button Back: the form this plan was made from, with the same answers.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "form": {
+          "$ref": "../common.json#/$defs/form_address"
+        },
+        "fields": {
+          "type": "object",
+          "properties": {
+            "pick": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pick"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "label",
+        "form",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "title": {
+      "description": "The plan page's heading (a new bucket).",
+      "type": "string"
+    },
+    "lead": {
+      "description": "The sentence under the heading.",
+      "type": "string"
+    },
+    "good_title": {
+      "description": "The heading over good_to_know.",
+      "type": "string"
+    },
+    "good_to_know": {
+      "description": "What to know before saying yes. A note that is not here and not under details is drawn under these.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "chosen": {
+      "description": "Everything you chose; name marks the thing's own name.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "name": {
+            "const": true
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "confirm_warning": {
+      "description": "Said over the box the name is typed in.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "line"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "status",
+    "plan",
+    "shown",
+    "summary",
+    "steps",
+    "details",
+    "notes",
+    "bucket",
+    "region",
+    "action",
+    "confirm_name",
+    "apply"
+  ],
+  "additionalProperties": false
+}

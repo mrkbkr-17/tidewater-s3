@@ -1,0 +1,8 @@
+# tw-s3 export --json
+(document): object
+.format: text
+.modules: object
+.modules.*: text
+.notes: list
+.notes[]: text
+.out?: text

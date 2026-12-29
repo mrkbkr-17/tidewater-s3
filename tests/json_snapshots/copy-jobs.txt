@@ -1,0 +1,36 @@
+# tw-s3 copy-jobs --json
+(document): object
+.bucket: text
+.copying: object
+.copying.causes: list
+.copying.key_by_alias: list
+.copying.not_seen: list
+.copying.not_seen[]: text
+.copying.numbers: list
+.copying.on: true/false
+.copying.rules: text
+.jobs: list
+.jobs[]: object
+.jobs[].bucket: text
+.jobs[].copied_count: whole number
+.jobs[].destination: text
+.jobs[].ended: text
+.jobs[].failed_count: whole number
+.jobs[].file_count: whole number
+.jobs[].job_id: text
+.jobs[].left_count: whole number
+.jobs[].made: text
+.jobs[].report: true/false
+.jobs[].state: text
+.jobs[].status: text
+.jobs[].why: text
+.jobs[].words: text
+.notes: list
+.notes[]: text
+.unread: null
+
+# allowed by the schema file, not in these outputs
+.copying.causes[]
+.copying.key_by_alias[]
+.copying.numbers[]
+.jobs[].report_at

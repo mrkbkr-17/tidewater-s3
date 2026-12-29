@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/check",
+  "description": "The nightly check's own page, read by the console's agent page: the last check's figures, how the check works step by step, and the latest checks.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "summary"
+    },
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "description": "What the last check found, as on the agent's row.",
+      "type": "string"
+    },
+    "cards": {
+      "description": "Empty before the first check.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "how": {
+      "description": "How it works: numbered steps, and what the check never does.",
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "line": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "line"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "never": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "steps",
+        "never"
+      ],
+      "additionalProperties": false
+    },
+    "runs": {
+      "description": "The latest checks, newest first; left out before the first one.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          },
+          "at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "status",
+          "tone",
+          "at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "line",
+    "cards",
+    "how"
+  ],
+  "additionalProperties": false
+}

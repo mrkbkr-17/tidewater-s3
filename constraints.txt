@@ -1,0 +1,4 @@
+# The toolkit versions this release works with: the same range as in pyproject.toml (a test keeps them the same).
+# uv does not check a version range on a package it gets from a Git repository; with this file it does:
+#   uv tool install -c constraints.txt .
+tidewater-toolkit>=0.9.5,<0.10

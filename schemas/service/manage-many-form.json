@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POST /v1/manage-many/form",
+  "description": "The form for the chosen buckets; one: with exactly one bucket, its own form.",
+  "type": "object",
+  "properties": {
+    "count": {
+      "type": "integer"
+    },
+    "all": {
+      "type": "boolean"
+    },
+    "one": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "form": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bucket",
+        "form"
+      ],
+      "additionalProperties": false
+    },
+    "form": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "form"
+        },
+        "title": {
+          "type": "string"
+        },
+        "fields": {
+          "$ref": "../pages/form.json#/properties/fields"
+        }
+      },
+      "required": [
+        "kind",
+        "title",
+        "fields"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "count",
+    "all",
+    "one",
+    "form"
+  ],
+  "additionalProperties": false
+}

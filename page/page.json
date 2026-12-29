@@ -1,0 +1,172 @@
+{
+  "v": 1,
+  "name": "Tidewater for Amazon S3",
+  "title": "Make safe buckets, and know who can open them",
+  "lead": "Make a private, encrypted bucket from one short form. See what each bucket costs, who can open it, and what changed.",
+  "color": "#0a4f55",
+  "shots": [
+    {
+      "label": "Your buckets",
+      "alt": "The overview of made-up buckets: the total size, the cost this month, a possible saving, what is shared outside the account, and the largest buckets.",
+      "name": "your-buckets"
+    },
+    {
+      "label": "Who can open it",
+      "alt": "Who has access to one made-up bucket: people, groups and roles, each with a level and a Remove button.",
+      "name": "who-can-open-it"
+    },
+    {
+      "label": "New bucket",
+      "alt": "The form for a new bucket: the suggested name, then the project, owner, environment, region and encryption.",
+      "name": "new-bucket"
+    }
+  ],
+  "groups": [
+    {
+      "title": "All your buckets in one place",
+      "features": [
+        {
+          "title": "See every bucket",
+          "text": "You see every bucket in your AWS account. If you choose Manage, you see size and settings only for the buckets Tidewater manages.",
+          "level": "View"
+        },
+        {
+          "title": "Make a bucket with one form",
+          "text": "Private and encrypted from the start. You see what will be made before it’s made.",
+          "level": "Manage"
+        },
+        {
+          "title": "Names that make sense",
+          "text": "Suggested from your project and environment.",
+          "level": "Manage"
+        },
+        {
+          "title": "Take over buckets you have",
+          "text": "Only their tags, or their settings too. You see the changes first, unless you let it take over new buckets by itself.",
+          "level": "Manage"
+        },
+        {
+          "title": "High-speed buckets",
+          "text": "For work that needs the fastest storage.",
+          "level": "Manage"
+        },
+        {
+          "title": "Table buckets",
+          "text": "For tables you want to query, with namespaces.",
+          "level": "Manage"
+        }
+      ]
+    },
+    {
+      "title": "Stay safe",
+      "features": [
+        {
+          "title": "See who can open each bucket",
+          "text": "People, groups, roles and other AWS accounts.",
+          "level": "View"
+        },
+        {
+          "title": "A check every night",
+          "text": "It tells you when a bucket no longer matches your rules.",
+          "level": "Manage"
+        },
+        {
+          "title": "Repair in a few clicks",
+          "text": "See what would change, then put the bucket right.",
+          "level": "Manage"
+        },
+        {
+          "title": "See what changed",
+          "text": "The history of changes, also the ones made outside Tidewater.",
+          "level": "View"
+        },
+        {
+          "title": "Lock files",
+          "text": "So they can’t be deleted or changed for the time you choose.",
+          "level": "Manage"
+        },
+        {
+          "title": "Allow only your network",
+          "text": "Only your private networks in AWS (VPCs) can open the bucket.",
+          "level": "Manage"
+        }
+      ]
+    },
+    {
+      "title": "Save money",
+      "features": [
+        {
+          "title": "See what each bucket costs",
+          "text": "Its size and its price, and where the month is heading.",
+          "level": "View"
+        },
+        {
+          "title": "Move files to cheaper storage",
+          "text": "By themselves, after the number of days you choose.",
+          "level": "Manage"
+        },
+        {
+          "title": "Clean up by itself",
+          "text": "Old files go after the number of days you choose. Off unless you ask for it. Earlier versions go after 7 days.",
+          "level": "Manage"
+        },
+        {
+          "title": "Get a warning",
+          "text": "When a bucket grows past the size you set.",
+          "level": "Manage"
+        }
+      ]
+    },
+    {
+      "title": "Share with the right people",
+      "features": [
+        {
+          "title": "Give access in plain words",
+          "text": "Read, Write, Read/write or Admin, for a role or a user. For people and groups too, once you turn on their list in Settings.",
+          "level": "Manage"
+        },
+        {
+          "title": "Share one folder",
+          "text": "The rest of the bucket stays closed to them.",
+          "level": "Manage"
+        },
+        {
+          "title": "Take access away",
+          "text": "From the same list.",
+          "level": "Manage"
+        }
+      ]
+    },
+    {
+      "title": "Connect your apps",
+      "features": [
+        {
+          "title": "Tell an app about new files",
+          "text": "AWS sends a message when a file arrives.",
+          "level": "Manage"
+        },
+        {
+          "title": "Access points",
+          "text": "A separate door for each app, with its own rules.",
+          "level": "Manage"
+        },
+        {
+          "title": "Open files from a website",
+          "text": "Choose which web addresses may do it (CORS).",
+          "level": "Manage"
+        }
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "title": "View",
+      "text": "It only looks. It can’t change anything."
+    },
+    {
+      "title": "Manage",
+      "text": "It also creates buckets and manages their settings."
+    }
+  ],
+  "which": "It changes only the buckets it made, and any you ask it to take over. It never opens, copies, changes or deletes your files itself."
+}

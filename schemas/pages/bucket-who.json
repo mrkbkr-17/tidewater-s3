@@ -1,0 +1,661 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/buckets/{bucket}/who",
+  "description": "The Access card: who can open a bucket.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "detail"
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "tone": {
+      "$ref": "../common.json#/$defs/tone"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/fact"
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/event"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/action"
+      }
+    },
+    "details": {
+      "type": "string"
+    },
+    "links": {
+      "description": "Check again. Left out of a card that is being worked out (an empty list).",
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/link"
+      }
+    },
+    "busy": {
+      "description": "There while the list is worked out: the console reads the card again by itself.",
+      "type": "string"
+    },
+    "who": {
+      "description": "The card as data: who can open the bucket. The facts say the same for a console that does not draw this key.",
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "state": {
+          "enum": [
+            "full",
+            "before",
+            "checking",
+            "failed"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        },
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "enum": [
+                  "can_open",
+                  "can_read",
+                  "can_write",
+                  "admin",
+                  "not_sure"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "checked": {
+          "type": "string"
+        },
+        "check_again": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "open": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "open"
+          ],
+          "additionalProperties": false
+        },
+        "progress": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "line": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "line"
+          ],
+          "additionalProperties": false
+        },
+        "notice": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "lines": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "how": {
+              "type": "object",
+              "properties": {
+                "button": {
+                  "type": "string"
+                },
+                "later": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "string"
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "see": {
+                  "type": "string"
+                },
+                "undo": {
+                  "type": "string"
+                },
+                "reads_title": {
+                  "type": "string"
+                },
+                "reads": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "names": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "names"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "ready": {
+                  "description": "false: the setup file cannot be downloaded from the card yet, so the steps are not to be shown.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "button",
+                "later",
+                "line",
+                "steps",
+                "see",
+                "undo",
+                "reads_title",
+                "reads",
+                "ready"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "title",
+            "lines"
+          ],
+          "additionalProperties": false
+        },
+        "find": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "placeholder": {
+              "type": "string"
+            },
+            "kinds": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "nobody": {
+              "type": "string"
+            },
+            "everyone": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "placeholder",
+            "kinds",
+            "reasons",
+            "nobody",
+            "everyone"
+          ],
+          "additionalProperties": false
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "person",
+                  "role",
+                  "group",
+                  "account"
+                ]
+              },
+              "kind_label": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "can",
+                  "not_sure"
+                ]
+              },
+              "level": {
+                "type": "string"
+              },
+              "tone": {
+                "$ref": "../common.json#/$defs/tone"
+              },
+              "partial": {
+                "type": "string"
+              },
+              "why": {
+                "enum": [
+                  "added_here",
+                  "own_permissions",
+                  "both",
+                  ""
+                ]
+              },
+              "in": {
+                "description": "The counts this row is in.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": "string"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "head",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "small": {
+                "type": "string"
+              },
+              "remove": {
+                "description": "The card's actions, by key, that take away what was added here.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "key",
+              "name",
+              "kind",
+              "kind_label",
+              "status",
+              "level",
+              "tone",
+              "partial",
+              "why",
+              "in",
+              "reason",
+              "lines",
+              "small",
+              "remove"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "others": {
+          "type": "string"
+        },
+        "how": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "cant_see_title": {
+              "type": "string"
+            },
+            "cant_see": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "end": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "steps",
+            "cant_see_title",
+            "cant_see",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "folded": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "$ref": "../common.json#/$defs/fact"
+              }
+            }
+          },
+          "required": [
+            "title",
+            "facts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "state",
+        "title",
+        "line",
+        "check_again",
+        "page_size",
+        "rows",
+        "folded"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    },
+    "access": {
+      "description": "The Who has access card, for a console that draws it in place of the facts and actions.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "sub": {
+          "type": "string"
+        },
+        "add": {
+          "description": "null when this person may not change access.",
+          "anyOf": [
+            {
+              "$ref": "../common.json#/$defs/action"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "public": {
+          "type": "object",
+          "properties": {
+            "state": {
+              "enum": [
+                "closed",
+                "open",
+                "unknown"
+              ]
+            },
+            "line": {
+              "type": "string"
+            },
+            "details": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "state",
+            "line",
+            "details"
+          ],
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "about": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "level": {
+                "description": "The value of one of levels; without levels, the level in words.",
+                "type": "string"
+              },
+              "levels": {
+                "description": "There only when another level can be picked.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "description": "Not there on the level they have.",
+                      "$ref": "../common.json#/$defs/action"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "remove": {
+                "description": "null when this person may not change access.",
+                "anyOf": [
+                  {
+                    "$ref": "../common.json#/$defs/action"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "name",
+              "about",
+              "details",
+              "level",
+              "remove"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "empty": {
+          "type": "string"
+        },
+        "more": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title",
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "title",
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "title",
+        "sub",
+        "add",
+        "public",
+        "rows",
+        "empty",
+        "more"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "facts",
+    "history",
+    "actions",
+    "links",
+    "who",
+    "access"
+  ],
+  "additionalProperties": false
+}

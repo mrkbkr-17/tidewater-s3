@@ -1,0 +1,65 @@
+# Every setting 0.6.0 had (v0.6.0), with made-up values.
+account_regional_names = false
+backup_cents_per_gb_month = 5
+backup_role_arn = ""
+backup_role_name = "tidewater-buckets-backup"
+backup_vault = "tidewater-buckets"
+change_roles = []
+check_time = "04:15"   # after the backup
+console_start = ["tidewater-console", "start"]
+console_url = ""
+environments = ["dev", "prod"]
+event_accounts = []
+grant_accounts = []
+kms_alias = "alias/tidewater-buckets"
+kms_everywhere = false
+kms_sensitivities = ["confidential", "restricted"]
+log_bucket_pattern = "s3-access-logs-{account}-{region}"
+log_retention_days = 365
+managed_by = "tidewater-buckets"
+max_retention_days = 3650
+menu_label = "Archive"
+min_retention_days = 1
+name_pattern = "{environment}-{owner}-{purpose}-{account}-{region}"
+old_version_days = 45
+plugin_id = "buckets"
+regions = ["eu-west-1", "us-east-1"]
+request_metrics_cents_per_month = 480
+reserved_names = ["example-taken"]
+role_arn = ""
+role_name = "tidewater-buckets"
+role_trusted = []
+runner_user_name = "tidewater-s3-runner"
+sensitivities = ["public", "internal", "confidential", "restricted"]
+serve_host = "127.0.0.1"
+serve_port = 21999
+serve_url = ""
+stale_check_hours = 40
+state_dir = "/nonexistent/example-state"
+stats_refresh_hours = 12
+token_file = "/nonexistent/example.token"
+unfinished_upload_days = 5
+
+[access_log_buckets]
+"eu-west-1" = "example-logs-euw1"
+
+[extra_tags]
+"Team" = "Data and reports"
+
+[kms_keys]
+"eu-west-1" = "arn:aws:kms:eu-west-1:111122223333:alias/example-key"
+
+[layouts]
+"lake" = ["landing=30", "raw"]
+
+[org_accounts]
+
+[retention_presets]
+"short" = 30
+"long" = 400
+
+[transition_presets]
+"ia" = "STANDARD_IA:30"
+"instant" = "GLACIER_IR:60"
+"archive" = "GLACIER:90"
+"deep" = "DEEP_ARCHIVE:180"

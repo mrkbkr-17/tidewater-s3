@@ -1,0 +1,48 @@
+# Image release: on a version tag (vX.Y.Z), build the release image (install contract v1) and attach
+# it to a GitHub release on this repository, with its sha256 and the tools list's install block.
+# The release is as private as the repository. The tag must match the version in pyproject.toml.
+name: image-release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: s3
+          persist-credentials: false
+      - name: The kit commit in uv.lock, and the tag matches the version
+        id: lock
+        working-directory: s3
+        run: |
+          python3 -c 'import tomllib; l = tomllib.load(open("uv.lock", "rb")); print("rev=" + next(p["source"]["git"] for p in l["package"] if p["name"] == "tidewater-toolkit").rsplit("#", 1)[1])' >> "$GITHUB_OUTPUT"
+          v=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          test "v$v" = "$GITHUB_REF_NAME"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/tidewater-toolkit
+          token: ${{ secrets.KIT_READ_TOKEN }}
+          ref: ${{ steps.lock.outputs.rev }}
+          path: kit
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+      - name: Build the image and the release files
+        working-directory: s3
+        env:
+          KIT_DIR: ${{ github.workspace }}/kit
+        run: scripts/build-image.sh "$RUNNER_TEMP/out"
+      - name: The release
+        working-directory: s3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/out/* --verify-tag \
+            --title "Tidewater S3 ${GITHUB_REF_NAME#v}" --notes "Image release (install contract v1). See CHANGELOG.md."

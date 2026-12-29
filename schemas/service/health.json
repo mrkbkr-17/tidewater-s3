@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/health",
+  "description": "Up or down.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "const": "up"
+    },
+    "contract": {
+      "const": "v1"
+    }
+  },
+  "required": [
+    "status",
+    "contract"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,123 @@
+# tw-s3 tables --json
+(document): object
+.analytics?: object or text
+.analytics.*: text
+.arn?: text
+.buckets?: list
+.buckets[]: object
+.buckets[].arn: text
+.buckets[].created: text
+.buckets[].environment: text
+.buckets[].managed: true/false
+.buckets[].name: text
+.buckets[].owner: text
+.buckets[].region: text
+.buckets[].sensitivity: text
+.created?: text
+.differences?: list
+.encryption?: object
+.encryption.*: text
+.environment?: text
+.errors?: object
+.file_removal?: object
+.file_removal.noncurrent_days: whole number
+.file_removal.status: text
+.file_removal.unreferenced_days: whole number
+.managed?: true/false
+.name?: text
+.namespaces?: list
+.namespaces[]: text
+.owner?: text
+.plan?: object
+.plan.account_id: text
+.plan.action: text
+.plan.before: object
+.plan.before.bucket?: null or object
+.plan.before.bucket.encryption: object
+.plan.before.bucket.namespaces: list
+.plan.before.bucket.removal: object
+.plan.before.bucket.storage_class: text
+.plan.before.bucket.tables: whole number
+.plan.before.bucket.tags: object
+.plan.before.catalog?: object
+.plan.before.catalog.identifier: text
+.plan.before.catalog.managed_by: text
+.plan.before.catalog.name: text
+.plan.bucket: text
+.plan.calls: list
+.plan.calls[]: object
+.plan.calls[].operation: text
+.plan.calls[].parameters: object
+.plan.calls[].purpose: text
+.plan.calls[].service: text
+.plan.checksum: text
+.plan.created_by: text
+.plan.expected: object
+.plan.expected.bucket?: null or object
+.plan.expected.bucket.encryption: object
+.plan.expected.bucket.namespaces: list
+.plan.expected.bucket.removal: object
+.plan.expected.bucket.storage_class: text
+.plan.expected.bucket.tables: whole number
+.plan.expected.bucket.tags: object
+.plan.expected.catalog?: text
+.plan.kind: text
+.plan.notes: list
+.plan.notes[]: text
+.plan.region: text
+.plan.request: object
+.plan.request.analytics?: true/false
+.plan.request.choice?: text
+.plan.request.do: text
+.plan.request.environment?: text
+.plan.request.name?: text
+.plan.request.namespaces?: list
+.plan.request.namespaces[]: text
+.plan.request.owner?: text
+.plan.request.region: text
+.plan.request.removal?: object
+.plan.request.removal.noncurrent_days?: whole number
+.plan.request.removal.status: text
+.plan.request.removal.unreferenced_days?: whole number
+.plan.request.sensitivity?: text
+.plan.request.storage?: text
+.plan.version: whole number
+.plan_file?: null
+.region?: text
+.result?: object
+.result.bucket: text
+.result.calls: list
+.result.calls[]: object
+.result.calls[].ok: true/false
+.result.calls[].operation: text
+.result.differences: list
+.result.message: text
+.result.plan_checksum: text
+.result.region: text
+.result.status: text
+.result.undo_file: text
+.sensitivity?: text
+.status?: text
+.storage_class?: text
+.tables?: whole number
+.tables_by_namespace?: object
+.tables_by_namespace.*: whole number
+.tables_more?: true/false
+.tags?: object
+.tags.*: text
+
+# allowed by the schema file, not in these outputs
+.buckets[].unread
+.differences[]
+.errors.*
+.key_trouble
+.plan.calls[].region
+.reasons
+.result.calls[].error
+.result.calls[].job_id
+.result.calls[].skipped
+.result.calls[].support
+.result.details
+.result.differences[]
+.result.not_made
+.result.support

@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A plan for many buckets",
+  "description": "POST /v1/manage-many/plan, GET /v1/manage-many/plan/ID and POST …/leave-out. reading and stopped have plan, state and read only (and message).",
+  "type": "object",
+  "properties": {
+    "plan": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "reading",
+        "ready",
+        "stopped"
+      ]
+    },
+    "read": {
+      "type": "object",
+      "properties": {
+        "done": {
+          "type": "integer"
+        },
+        "of": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "done",
+        "of"
+      ],
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "string"
+    },
+    "all": {
+      "type": "boolean"
+    },
+    "count": {
+      "type": "integer"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "added": {
+            "type": "integer"
+          },
+          "kept": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "value",
+          "added",
+          "kept"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "own_tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "number"
+        },
+        "to": {
+          "type": "number"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "buckets": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "from": {
+          "type": "integer"
+        },
+        "to": {
+          "type": "integer"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bucket": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "adds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "keeps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "bucket",
+              "region",
+              "adds",
+              "keeps"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "q",
+        "total",
+        "page",
+        "pages",
+        "from",
+        "to",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "left_out": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "buckets": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "reason",
+              "why",
+              "count",
+              "buckets"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "total",
+        "groups"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "plan",
+    "state",
+    "read"
+  ],
+  "additionalProperties": false
+}

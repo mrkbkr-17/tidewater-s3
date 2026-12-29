@@ -1,0 +1,36 @@
+# tw-s3 notify --json
+(document): object
+.plan: object
+.plan.account_id: text
+.plan.action: text
+.plan.before: object
+.plan.before.notifications: object
+.plan.before.tags: object
+.plan.before.tags.*: text
+.plan.bucket: text
+.plan.calls: list
+.plan.calls[]: object
+.plan.calls[].operation: text
+.plan.calls[].parameters: object
+.plan.calls[].purpose: text
+.plan.calls[].service: text
+.plan.checksum: text
+.plan.created_by: text
+.plan.expected: object
+.plan.expected.notifications: object
+.plan.expected.notifications.QueueConfigurations: list
+.plan.kind: text
+.plan.notes: list
+.plan.notes[]: text
+.plan.region: text
+.plan.request: object
+.plan.request.event: text
+.plan.request.folder: text
+.plan.request.target: text
+.plan.version: whole number
+.plan_file: null
+.status: text
+
+# allowed by the schema file, not in these outputs
+.plan.calls[].region
+.result

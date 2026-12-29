@@ -1,0 +1,28 @@
+# tw-s3 history --json
+(document): object
+.kept: true/false
+.label: text
+.line: text
+.metric: text
+.metrics: list
+.metrics[]: text
+.months: list
+.months[]: object
+.months[].buckets: whole number
+.months[].end: text
+.months[].label: text
+.months[].last_year: null or number
+.months[].month: text
+.months[].partial: true/false
+.months[].short: text
+.months[].text: text
+.months[].value: number
+.range: text
+.ranges: list
+.ranges[]: text
+.since: text
+.stats: list
+.stats[]: object
+.stats[].label: text
+.stats[].value: text
+.unit: text

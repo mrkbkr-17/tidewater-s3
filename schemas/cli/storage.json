@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 storage --json",
+  "description": "With no change asked: how the bucket's files are stored. With one: a plan.",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "bucket",
+        "region",
+        "status",
+        "facts"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$ref": "../common.json#/$defs/planned"
+    }
+  ]
+}

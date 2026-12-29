@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/buckets/{bucket}/growth",
+  "description": "Why one bucket grew: its size, price and files over the days asked for, what is behind the change, what helps, and what S3 cannot tell.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "detail"
+    },
+    "title": {
+      "type": "string"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/fact"
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/event"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/action"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/link"
+      }
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    },
+    "line": {
+      "type": "string"
+    },
+    "board": {
+      "description": "The panels of the card, one under the other. A bucket measured on one day only has one note.",
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/board_row"
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "facts",
+    "history",
+    "actions",
+    "line",
+    "links",
+    "board"
+  ],
+  "additionalProperties": false
+}

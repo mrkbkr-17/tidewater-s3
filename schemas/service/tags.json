@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/tags",
+  "description": "The tags on the buckets S3 manages, in the shape every tool sends (tidewater_toolkit.tags_used). read_at: when AWS was read; null when it never was. total: how many buckets were read. tags: each tag with its values, the most used first. things: the buckets, each with its tags; id is what /v1/forms/tags?id= takes. own_list: the tags and environments of S3's own settings, as rows of the one list. Tags Tidewater or AWS writes for itself are left out.",
+  "type": "object",
+  "properties": {
+    "read_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "value",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "key",
+          "values"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "things": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "tags"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "total": {
+      "type": "integer"
+    },
+    "own_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "rule": {
+            "enum": [
+              "required",
+              "suggested"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "new_values": {
+            "type": "boolean"
+          },
+          "help": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "rule"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "read_at",
+    "total",
+    "tags",
+    "things"
+  ],
+  "additionalProperties": false
+}

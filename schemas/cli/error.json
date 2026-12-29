@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3: an error, from any command",
+  "description": "Every command answers this when it is refused or fails (exit 1) or is used wrongly (exit 2).",
+  "type": "object",
+  "properties": {
+    "status": {
+      "const": "error"
+    },
+    "error": {
+      "enum": [
+        "settings",
+        "refused",
+        "plan",
+        "aws",
+        "file",
+        "console",
+        "serve",
+        "token",
+        "usage",
+        "internal",
+        "stopped",
+        "off"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "problems": {
+      "description": "Only when error is refused: what is wrong, by field.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "details": {
+      "$ref": "../common.json#/$defs/support_details"
+    },
+    "support": {
+      "$ref": "../common.json#/$defs/support"
+    }
+  },
+  "required": [
+    "status",
+    "error",
+    "message"
+  ],
+  "additionalProperties": false
+}

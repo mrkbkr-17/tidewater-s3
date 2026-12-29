@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/unmanaged",
+  "description": "One part of a search in the buckets S3 does not manage, by name, from the last check. state: ok; never (no check has run yet); old (the kept report is from before this list: a new check makes it). managed, unmanaged: how many buckets there are of each. not_read: buckets the check could not read, which are in neither. found: how many match the search. more: how many of those come after this part; next: ask again with ?after=NEXT for them, null in the last part. reason: as in cli/check.json.",
+  "type": "object",
+  "properties": {
+    "state": {
+      "enum": [
+        "ok",
+        "never",
+        "old"
+      ]
+    },
+    "read_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "managed": {
+      "type": "integer"
+    },
+    "unmanaged": {
+      "type": "integer"
+    },
+    "not_read": {
+      "type": "integer"
+    },
+    "found": {
+      "type": "integer"
+    },
+    "rows": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "created": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The day S3 gives as its creation date (UTC); null when it gives none."
+          },
+          "reason": {
+            "enum": [
+              "none",
+              "other-tool",
+              "refused",
+              "region-off",
+              "old-access"
+            ]
+          },
+          "managed_by": {
+            "type": "string",
+            "description": "Only with other-tool: the value of its ManagedBy tag."
+          }
+        },
+        "required": [
+          "bucket",
+          "region",
+          "created",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "more": {
+      "type": "integer"
+    },
+    "next": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "state",
+    "read_at",
+    "managed",
+    "unmanaged",
+    "not_read",
+    "found",
+    "rows",
+    "more",
+    "next"
+  ],
+  "additionalProperties": false
+}

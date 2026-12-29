@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 rm --json",
+  "description": "A file deleted. delete_marker is the marker's ID (its versions stay); null or \"null\" with --for-good, where versioning is off or paused and a version without an ID is gone for good. With --folder: how many of the folder's files were deleted, and each one that was not or may not have been.",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "status": {
+          "const": "deleted"
+        },
+        "delete_marker": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "example": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "bucket",
+        "key",
+        "status",
+        "delete_marker",
+        "example"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "folder": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "deleted",
+            "partly",
+            "not-deleted"
+          ]
+        },
+        "file_count": {
+          "type": "integer"
+        },
+        "bytes": {
+          "type": "integer"
+        },
+        "deleted_count": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "code",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "unclear": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "code",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "not_sent": {
+          "type": "integer"
+        },
+        "stopped": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "carry_on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "undo_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "example": {
+          "type": "boolean"
+        },
+        "folder_marker_count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bucket",
+        "folder",
+        "status",
+        "file_count",
+        "bytes",
+        "deleted_count",
+        "failed",
+        "unclear",
+        "not_sent",
+        "stopped",
+        "carry_on",
+        "undo_note",
+        "example",
+        "folder_marker_count"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

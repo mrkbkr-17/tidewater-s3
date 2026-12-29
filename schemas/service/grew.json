@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/grew",
+  "description": "The buckets whose storage costs more a month than some days ago, the most first, for the Costs tool. null is not known, never 0. words: why there is no list; empty when state is ok. Dollars a month are list prices for storage only, not a bill.",
+  "type": "object",
+  "properties": {
+    "from": {
+      "const": "s3"
+    },
+    "state": {
+      "enum": [
+        "ok",
+        "never"
+      ]
+    },
+    "words": {
+      "type": "string"
+    },
+    "days": {
+      "enum": [
+        30,
+        90
+      ]
+    },
+    "up_to": {
+      "description": "The newest day measured.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "buckets": {
+      "description": "How many buckets S3 looked at.",
+      "type": "integer"
+    },
+    "grew": {
+      "description": "How many of them cost more.",
+      "type": "integer"
+    },
+    "amount": {
+      "description": "What they cost more together, dollars a month.",
+      "type": "string"
+    },
+    "not_needed": {
+      "description": "The part of amount that is old versions and unfinished uploads.",
+      "type": "string"
+    },
+    "account": {
+      "description": "A mark of the AWS account, as in /v1/unused; never its number.",
+      "type": "string"
+    },
+    "things": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^s3:"
+          },
+          "name": {
+            "type": "string"
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amount": {
+            "description": "Dollars a month more.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gb": {
+            "type": "number"
+          },
+          "percent": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "new",
+              "bigger",
+              "files",
+              "old",
+              "uploads",
+              "class",
+              "unknown"
+            ]
+          },
+          "kind_words": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "parts": {
+            "description": "What the change is made of; the parts add up to it. Empty when it is not known.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "files",
+                    "old",
+                    "uploads",
+                    "class"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "gb": {
+                  "type": "number"
+                },
+                "dollars": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "label",
+                "gb",
+                "dollars"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "since": {
+            "type": "string"
+          },
+          "up_to": {
+            "type": "string"
+          },
+          "late": {
+            "description": "The bucket's region has not answered for some days.",
+            "type": "boolean"
+          },
+          "open": {
+            "$ref": "../common.json#/$defs/page_address"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^/p/"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "region",
+          "owner",
+          "amount",
+          "gb",
+          "percent",
+          "kind",
+          "kind_words",
+          "why",
+          "parts",
+          "since",
+          "up_to",
+          "late",
+          "open",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "from",
+    "state",
+    "words",
+    "days",
+    "up_to",
+    "buckets",
+    "grew",
+    "amount",
+    "not_needed",
+    "things"
+  ]
+}

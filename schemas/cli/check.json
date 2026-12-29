@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 check --json",
+  "description": "Every managed bucket against its recipe.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "clean",
+        "differences"
+      ]
+    },
+    "clean": {
+      "type": "boolean"
+    },
+    "managed": {
+      "type": "integer"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "unmanaged_skipped": {
+      "type": "integer"
+    },
+    "unmanaged": {
+      "description": "Each bucket this tool does not manage, and why it can or cannot be chosen: none (nothing in the way), other-tool (its ManagedBy tag names another tool), refused (AWS does not let this role read its tags), region-off (its region is turned off; it is in errors too, not in unmanaged_skipped) or old-access (access tags of this tool are left on it). Its other tags are never listed. S3 Express buckets are only counted.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "created": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "The day S3 gives as its creation date (UTC); null when it gives none."
+          },
+          "reason": {
+            "enum": [
+              "none",
+              "other-tool",
+              "refused",
+              "region-off",
+              "old-access"
+            ]
+          },
+          "managed_by": {
+            "type": "string",
+            "description": "Only with other-tool: the value of its ManagedBy tag."
+          }
+        },
+        "required": [
+          "bucket",
+          "region",
+          "created",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "not_kept": {
+      "type": "string",
+      "description": "Only with --save, when the state folder takes no files: why this check is not kept for the pages. The exit code is 1."
+    },
+    "buckets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "differs",
+              "missing",
+              "unreadable"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "differences": {
+            "type": "array",
+            "items": {
+              "$ref": "../common.json#/$defs/difference"
+            }
+          },
+          "tags": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "kind": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "emptying": {
+            "type": "string"
+          },
+          "as_found": {
+            "type": "integer",
+            "description": "Only for a bucket managed with only its tags: how many of its settings are as they were found and do not match your rules. They are not in differences."
+          },
+          "retention_days": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "old_version_days": {
+            "type": "integer"
+          },
+          "upload_days": {
+            "type": "integer"
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "size_limit_gb": {
+            "type": "number"
+          },
+          "cors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "policy_size": {
+            "type": "string"
+          },
+          "access_points": {
+            "type": "string"
+          },
+          "fix_plan": {
+            "$ref": "../common.json#/$defs/plan"
+          },
+          "fix_plan_error": {
+            "type": "string"
+          },
+          "scan_blocks": {
+            "description": "Files a malware scan marked as a threat are blocked in this bucket.",
+            "const": true
+          },
+          "scan": {
+            "type": "object",
+            "properties": {
+              "scans": {
+                "type": "integer"
+              },
+              "threats": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false
+          },
+          "exposure": {
+            "type": "object",
+            "properties": {
+              "public_off": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "public_policy": {
+                "type": "boolean"
+              },
+              "other_accounts": {
+                "type": "integer"
+              },
+              "other_by_grant": {
+                "type": "integer"
+              },
+              "tls_only": {
+                "type": "boolean"
+              },
+              "encryption": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kms_expected": {
+                "type": "boolean"
+              },
+              "public_acl": {
+                "type": "boolean"
+              },
+              "acl_accounts": {
+                "type": "integer"
+              },
+              "open_points": {
+                "type": "integer"
+              },
+              "account_off": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "public_off",
+              "public_policy",
+              "other_accounts",
+              "other_by_grant",
+              "tls_only",
+              "encryption",
+              "kms_expected"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "bucket",
+          "region",
+          "status",
+          "message",
+          "differences",
+          "tags"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string",
+            "description": "Why, in plain words with what to do next; error is AWS's own code, for scripts."
+          },
+          "details": {
+            "$ref": "../common.json#/$defs/support_details"
+          },
+          "support": {
+            "$ref": "../common.json#/$defs/support"
+          }
+        },
+        "required": [
+          "bucket",
+          "region",
+          "error",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "refused": {
+      "description": "Buckets whose tags this role may not read (counted in unmanaged_skipped); left out when there are none.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string",
+            "description": "Why, in plain words with what to do next; error is AWS's own code, for scripts."
+          },
+          "details": {
+            "$ref": "../common.json#/$defs/support_details"
+          },
+          "support": {
+            "$ref": "../common.json#/$defs/support"
+          }
+        },
+        "required": [
+          "bucket",
+          "region",
+          "error",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "plan_files": {
+      "description": "With --fix-plan: each saved repair plan's file, by bucket.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "status",
+    "clean",
+    "managed",
+    "counts",
+    "unmanaged_skipped",
+    "unmanaged",
+    "buckets",
+    "errors"
+  ],
+  "additionalProperties": false
+}

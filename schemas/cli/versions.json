@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 versions --json",
+  "description": "One page of one file's versions and delete markers, newest first. next: the mark --after takes for the next page. pick and restore_command: the newest older version with content (on the first page), or with --at the version that was the file at asked_time; restore_command is null when that is the file as it is now. state_then: with --at, whether the file was there, deleted or not there yet. looked_at: how many versions and delete markers were read.",
+  "type": "object",
+  "properties": {
+    "bucket": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "key": {
+      "type": "string"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "version_id": {
+            "type": "string"
+          },
+          "latest": {
+            "type": "boolean"
+          },
+          "deleted": {
+            "type": "boolean"
+          },
+          "size": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "storage_class": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "archive": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Null for a file that can be read at once. Not told for Intelligent-Tiering files in an archive tier.",
+            "properties": {
+              "state": {
+                "enum": [
+                  "archived",
+                  "restoring",
+                  "restored"
+                ]
+              },
+              "until": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "state",
+              "until"
+            ],
+            "additionalProperties": false
+          },
+          "modified": {
+            "type": "string"
+          },
+          "days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Whole days since it was written; below 0 when its date is a day or more ahead, null when S3 gives no date."
+          }
+        },
+        "required": [
+          "version_id",
+          "latest",
+          "deleted",
+          "size",
+          "storage_class",
+          "archive",
+          "modified",
+          "days"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "count": {
+      "type": "integer"
+    },
+    "looked_at": {
+      "type": "integer"
+    },
+    "next": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "first_page": {
+      "type": "boolean"
+    },
+    "asked_time": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state_then": {
+      "enum": [
+        "there",
+        "deleted",
+        "not yet",
+        null
+      ]
+    },
+    "pick": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "restore_command": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "example": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "bucket",
+    "region",
+    "key",
+    "entries",
+    "count",
+    "looked_at",
+    "next",
+    "first_page",
+    "asked_time",
+    "state_then",
+    "pick",
+    "restore_command",
+    "example"
+  ],
+  "additionalProperties": false
+}

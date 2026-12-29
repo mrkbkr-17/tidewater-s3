@@ -1,0 +1,12 @@
+# tw-s3 sizes --json
+(document): object
+.at: text
+.buckets: list
+.buckets[]: object
+.buckets[].bucket: text
+.buckets[].limit_gb: number
+.buckets[].percent: number
+.buckets[].size_gb: number
+.buckets[].source: text
+.buckets[].state: text
+.over: whole number

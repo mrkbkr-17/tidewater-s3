@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/overview/charts",
+  "description": "The Overview's charts over time.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "charts"
+    },
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "from": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    },
+    "ranges": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "range": {
+      "type": "string"
+    },
+    "off_word": {
+      "type": "string"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "ink": {
+            "type": "string"
+          },
+          "since": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "../common.json#/$defs/point"
+            }
+          },
+          "warn": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "ink",
+          "points"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          },
+          "routine": {
+            "type": "boolean"
+          },
+          "ink": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "at",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "line",
+    "from",
+    "to",
+    "ranges",
+    "off_word",
+    "metrics",
+    "events"
+  ],
+  "additionalProperties": false
+}

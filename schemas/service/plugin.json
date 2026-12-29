@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/plugin.json",
+  "description": "What the tool adds to the console.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "naming": {
+      "description": "The patterns S3 names things by that the shared naming file does not hold, for the console's Settings > Naming.",
+      "type": "object",
+      "properties": {
+        "access_point": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "access_point"
+      ],
+      "additionalProperties": false
+    },
+    "needs_you": {
+      "description": "The kinds of things under Needs you, for the console's messages; asks_aws: whether reading them calls AWS.",
+      "type": "object",
+      "properties": {
+        "asks_aws": {
+          "const": false
+        },
+        "kinds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "one": {
+                "type": "string"
+              },
+              "many": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "name",
+              "one",
+              "many"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "asks_aws",
+        "kinds"
+      ],
+      "additionalProperties": false
+    },
+    "base_url": {
+      "type": "string"
+    },
+    "section": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "group"
+      ],
+      "additionalProperties": false
+    },
+    "openapi": {
+      "type": "string"
+    },
+    "tabs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "who": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "page": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "summary",
+                  "list"
+                ]
+              },
+              "source": {
+                "$ref": "../common.json#/$defs/page_address"
+              }
+            },
+            "required": [
+              "kind",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "find": {
+            "type": "boolean"
+          },
+          "words": {
+            "description": "Everyday words the console's search also finds the tab by; never shown.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "who",
+          "page",
+          "words"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "request_types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "form": {
+            "$ref": "../common.json#/$defs/form_address"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "form"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tasks": {
+      "description": "What the console's search offers to do: each opens a tab, a page or a form that is there, and changes nothing by itself. While S3 is not connected, or off for now, only New bucket.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "line": {
+            "type": "string"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "common": {
+            "const": true
+          },
+          "who": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "opens": {
+            "description": "Exactly one of the three: the key of a tab, the address of a page (New bucket while S3 is not connected: the console shows the setup there), or the address of a form.",
+            "type": "object",
+            "properties": {
+              "tab": {
+                "type": "string"
+              },
+              "page": {
+                "$ref": "../common.json#/$defs/page_address"
+              },
+              "form": {
+                "$ref": "../common.json#/$defs/form_address"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "line",
+          "words",
+          "who",
+          "opens"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "page": {
+            "description": "The agent's own page (figures, How it works, runs), read by the console's agent page.",
+            "$ref": "../common.json#/$defs/page_address"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "page"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "now_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "home": {
+      "type": "object",
+      "properties": {
+        "lead": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "lead"
+      ],
+      "additionalProperties": false
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "line": {
+          "type": "string"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "line": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "choice",
+                        "list",
+                        "number",
+                        "text",
+                        "toggle"
+                      ]
+                    },
+                    "help": {
+                      "type": "string"
+                    },
+                    "default": {
+                      "type": [
+                        "boolean",
+                        "integer",
+                        "string",
+                        "array"
+                      ],
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "min": {
+                      "type": "integer"
+                    },
+                    "max": {
+                      "type": "integer"
+                    },
+                    "step": {
+                      "type": "integer"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "value",
+                          "label"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "max_length": {
+                      "type": "integer"
+                    },
+                    "placeholder": {
+                      "type": "string"
+                    },
+                    "needs_aws": {
+                      "type": "boolean"
+                    },
+                    "asks_line": {
+                      "type": "string"
+                    },
+                    "words": {
+                      "description": "Everyday words the console's search also finds the setting by; never shown.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "label",
+                    "kind",
+                    "words"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "line",
+              "fields"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "line",
+        "sections"
+      ],
+      "additionalProperties": false
+    },
+    "setup_page": {
+      "const": true
+    },
+    "setup_steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "aws-connect"
+            ]
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "choice"
+                  ]
+                },
+                "default": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "hint": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "key",
+                "label",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "endpoint"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "id",
+    "name",
+    "version",
+    "naming",
+    "needs_you",
+    "base_url",
+    "section",
+    "openapi",
+    "tabs",
+    "request_types",
+    "tasks",
+    "agents",
+    "now_checks",
+    "settings"
+  ],
+  "additionalProperties": false
+}

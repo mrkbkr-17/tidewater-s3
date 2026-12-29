@@ -1,0 +1,1189 @@
+{
+ "replication": {
+  "offline": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "CreateRole",
+     "parameters": {
+      "RoleName": "tidewater-s3-replication",
+      "AssumeRolePolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": [\"s3.amazonaws.com\", \"batchoperations.s3.amazonaws.com\"]}, \"Action\": \"sts:AssumeRole\", \"Condition\": {\"StringEquals\": {\"aws:SourceAccount\": \"111122223333\"}}}]}",
+      "Description": "Tidewater S3: the role S3 uses to copy objects between managed buckets",
+      "MaxSessionDuration": 3600,
+      "Tags": [
+       {
+        "Key": "ManagedBy",
+        "Value": "made-up"
+       }
+      ]
+     },
+     "purpose": "make the replication role tidewater-s3-replication",
+     "service": "iam",
+     "region": "us-east-1"
+    },
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ReadSourceSettings\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*\", \"Action\": [\"s3:GetReplicationConfiguration\", \"s3:ListBucket\", \"s3:PutInventoryConfiguration\"]}, {\"Sid\": \"ReadVersionsToCopy\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*/*\", \"Action\": [\"s3:GetObjectVersionForReplication\", \"s3:GetObjectVersionAcl\", \"s3:GetObjectVersionTagging\", \"s3:GetObjectRetention\", \"s3:GetObjectLegalHold\", \"s3:InitiateReplication\"]}, {\"Sid\": \"WriteCopies\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*/*\", \"Action\": [\"s3:ReplicateObject\", \"s3:ReplicateDelete\", \"s3:ReplicateTags\", \"s3:ObjectOwnerOverrideToBucketOwner\"]}, {\"Sid\": \"KeysThroughS3Only\", \"Effect\": \"Allow\", \"Resource\": \"*\", \"Condition\": {\"StringLike\": {\"kms:ViaService\": \"s3.*.amazonaws.com\"}}, \"Action\": [\"kms:Decrypt\", \"kms:Encrypt\", \"kms:GenerateDataKey\"]}]}"
+     },
+     "purpose": "set what S3 may do with tidewater-s3-replication (copy object versions; keys only through S3)",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [],
+   "refused": [],
+   "settings_lines": {
+    "replication_role_arn": "arn:aws:iam::111122223333:role/tidewater-s3-replication"
+   },
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": []
+  },
+  "not there": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "CreateRole",
+     "parameters": {
+      "RoleName": "tidewater-s3-replication",
+      "AssumeRolePolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": [\"s3.amazonaws.com\", \"batchoperations.s3.amazonaws.com\"]}, \"Action\": \"sts:AssumeRole\", \"Condition\": {\"StringEquals\": {\"aws:SourceAccount\": \"111122223333\"}}}]}",
+      "Description": "Tidewater S3: the role S3 uses to copy objects between managed buckets",
+      "MaxSessionDuration": 3600,
+      "Tags": [
+       {
+        "Key": "ManagedBy",
+        "Value": "made-up"
+       }
+      ]
+     },
+     "purpose": "make the replication role tidewater-s3-replication",
+     "service": "iam",
+     "region": "us-east-1"
+    },
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ReadSourceSettings\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*\", \"Action\": [\"s3:GetReplicationConfiguration\", \"s3:ListBucket\", \"s3:PutInventoryConfiguration\"]}, {\"Sid\": \"ReadVersionsToCopy\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*/*\", \"Action\": [\"s3:GetObjectVersionForReplication\", \"s3:GetObjectVersionAcl\", \"s3:GetObjectVersionTagging\", \"s3:GetObjectRetention\", \"s3:GetObjectLegalHold\", \"s3:InitiateReplication\"]}, {\"Sid\": \"WriteCopies\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*/*\", \"Action\": [\"s3:ReplicateObject\", \"s3:ReplicateDelete\", \"s3:ReplicateTags\", \"s3:ObjectOwnerOverrideToBucketOwner\"]}, {\"Sid\": \"KeysThroughS3Only\", \"Effect\": \"Allow\", \"Resource\": \"*\", \"Condition\": {\"StringLike\": {\"kms:ViaService\": \"s3.*.amazonaws.com\"}}, \"Action\": [\"kms:Decrypt\", \"kms:Encrypt\", \"kms:GenerateDataKey\"]}]}"
+     },
+     "purpose": "set what S3 may do with tidewater-s3-replication (copy object versions; keys only through S3)",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [],
+   "refused": [],
+   "settings_lines": {
+    "replication_role_arn": "arn:aws:iam::111122223333:role/tidewater-s3-replication"
+   },
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-replication"
+     }
+    ]
+   ]
+  },
+  "no permissions": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ReadSourceSettings\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*\", \"Action\": [\"s3:GetReplicationConfiguration\", \"s3:ListBucket\", \"s3:PutInventoryConfiguration\"]}, {\"Sid\": \"ReadVersionsToCopy\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*/*\", \"Action\": [\"s3:GetObjectVersionForReplication\", \"s3:GetObjectVersionAcl\", \"s3:GetObjectVersionTagging\", \"s3:GetObjectRetention\", \"s3:GetObjectLegalHold\", \"s3:InitiateReplication\"]}, {\"Sid\": \"WriteCopies\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*/*\", \"Action\": [\"s3:ReplicateObject\", \"s3:ReplicateDelete\", \"s3:ReplicateTags\", \"s3:ObjectOwnerOverrideToBucketOwner\"]}, {\"Sid\": \"KeysThroughS3Only\", \"Effect\": \"Allow\", \"Resource\": \"*\", \"Condition\": {\"StringLike\": {\"kms:ViaService\": \"s3.*.amazonaws.com\"}}, \"Action\": [\"kms:Decrypt\", \"kms:Encrypt\", \"kms:GenerateDataKey\"]}]}"
+     },
+     "purpose": "set what S3 may do with tidewater-s3-replication (copy object versions; keys only through S3)",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [
+    "replication role tidewater-s3-replication: there, trusted by S3 for this account"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "replication_role_arn": "arn:aws:iam::111122223333:role/tidewater-s3-replication"
+   },
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-replication"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication"
+     }
+    ]
+   ]
+  },
+  "other trust": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "UpdateAssumeRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": [\"s3.amazonaws.com\", \"batchoperations.s3.amazonaws.com\"]}, \"Action\": \"sts:AssumeRole\", \"Condition\": {\"StringEquals\": {\"aws:SourceAccount\": \"111122223333\"}}}]}"
+     },
+     "purpose": "let only S3 (for this account) use tidewater-s3-replication",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [
+    "replication role tidewater-s3-replication: its permissions are as they should be"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "replication_role_arn": "arn:aws:iam::111122223333:role/tidewater-s3-replication"
+   },
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {
+    "tidewater-s3-replication": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::444455556666:root"
+       },
+       "Action": "sts:AssumeRole"
+      }
+     ]
+    }
+   },
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-replication"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication"
+     }
+    ]
+   ]
+  },
+  "other trust, no permissions": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "UpdateAssumeRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": [\"s3.amazonaws.com\", \"batchoperations.s3.amazonaws.com\"]}, \"Action\": \"sts:AssumeRole\", \"Condition\": {\"StringEquals\": {\"aws:SourceAccount\": \"111122223333\"}}}]}"
+     },
+     "purpose": "let only S3 (for this account) use tidewater-s3-replication",
+     "service": "iam",
+     "region": "us-east-1"
+    },
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ReadSourceSettings\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*\", \"Action\": [\"s3:GetReplicationConfiguration\", \"s3:ListBucket\", \"s3:PutInventoryConfiguration\"]}, {\"Sid\": \"ReadVersionsToCopy\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*/*\", \"Action\": [\"s3:GetObjectVersionForReplication\", \"s3:GetObjectVersionAcl\", \"s3:GetObjectVersionTagging\", \"s3:GetObjectRetention\", \"s3:GetObjectLegalHold\", \"s3:InitiateReplication\"]}, {\"Sid\": \"WriteCopies\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*/*\", \"Action\": [\"s3:ReplicateObject\", \"s3:ReplicateDelete\", \"s3:ReplicateTags\", \"s3:ObjectOwnerOverrideToBucketOwner\"]}, {\"Sid\": \"KeysThroughS3Only\", \"Effect\": \"Allow\", \"Resource\": \"*\", \"Condition\": {\"StringLike\": {\"kms:ViaService\": \"s3.*.amazonaws.com\"}}, \"Action\": [\"kms:Decrypt\", \"kms:Encrypt\", \"kms:GenerateDataKey\"]}]}"
+     },
+     "purpose": "set what S3 may do with tidewater-s3-replication (copy object versions; keys only through S3)",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [],
+   "refused": [],
+   "settings_lines": {
+    "replication_role_arn": "arn:aws:iam::111122223333:role/tidewater-s3-replication"
+   },
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {
+    "tidewater-s3-replication": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::444455556666:root"
+       },
+       "Action": "sts:AssumeRole"
+      }
+     ]
+    }
+   },
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-replication"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication"
+     }
+    ]
+   ]
+  },
+  "other permissions": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ReadSourceSettings\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*\", \"Action\": [\"s3:GetReplicationConfiguration\", \"s3:ListBucket\", \"s3:PutInventoryConfiguration\"]}, {\"Sid\": \"ReadVersionsToCopy\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*/*\", \"Action\": [\"s3:GetObjectVersionForReplication\", \"s3:GetObjectVersionAcl\", \"s3:GetObjectVersionTagging\", \"s3:GetObjectRetention\", \"s3:GetObjectLegalHold\", \"s3:InitiateReplication\"]}, {\"Sid\": \"WriteCopies\", \"Effect\": \"Allow\", \"Resource\": \"arn:aws:s3:::*/*\", \"Action\": [\"s3:ReplicateObject\", \"s3:ReplicateDelete\", \"s3:ReplicateTags\", \"s3:ObjectOwnerOverrideToBucketOwner\"]}, {\"Sid\": \"KeysThroughS3Only\", \"Effect\": \"Allow\", \"Resource\": \"*\", \"Condition\": {\"StringLike\": {\"kms:ViaService\": \"s3.*.amazonaws.com\"}}, \"Action\": [\"kms:Decrypt\", \"kms:Encrypt\", \"kms:GenerateDataKey\"]}]}"
+     },
+     "purpose": "put back what S3 may do with tidewater-s3-replication (copy object versions; keys only through S3)",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [
+    "replication role tidewater-s3-replication: there, trusted by S3 for this account"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "replication_role_arn": "arn:aws:iam::111122223333:role/tidewater-s3-replication"
+   },
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-replication"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication"
+     }
+    ]
+   ]
+  },
+  "right": {
+   "account_id": "111122223333",
+   "calls": [],
+   "already": [
+    "replication role tidewater-s3-replication: there, trusted by S3 for this account",
+    "replication role tidewater-s3-replication: its permissions are as they should be"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "replication_role_arn": "arn:aws:iam::111122223333:role/tidewater-s3-replication"
+   },
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-replication"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication"
+     }
+    ]
+   ]
+  },
+  "right, another order": {
+   "account_id": "111122223333",
+   "calls": [],
+   "already": [
+    "replication role tidewater-s3-replication: there, trusted by S3 for this account",
+    "replication role tidewater-s3-replication: its permissions are as they should be"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "replication_role_arn": "arn:aws:iam::111122223333:role/tidewater-s3-replication"
+   },
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-replication"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication"
+     }
+    ]
+   ]
+  },
+  "role not read": {
+   "stops": "Refused: AccessDenied",
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-replication"
+     }
+    ]
+   ]
+  },
+  "permissions not read": {
+   "stops": "Refused: AccessDenied",
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-replication"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-replication",
+      "PolicyName": "tidewater-s3-replication"
+     }
+    ]
+   ]
+  }
+ },
+ "scanner": {
+  "offline": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "CreateRole",
+     "parameters": {
+      "RoleName": "tidewater-s3-malware",
+      "AssumeRolePolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": \"malware-protection-plan.guardduty.amazonaws.com\"}, \"Action\": \"sts:AssumeRole\", \"Condition\": {\"StringEquals\": {\"aws:SourceAccount\": \"111122223333\"}, \"ArnLike\": {\"aws:SourceArn\": \"arn:aws:guardduty:*:111122223333:malware-protection-plan/*\"}}}]}",
+      "Tags": [
+       {
+        "Key": "ManagedBy",
+        "Value": "made-up"
+       }
+      ]
+     },
+     "purpose": "Make the GuardDuty upload scanning role",
+     "service": "iam",
+     "region": "us-east-1"
+    },
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-s3-malware",
+      "PolicyName": "UploadScanning",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Resource\": \"arn:aws:events:*:111122223333:rule/DO-NOT-DELETE-AmazonGuardDutyMalwareProtectionS3*\", \"Action\": [\"events:PutRule\", \"events:DeleteRule\", \"events:PutTargets\", \"events:RemoveTargets\"], \"Condition\": {\"StringEquals\": {\"events:ManagedBy\": \"malware-protection-plan.guardduty.amazonaws.com\"}}}, {\"Effect\": \"Allow\", \"Resource\": \"arn:aws:events:*:111122223333:rule/DO-NOT-DELETE-AmazonGuardDutyMalwareProtectionS3*\", \"Action\": [\"events:DescribeRule\", \"events:ListTargetsByRule\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one\", \"arn:aws:s3:::example-two\"], \"Action\": [\"s3:GetBucketNotification\", \"s3:PutBucketNotification\", \"s3:ListBucket\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one/malware-protection-resource-validation-object\", \"arn:aws:s3:::example-two/malware-protection-resource-validation-object\"], \"Action\": [\"s3:PutObject\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one/*\", \"arn:aws:s3:::example-two/*\"], \"Action\": [\"s3:GetObject\", \"s3:GetObjectVersion\", \"s3:GetObjectTagging\", \"s3:GetObjectVersionTagging\", \"s3:PutObjectTagging\", \"s3:PutObjectVersionTagging\"]}, {\"Effect\": \"Allow\", \"Resource\": \"arn:aws:kms:*:111122223333:key/*\", \"Action\": [\"kms:GenerateDataKey\", \"kms:Decrypt\"], \"Condition\": {\"StringLike\": {\"kms:ViaService\": \"s3.*.amazonaws.com\", \"kms:EncryptionContext:aws:s3:arn\": [\"arn:aws:s3:::example-one\", \"arn:aws:s3:::example-two\", \"arn:aws:s3:::example-one/*\", \"arn:aws:s3:::example-two/*\"]}}}]}"
+     },
+     "purpose": "Scope scanning to scan_buckets",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [],
+   "refused": [],
+   "settings_lines": {},
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": []
+  },
+  "not there": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "CreateRole",
+     "parameters": {
+      "RoleName": "tidewater-s3-malware",
+      "AssumeRolePolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"Service\": \"malware-protection-plan.guardduty.amazonaws.com\"}, \"Action\": \"sts:AssumeRole\", \"Condition\": {\"StringEquals\": {\"aws:SourceAccount\": \"111122223333\"}, \"ArnLike\": {\"aws:SourceArn\": \"arn:aws:guardduty:*:111122223333:malware-protection-plan/*\"}}}]}",
+      "Tags": [
+       {
+        "Key": "ManagedBy",
+        "Value": "made-up"
+       }
+      ]
+     },
+     "purpose": "Make the GuardDuty upload scanning role",
+     "service": "iam",
+     "region": "us-east-1"
+    },
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-s3-malware",
+      "PolicyName": "UploadScanning",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Resource\": \"arn:aws:events:*:111122223333:rule/DO-NOT-DELETE-AmazonGuardDutyMalwareProtectionS3*\", \"Action\": [\"events:PutRule\", \"events:DeleteRule\", \"events:PutTargets\", \"events:RemoveTargets\"], \"Condition\": {\"StringEquals\": {\"events:ManagedBy\": \"malware-protection-plan.guardduty.amazonaws.com\"}}}, {\"Effect\": \"Allow\", \"Resource\": \"arn:aws:events:*:111122223333:rule/DO-NOT-DELETE-AmazonGuardDutyMalwareProtectionS3*\", \"Action\": [\"events:DescribeRule\", \"events:ListTargetsByRule\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one\", \"arn:aws:s3:::example-two\"], \"Action\": [\"s3:GetBucketNotification\", \"s3:PutBucketNotification\", \"s3:ListBucket\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one/malware-protection-resource-validation-object\", \"arn:aws:s3:::example-two/malware-protection-resource-validation-object\"], \"Action\": [\"s3:PutObject\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one/*\", \"arn:aws:s3:::example-two/*\"], \"Action\": [\"s3:GetObject\", \"s3:GetObjectVersion\", \"s3:GetObjectTagging\", \"s3:GetObjectVersionTagging\", \"s3:PutObjectTagging\", \"s3:PutObjectVersionTagging\"]}, {\"Effect\": \"Allow\", \"Resource\": \"arn:aws:kms:*:111122223333:key/*\", \"Action\": [\"kms:GenerateDataKey\", \"kms:Decrypt\"], \"Condition\": {\"StringLike\": {\"kms:ViaService\": \"s3.*.amazonaws.com\", \"kms:EncryptionContext:aws:s3:arn\": [\"arn:aws:s3:::example-one\", \"arn:aws:s3:::example-two\", \"arn:aws:s3:::example-one/*\", \"arn:aws:s3:::example-two/*\"]}}}]}"
+     },
+     "purpose": "Scope scanning to scan_buckets",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [],
+   "refused": [],
+   "settings_lines": {},
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-malware"
+     }
+    ]
+   ]
+  },
+  "no permissions": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-s3-malware",
+      "PolicyName": "UploadScanning",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Resource\": \"arn:aws:events:*:111122223333:rule/DO-NOT-DELETE-AmazonGuardDutyMalwareProtectionS3*\", \"Action\": [\"events:PutRule\", \"events:DeleteRule\", \"events:PutTargets\", \"events:RemoveTargets\"], \"Condition\": {\"StringEquals\": {\"events:ManagedBy\": \"malware-protection-plan.guardduty.amazonaws.com\"}}}, {\"Effect\": \"Allow\", \"Resource\": \"arn:aws:events:*:111122223333:rule/DO-NOT-DELETE-AmazonGuardDutyMalwareProtectionS3*\", \"Action\": [\"events:DescribeRule\", \"events:ListTargetsByRule\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one\", \"arn:aws:s3:::example-two\"], \"Action\": [\"s3:GetBucketNotification\", \"s3:PutBucketNotification\", \"s3:ListBucket\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one/malware-protection-resource-validation-object\", \"arn:aws:s3:::example-two/malware-protection-resource-validation-object\"], \"Action\": [\"s3:PutObject\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one/*\", \"arn:aws:s3:::example-two/*\"], \"Action\": [\"s3:GetObject\", \"s3:GetObjectVersion\", \"s3:GetObjectTagging\", \"s3:GetObjectVersionTagging\", \"s3:PutObjectTagging\", \"s3:PutObjectVersionTagging\"]}, {\"Effect\": \"Allow\", \"Resource\": \"arn:aws:kms:*:111122223333:key/*\", \"Action\": [\"kms:GenerateDataKey\", \"kms:Decrypt\"], \"Condition\": {\"StringLike\": {\"kms:ViaService\": \"s3.*.amazonaws.com\", \"kms:EncryptionContext:aws:s3:arn\": [\"arn:aws:s3:::example-one\", \"arn:aws:s3:::example-two\", \"arn:aws:s3:::example-one/*\", \"arn:aws:s3:::example-two/*\"]}}}]}"
+     },
+     "purpose": "Scope scanning to scan_buckets",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [],
+   "refused": [],
+   "settings_lines": {},
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-malware"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-malware",
+      "PolicyName": "UploadScanning"
+     }
+    ]
+   ]
+  },
+  "other trust": {
+   "stops": "ValueError: the scanner role already exists with different trust",
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-malware"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-malware",
+      "PolicyName": "UploadScanning"
+     }
+    ]
+   ]
+  },
+  "other trust, no permissions": {
+   "stops": "ValueError: the scanner role already exists with different trust",
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-malware"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-malware",
+      "PolicyName": "UploadScanning"
+     }
+    ]
+   ]
+  },
+  "other permissions": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-s3-malware",
+      "PolicyName": "UploadScanning",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Resource\": \"arn:aws:events:*:111122223333:rule/DO-NOT-DELETE-AmazonGuardDutyMalwareProtectionS3*\", \"Action\": [\"events:PutRule\", \"events:DeleteRule\", \"events:PutTargets\", \"events:RemoveTargets\"], \"Condition\": {\"StringEquals\": {\"events:ManagedBy\": \"malware-protection-plan.guardduty.amazonaws.com\"}}}, {\"Effect\": \"Allow\", \"Resource\": \"arn:aws:events:*:111122223333:rule/DO-NOT-DELETE-AmazonGuardDutyMalwareProtectionS3*\", \"Action\": [\"events:DescribeRule\", \"events:ListTargetsByRule\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one\", \"arn:aws:s3:::example-two\"], \"Action\": [\"s3:GetBucketNotification\", \"s3:PutBucketNotification\", \"s3:ListBucket\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one/malware-protection-resource-validation-object\", \"arn:aws:s3:::example-two/malware-protection-resource-validation-object\"], \"Action\": [\"s3:PutObject\"]}, {\"Effect\": \"Allow\", \"Resource\": [\"arn:aws:s3:::example-one/*\", \"arn:aws:s3:::example-two/*\"], \"Action\": [\"s3:GetObject\", \"s3:GetObjectVersion\", \"s3:GetObjectTagging\", \"s3:GetObjectVersionTagging\", \"s3:PutObjectTagging\", \"s3:PutObjectVersionTagging\"]}, {\"Effect\": \"Allow\", \"Resource\": \"arn:aws:kms:*:111122223333:key/*\", \"Action\": [\"kms:GenerateDataKey\", \"kms:Decrypt\"], \"Condition\": {\"StringLike\": {\"kms:ViaService\": \"s3.*.amazonaws.com\", \"kms:EncryptionContext:aws:s3:arn\": [\"arn:aws:s3:::example-one\", \"arn:aws:s3:::example-two\", \"arn:aws:s3:::example-one/*\", \"arn:aws:s3:::example-two/*\"]}}}]}"
+     },
+     "purpose": "Scope scanning to scan_buckets",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [],
+   "refused": [],
+   "settings_lines": {},
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-malware"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-malware",
+      "PolicyName": "UploadScanning"
+     }
+    ]
+   ]
+  },
+  "right": {
+   "account_id": "111122223333",
+   "calls": [],
+   "already": [
+    "GuardDuty upload scanning role is configured"
+   ],
+   "refused": [],
+   "settings_lines": {},
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-malware"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-malware",
+      "PolicyName": "UploadScanning"
+     }
+    ]
+   ]
+  },
+  "right, another order": {
+   "account_id": "111122223333",
+   "calls": [],
+   "already": [
+    "GuardDuty upload scanning role is configured"
+   ],
+   "refused": [],
+   "settings_lines": {},
+   "role_check": null,
+   "then": [],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-malware"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-malware",
+      "PolicyName": "UploadScanning"
+     }
+    ]
+   ]
+  },
+  "role not read": {
+   "stops": "Refused: AccessDenied",
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-malware"
+     }
+    ]
+   ]
+  },
+  "permissions not read": {
+   "stops": "Refused: AccessDenied",
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-s3-malware"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-s3-malware",
+      "PolicyName": "UploadScanning"
+     }
+    ]
+   ]
+  }
+ },
+ "organization": {
+  "offline": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "CreateRole",
+     "parameters": {
+      "RoleName": "tidewater-buckets-org-read",
+      "AssumeRolePolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"AWS\": [\"arn:aws:iam::111122223333:role/service\", \"arn:aws:iam::111122223333:role/second\"]}, \"Action\": \"sts:AssumeRole\"}]}",
+      "Description": "Tidewater S3: reads the organization's list of accounts, nothing else",
+      "MaxSessionDuration": 3600,
+      "Tags": [
+       {
+        "Key": "ManagedBy",
+        "Value": "tidewater-s3/setup"
+       }
+      ]
+     },
+     "purpose": "make the read-only role tidewater-buckets-org-read",
+     "service": "iam",
+     "region": "us-east-1"
+    },
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ListAccountsOnly\", \"Effect\": \"Allow\", \"Action\": \"organizations:ListAccounts\", \"Resource\": \"*\"}]}"
+     },
+     "purpose": "let tidewater-buckets-org-read list the organization's accounts (organizations:ListAccounts), nothing else",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [],
+   "refused": [],
+   "settings_lines": {
+    "org_accounts_from": "organizations",
+    "org_role_arn": "arn:aws:iam::111122223333:role/tidewater-buckets-org-read"
+   },
+   "role_check": null,
+   "then": [
+    "sign in to the organization's management account (or a delegated administrator that may list accounts) as someone who may manage IAM, and run this again there to see the plan read from that account",
+    "with the owner's yes, run it there with --apply; it makes only this role, nothing in the member accounts",
+    "let the service's own sign-in use the role: sts:AssumeRole on its ARN, in the account the service runs in",
+    "each account the tab lists needs the tool's role (role_name) trusting the service's sign-in, as today"
+   ],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": []
+  },
+  "not there": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "CreateRole",
+     "parameters": {
+      "RoleName": "tidewater-buckets-org-read",
+      "AssumeRolePolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"AWS\": [\"arn:aws:iam::111122223333:role/service\", \"arn:aws:iam::111122223333:role/second\"]}, \"Action\": \"sts:AssumeRole\"}]}",
+      "Description": "Tidewater S3: reads the organization's list of accounts, nothing else",
+      "MaxSessionDuration": 3600,
+      "Tags": [
+       {
+        "Key": "ManagedBy",
+        "Value": "tidewater-s3/setup"
+       }
+      ]
+     },
+     "purpose": "make the read-only role tidewater-buckets-org-read",
+     "service": "iam",
+     "region": "us-east-1"
+    },
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ListAccountsOnly\", \"Effect\": \"Allow\", \"Action\": \"organizations:ListAccounts\", \"Resource\": \"*\"}]}"
+     },
+     "purpose": "let tidewater-buckets-org-read list the organization's accounts (organizations:ListAccounts), nothing else",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [
+    "this is the organization's management account"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "org_accounts_from": "organizations",
+    "org_role_arn": "arn:aws:iam::111122223333:role/tidewater-buckets-org-read"
+   },
+   "role_check": null,
+   "then": [
+    "sign in to the organization's management account (or a delegated administrator that may list accounts) as someone who may manage IAM, and run this again there to see the plan read from that account",
+    "with the owner's yes, run it there with --apply; it makes only this role, nothing in the member accounts",
+    "let the service's own sign-in use the role: sts:AssumeRole on its ARN, in the account the service runs in",
+    "each account the tab lists needs the tool's role (role_name) trusting the service's sign-in, as today"
+   ],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-buckets-org-read"
+     }
+    ]
+   ]
+  },
+  "no permissions": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ListAccountsOnly\", \"Effect\": \"Allow\", \"Action\": \"organizations:ListAccounts\", \"Resource\": \"*\"}]}"
+     },
+     "purpose": "let tidewater-buckets-org-read list the organization's accounts (organizations:ListAccounts), nothing else",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [
+    "this is the organization's management account",
+    "role tidewater-buckets-org-read: there, trusted as set"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "org_accounts_from": "organizations",
+    "org_role_arn": "arn:aws:iam::111122223333:role/tidewater-buckets-org-read"
+   },
+   "role_check": null,
+   "then": [
+    "sign in to the organization's management account (or a delegated administrator that may list accounts) as someone who may manage IAM, and run this again there to see the plan read from that account",
+    "with the owner's yes, run it there with --apply; it makes only this role, nothing in the member accounts",
+    "let the service's own sign-in use the role: sts:AssumeRole on its ARN, in the account the service runs in",
+    "each account the tab lists needs the tool's role (role_name) trusting the service's sign-in, as today"
+   ],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-buckets-org-read"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read"
+     }
+    ]
+   ]
+  },
+  "other trust": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "UpdateAssumeRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"AWS\": [\"arn:aws:iam::111122223333:role/service\", \"arn:aws:iam::111122223333:role/second\"]}, \"Action\": \"sts:AssumeRole\"}]}"
+     },
+     "purpose": "set who may use tidewater-buckets-org-read",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [
+    "this is the organization's management account",
+    "role tidewater-buckets-org-read: may list the organization's accounts and nothing else"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "org_accounts_from": "organizations",
+    "org_role_arn": "arn:aws:iam::111122223333:role/tidewater-buckets-org-read"
+   },
+   "role_check": null,
+   "then": [
+    "sign in to the organization's management account (or a delegated administrator that may list accounts) as someone who may manage IAM, and run this again there to see the plan read from that account",
+    "with the owner's yes, run it there with --apply; it makes only this role, nothing in the member accounts",
+    "let the service's own sign-in use the role: sts:AssumeRole on its ARN, in the account the service runs in",
+    "each account the tab lists needs the tool's role (role_name) trusting the service's sign-in, as today"
+   ],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {
+    "tidewater-buckets-org-read": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::444455556666:root"
+       },
+       "Action": "sts:AssumeRole"
+      }
+     ]
+    }
+   },
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-buckets-org-read"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read"
+     }
+    ]
+   ]
+  },
+  "other trust, no permissions": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "UpdateAssumeRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Allow\", \"Principal\": {\"AWS\": [\"arn:aws:iam::111122223333:role/service\", \"arn:aws:iam::111122223333:role/second\"]}, \"Action\": \"sts:AssumeRole\"}]}"
+     },
+     "purpose": "set who may use tidewater-buckets-org-read",
+     "service": "iam",
+     "region": "us-east-1"
+    },
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ListAccountsOnly\", \"Effect\": \"Allow\", \"Action\": \"organizations:ListAccounts\", \"Resource\": \"*\"}]}"
+     },
+     "purpose": "let tidewater-buckets-org-read list the organization's accounts (organizations:ListAccounts), nothing else",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [
+    "this is the organization's management account"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "org_accounts_from": "organizations",
+    "org_role_arn": "arn:aws:iam::111122223333:role/tidewater-buckets-org-read"
+   },
+   "role_check": null,
+   "then": [
+    "sign in to the organization's management account (or a delegated administrator that may list accounts) as someone who may manage IAM, and run this again there to see the plan read from that account",
+    "with the owner's yes, run it there with --apply; it makes only this role, nothing in the member accounts",
+    "let the service's own sign-in use the role: sts:AssumeRole on its ARN, in the account the service runs in",
+    "each account the tab lists needs the tool's role (role_name) trusting the service's sign-in, as today"
+   ],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {
+    "tidewater-buckets-org-read": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": "arn:aws:iam::444455556666:root"
+       },
+       "Action": "sts:AssumeRole"
+      }
+     ]
+    }
+   },
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-buckets-org-read"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read"
+     }
+    ]
+   ]
+  },
+  "other permissions": {
+   "account_id": "111122223333",
+   "calls": [
+    {
+     "operation": "PutRolePolicy",
+     "parameters": {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read",
+      "PolicyDocument": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Sid\": \"ListAccountsOnly\", \"Effect\": \"Allow\", \"Action\": \"organizations:ListAccounts\", \"Resource\": \"*\"}]}"
+     },
+     "purpose": "put back: tidewater-buckets-org-read list the organization's accounts (organizations:ListAccounts), nothing else",
+     "service": "iam",
+     "region": "us-east-1"
+    }
+   ],
+   "already": [
+    "this is the organization's management account",
+    "role tidewater-buckets-org-read: there, trusted as set"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "org_accounts_from": "organizations",
+    "org_role_arn": "arn:aws:iam::111122223333:role/tidewater-buckets-org-read"
+   },
+   "role_check": null,
+   "then": [
+    "sign in to the organization's management account (or a delegated administrator that may list accounts) as someone who may manage IAM, and run this again there to see the plan read from that account",
+    "with the owner's yes, run it there with --apply; it makes only this role, nothing in the member accounts",
+    "let the service's own sign-in use the role: sts:AssumeRole on its ARN, in the account the service runs in",
+    "each account the tab lists needs the tool's role (role_name) trusting the service's sign-in, as today"
+   ],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-buckets-org-read"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read"
+     }
+    ]
+   ]
+  },
+  "right": {
+   "account_id": "111122223333",
+   "calls": [],
+   "already": [
+    "this is the organization's management account",
+    "role tidewater-buckets-org-read: there, trusted as set",
+    "role tidewater-buckets-org-read: may list the organization's accounts and nothing else"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "org_accounts_from": "organizations",
+    "org_role_arn": "arn:aws:iam::111122223333:role/tidewater-buckets-org-read"
+   },
+   "role_check": null,
+   "then": [
+    "sign in to the organization's management account (or a delegated administrator that may list accounts) as someone who may manage IAM, and run this again there to see the plan read from that account",
+    "with the owner's yes, run it there with --apply; it makes only this role, nothing in the member accounts",
+    "let the service's own sign-in use the role: sts:AssumeRole on its ARN, in the account the service runs in",
+    "each account the tab lists needs the tool's role (role_name) trusting the service's sign-in, as today"
+   ],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-buckets-org-read"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read"
+     }
+    ]
+   ]
+  },
+  "right, another order": {
+   "account_id": "111122223333",
+   "calls": [],
+   "already": [
+    "this is the organization's management account",
+    "role tidewater-buckets-org-read: there, trusted as set",
+    "role tidewater-buckets-org-read: may list the organization's accounts and nothing else"
+   ],
+   "refused": [],
+   "settings_lines": {
+    "org_accounts_from": "organizations",
+    "org_role_arn": "arn:aws:iam::111122223333:role/tidewater-buckets-org-read"
+   },
+   "role_check": null,
+   "then": [
+    "sign in to the organization's management account (or a delegated administrator that may list accounts) as someone who may manage IAM, and run this again there to see the plan read from that account",
+    "with the owner's yes, run it there with --apply; it makes only this role, nothing in the member accounts",
+    "let the service's own sign-in use the role: sts:AssumeRole on its ARN, in the account the service runs in",
+    "each account the tab lists needs the tool's role (role_name) trusting the service's sign-in, as today"
+   ],
+   "machine": "",
+   "others": [],
+   "blocked": [],
+   "trust_read": {},
+   "policies_read": {},
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-buckets-org-read"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read"
+     }
+    ]
+   ]
+  },
+  "role not read": {
+   "stops": "Refused: AccessDenied",
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-buckets-org-read"
+     }
+    ]
+   ]
+  },
+  "permissions not read": {
+   "stops": "Refused: AccessDenied",
+   "reads": [
+    [
+     "get_role",
+     {
+      "RoleName": "tidewater-buckets-org-read"
+     }
+    ],
+    [
+     "get_role_policy",
+     {
+      "RoleName": "tidewater-buckets-org-read",
+      "PolicyName": "tidewater-s3-org-read"
+     }
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/tables/{bucket}",
+  "description": "One table bucket.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "detail"
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "tone": {
+      "$ref": "../common.json#/$defs/tone"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/fact"
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/event"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/action"
+      }
+    },
+    "details": {
+      "type": "string"
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "facts",
+    "history",
+    "actions"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,420 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/setup/page, and POST /v1/setup/page/file, part, parse, test and save",
+  "description": "S3's own page in the console and its setup in seven steps (a packaged install only): the answer of each call, in that order. The first is the words and whether S3 is on; levels are what S3 may do, View (look) and Manage (full), each with its list; level, account and region_now are there only when it is, account and region_now only where they are known. ok is null when a test could not be tried yet; try is what the person can do about a no. part is S3's part of one setup file for all tools: pieces of a CloudFormation template (open: AWS's own shapes), which only a console that joins the parts asks for; value is the template expression of the connection value, makes says in plain lines what the part makes.",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "things": {
+          "type": "string"
+        },
+        "shows": {
+          "type": "string"
+        },
+        "does": {
+          "type": "object",
+          "properties": {
+            "can": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "cannot": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "title",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "made": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "what": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "cost": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "what",
+                  "cost"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "monthly": {
+              "type": "string"
+            },
+            "undo": {
+              "type": "string"
+            },
+            "rules": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "can",
+            "cannot",
+            "made",
+            "monthly",
+            "undo",
+            "rules"
+          ],
+          "additionalProperties": false
+        },
+        "levels": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "allows": {
+                "type": "string"
+              },
+              "suggested": {
+                "const": true
+              },
+              "lead": {
+                "type": "string"
+              },
+              "list": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "end": {
+                "type": "string"
+              },
+              "cost": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value",
+              "title",
+              "text",
+              "allows",
+              "lead",
+              "list"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "region": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string"
+            },
+            "lead": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "question",
+            "lead"
+          ],
+          "additionalProperties": false
+        },
+        "stack": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "look",
+            "full"
+          ]
+        },
+        "account": {
+          "type": "string"
+        },
+        "region_now": {
+          "type": "string"
+        },
+        "never": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "aws": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "on",
+        "name",
+        "things",
+        "shows",
+        "does",
+        "levels",
+        "region",
+        "stack",
+        "file",
+        "never",
+        "aws"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "s3"
+        },
+        "label": {
+          "const": "S3"
+        },
+        "parameters": {
+          "type": "object",
+          "description": "CloudFormation's Parameters, by name",
+          "additionalProperties": true
+        },
+        "conditions": {
+          "type": "object",
+          "description": "CloudFormation's Conditions, by name",
+          "additionalProperties": true
+        },
+        "rules": {
+          "type": "object",
+          "description": "CloudFormation's Rules, by name",
+          "additionalProperties": true
+        },
+        "resources": {
+          "type": "object",
+          "description": "CloudFormation's Resources, by name",
+          "additionalProperties": true
+        },
+        "value": {
+          "type": "object",
+          "description": "a CloudFormation expression",
+          "additionalProperties": true
+        },
+        "makes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "tool",
+        "label",
+        "parameters",
+        "conditions",
+        "rules",
+        "resources",
+        "value",
+        "makes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "account": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "stack": {
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "look",
+            "full"
+          ]
+        }
+      },
+      "required": [
+        "account",
+        "region",
+        "stack",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "sentence": {
+                "type": "string"
+              },
+              "exact": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ok",
+              "title",
+              "sentence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "try": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "checks"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "saved": {
+          "const": true
+        }
+      },
+      "required": [
+        "saved"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

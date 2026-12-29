@@ -1,0 +1,147 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "us-east-1. Excludes objects and retention already set on objects. Review before import.",
+  "Resources": {
+    "Bucket": {
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            {
+              "ServerSideEncryptionByDefault": {
+                "SSEAlgorithm": "AES256"
+              }
+            }
+          ]
+        },
+        "BucketName": "example-project",
+        "LifecycleConfiguration": {
+          "Rules": [
+            {
+              "ExpirationInDays": 90,
+              "Id": "expire-objects",
+              "Prefix": "",
+              "Status": "Enabled"
+            },
+            {
+              "ExpiredObjectDeleteMarker": true,
+              "Id": "expire-old-versions",
+              "NoncurrentVersionExpiration": {
+                "NoncurrentDays": 7
+              },
+              "Prefix": "",
+              "Status": "Enabled"
+            },
+            {
+              "AbortIncompleteMultipartUpload": {
+                "DaysAfterInitiation": 7
+              },
+              "Id": "abort-unfinished-uploads",
+              "Prefix": "",
+              "Status": "Enabled"
+            },
+            {
+              "ExpirationInDays": 7,
+              "Id": "expire-folder:incoming/",
+              "Prefix": "incoming/",
+              "Status": "Enabled"
+            }
+          ]
+        },
+        "OwnershipControls": {
+          "Rules": [
+            {
+              "ObjectOwnership": "BucketOwnerEnforced"
+            }
+          ]
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "Tags": [
+          {
+            "Key": "DataSensitivity",
+            "Value": "internal"
+          },
+          {
+            "Key": "Environment",
+            "Value": "dev"
+          },
+          {
+            "Key": "Folders",
+            "Value": "incoming=7"
+          },
+          {
+            "Key": "ManagedBy",
+            "Value": "tidewater-s3"
+          },
+          {
+            "Key": "Owner",
+            "Value": "sales"
+          },
+          {
+            "Key": "Purpose",
+            "Value": "exports"
+          },
+          {
+            "Key": "RetentionDays",
+            "Value": "90"
+          }
+        ],
+        "VersioningConfiguration": {
+          "Status": "Enabled"
+        }
+      },
+      "Type": "AWS::S3::Bucket",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "Policy": {
+      "DeletionPolicy": "Retain",
+      "Properties": {
+        "Bucket": {
+          "Ref": "Bucket"
+        },
+        "PolicyDocument": {
+          "Statement": [
+            {
+              "Action": "s3:*",
+              "Condition": {
+                "Bool": {
+                  "aws:SecureTransport": "false"
+                }
+              },
+              "Effect": "Deny",
+              "Principal": "*",
+              "Resource": [
+                "arn:aws:s3:::example-project",
+                "arn:aws:s3:::example-project/*"
+              ],
+              "Sid": "DenyWithoutTLS"
+            },
+            {
+              "Action": "s3:*",
+              "Condition": {
+                "NumericLessThan": {
+                  "s3:TlsVersion": "1.2"
+                }
+              },
+              "Effect": "Deny",
+              "Principal": "*",
+              "Resource": [
+                "arn:aws:s3:::example-project",
+                "arn:aws:s3:::example-project/*"
+              ],
+              "Sid": "DenyTLSBelow12"
+            }
+          ],
+          "Version": "2012-10-17"
+        }
+      },
+      "Type": "AWS::S3::BucketPolicy",
+      "UpdateReplacePolicy": "Retain"
+    }
+  }
+}

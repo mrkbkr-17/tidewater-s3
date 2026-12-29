@@ -1,0 +1,46 @@
+# Every setting 0.4 (Tidewater Buckets) had (04671da), with made-up values.
+change_roles = []
+check_time = "04:15"   # after the backup
+console_section = "data"
+console_start = ["tidewater-console", "start"]
+console_url = ""
+environments = ["dev", "prod"]
+kms_alias = "alias/tidewater-buckets"
+kms_sensitivities = ["confidential", "restricted"]
+log_bucket_pattern = "s3-access-logs-{account}-{region}"
+log_retention_days = 365
+managed_by = "tidewater-buckets"
+max_retention_days = 3650
+min_retention_days = 1
+name_pattern = "{environment}-{owner}-{purpose}-{account}-{region}"
+old_version_days = 45
+plugin_id = "buckets"
+regions = ["eu-west-1", "us-east-1"]
+reserved_names = ["example-taken"]
+role_arn = ""
+role_name = "tidewater-buckets"
+role_trusted = []
+sensitivities = ["public", "internal", "confidential", "restricted"]
+serve_host = "127.0.0.1"
+serve_port = 21999
+serve_url = ""
+stale_check_hours = 40
+state_dir = "/nonexistent/example-state"
+token_file = "/nonexistent/example.token"
+unfinished_upload_days = 5
+
+[access_log_buckets]
+"eu-west-1" = "example-logs-euw1"
+
+[extra_tags]
+"Team" = "Data and reports"
+
+[kms_keys]
+"eu-west-1" = "arn:aws:kms:eu-west-1:111122223333:alias/example-key"
+
+[layouts]
+"lake" = ["landing=30", "raw"]
+
+[retention_presets]
+"short" = 30
+"long" = 400

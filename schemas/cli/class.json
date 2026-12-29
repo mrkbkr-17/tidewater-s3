@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 class --json",
+  "description": "One file's move to another storage class: what it costs and how to undo it, and whether it was made.",
+  "type": "object",
+  "properties": {
+    "bucket": {
+      "type": "string"
+    },
+    "key": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "changed"
+      ]
+    },
+    "from_class": {
+      "type": "string"
+    },
+    "to_class": {
+      "type": "string"
+    },
+    "from_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bytes": {
+      "type": "integer"
+    },
+    "parts": {
+      "type": "integer"
+    },
+    "minimum_days": {
+      "type": "integer"
+    },
+    "early_delete_cost": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "undo": {
+      "type": "string"
+    },
+    "example": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "bucket",
+    "key",
+    "region",
+    "status",
+    "from_class",
+    "to_class",
+    "from_version",
+    "version_id",
+    "bytes",
+    "parts",
+    "minimum_days",
+    "early_delete_cost",
+    "notes",
+    "undo",
+    "example"
+  ],
+  "additionalProperties": false
+}

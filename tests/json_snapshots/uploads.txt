@@ -1,0 +1,24 @@
+# tw-s3 uploads --json
+(document): object
+.bucket: text
+.bytes: whole number
+.count: whole number
+.example: true/false
+.monthly_cost: number
+.more: true/false
+.prefix: text
+.region: text
+.rules_now: list
+.rules_now[]: text
+.uploads: list
+.uploads[]: object
+.uploads[].bytes: whole number
+.uploads[].clears_at: text
+.uploads[].days: whole number
+.uploads[].key: text
+.uploads[].monthly_cost: number
+.uploads[].overdue: true/false
+.uploads[].parts: whole number
+.uploads[].started_at: text
+.uploads[].storage_class: text
+.uploads[].upload_id: text

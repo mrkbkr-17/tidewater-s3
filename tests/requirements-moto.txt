@@ -1,0 +1,4 @@
+# The Moto version the in-memory S3 tests run on (TW_S3_TEST_MOTO=1; CI's "In-process S3 integration with Moto").
+# One exact version: test_s3_round_trip.py works around what this Moto lacks. tests/version_guard.py stops the tests
+# on any other. To move it: change it here, run the command in the README (Offline tests) and recheck the workarounds.
+moto[s3]==5.2.7

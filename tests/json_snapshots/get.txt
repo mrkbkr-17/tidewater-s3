@@ -1,0 +1,19 @@
+# tw-s3 get --json
+(document): object
+.bucket: text
+.bytes: whole number
+.checked: text
+.example: true/false
+.file: text
+.key: text
+.s3_checksum: object
+.s3_checksum.algorithm: text
+.s3_checksum.of: text
+.s3_checksum.value: text
+.sha256: text
+.version_id: text
+
+# allowed by the schema file, not in these outputs
+.agreed_to_pay
+.notes
+.requester_pays

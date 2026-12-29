@@ -1,0 +1,3754 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Tidewater S3",
+    "version": "0.8.0",
+    "description": "Safe S3 buckets: plan, apply with read-back, nightly check. Console plug-in contract v1."
+  },
+  "x-contract": "v1",
+  "security": [
+    {
+      "person": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "person": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Tidewater-Person",
+        "description": "v1.<payload>.<HMAC-SHA256 with the shared token>"
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "A plain message; when refused, problems per field, each said there and not in the message",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "problems": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Up or down",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/plugin.json": {
+      "get": {
+        "summary": "The manifest: what this tool adds to a console",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/openapi.json": {
+      "get": {
+        "summary": "This document",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "summary": "The Now box line: tone, one line, up to four numbers",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/needs": {
+      "get": {
+        "summary": "Items for the Needs you feed",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "user",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/needs/{id}/answer": {
+      "post": {
+        "summary": "The person's pick for one item",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "choice": {
+                    "type": "string"
+                  },
+                  "own_words": {
+                    "type": "string"
+                  },
+                  "snooze_until": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/agents": {
+      "get": {
+        "summary": "Agent rows",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/pages/{key}": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "summary": "A page as data: summary, list, detail or form",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "description": "the page",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "overview",
+                "buckets",
+                "accounts",
+                "regions",
+                "tables",
+                "tips",
+                "cleanup",
+                "request-metrics",
+                "check",
+                "clean-up",
+                "clean-up-rule",
+                "zone-id"
+              ]
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "description": "the next page of a long list starts after this",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "tables, clean-up, clean-up-rule: words to search for",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "show",
+            "in": "query",
+            "required": false,
+            "description": "clean-up, clean-up-rule: which rows, by the page's own round buttons; off, none, own or same opens the buckets of the card Rule to keep it clean instead, and grew-30 or grew-90, with a kind behind it (grew-30-all, -new, -bigger, -files, -old, -uploads, -class, -unknown), those of the card Buckets that grew most",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "clean-up, clean-up-rule: the page of the list, from 1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "description": "zone-id: the region picked on the New bucket form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rule_q",
+            "in": "query",
+            "required": false,
+            "description": "clean-up, clean-up-rule: words to search for in the rule's buckets",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rule_page",
+            "in": "query",
+            "required": false,
+            "description": "clean-up, clean-up-rule: the page of the rule's buckets, from 1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "grew_q",
+            "in": "query",
+            "required": false,
+            "description": "clean-up, clean-up-rule: words to search for in the buckets that grew",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "grew_page",
+            "in": "query",
+            "required": false,
+            "description": "clean-up, clean-up-rule: the page of the buckets that grew, from 1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "again",
+            "in": "query",
+            "required": false,
+            "description": "clean-up, clean-up-rule: report (on clean-up also 1) reads S3's daily report once more, at most once a minute; sizes reads S3's daily numbers once more, at most once a minute; rule (on clean-up-rule also 1) starts the packaged service's own check, at most once a minute",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/forms/{key}": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "summary": "A form as data",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "description": "the form",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "s3_bucket",
+                "s3_bucket_adopt",
+                "s3_bucket_change",
+                "s3_bucket_notify",
+                "s3_bucket_cors",
+                "s3_bucket_scan",
+                "s3_bucket_network",
+                "s3_bucket_access_point",
+                "s3_bucket_access_point_grant",
+                "s3_bucket_table_bucket",
+                "s3_bucket_table_namespace",
+                "s3_bucket_table_maintenance",
+                "s3_bucket_replicate",
+                "s3_bucket_tiering",
+                "s3_bucket_storage",
+                "s3_bucket_inventory",
+                "s3_bucket_lock",
+                "s3_bucket_limit",
+                "s3_bucket_backup",
+                "s3_bucket_access",
+                "s3_bucket_grant",
+                "s3_bucket_metrics",
+                "s3_bucket_clean_up",
+                "tags"
+              ]
+            }
+          },
+          {
+            "name": "bucket",
+            "in": "query",
+            "required": false,
+            "description": "the bucket the form is for",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account",
+            "in": "query",
+            "required": false,
+            "description": "an organization account's label: the form for that account's bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "description": "table forms: the table bucket's region",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "point",
+            "in": "query",
+            "required": false,
+            "description": "access point grant: the point",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "description": "clean up: which thing of the bucket",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "old",
+                "uploads",
+                "idle",
+                "empty"
+              ]
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "description": "tags: the bucket, as things of /v1/tags names it",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/plan": {
+      "post": {
+        "summary": "The exact changes a request would make (nothing is changed)",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "s3_bucket"
+                  },
+                  "account": {
+                    "type": "string",
+                    "description": "Configured organization account label"
+                  },
+                  "action": {
+                    "enum": [
+                      "create",
+                      "change",
+                      "adopt",
+                      "fix",
+                      "delete",
+                      "metrics",
+                      "grant",
+                      "revoke",
+                      "notify",
+                      "backup",
+                      "cors",
+                      "storage",
+                      "replicate",
+                      "tiering",
+                      "inventory",
+                      "empty",
+                      "limit",
+                      "lock",
+                      "lens",
+                      "access-point",
+                      "network",
+                      "scan",
+                      "tables",
+                      "stop-managing",
+                      "clean-up"
+                    ],
+                    "default": "create"
+                  },
+                  "savings_tip": {
+                    "enum": [
+                      "cold",
+                      "old-versions",
+                      "request-metrics"
+                    ],
+                    "description": "Preview a current Save money suggestion for this bucket"
+                  },
+                  "bucket": {
+                    "type": "string",
+                    "description": "the bucket, for every action but create"
+                  },
+                  "refusal": {
+                    "enum": [
+                      "plain"
+                    ],
+                    "description": "plain: a refused plan is answered with one plain sentence and no per-field problems (actions that open straight on their plan)"
+                  },
+                  "on": {
+                    "type": "boolean",
+                    "description": "metrics or lens: true turns it on, false off (also taken in fields)"
+                  },
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "event": {
+                        "enum": [
+                          "created",
+                          "removed"
+                        ]
+                      },
+                      "target": {
+                        "type": "string"
+                      },
+                      "shape": {
+                        "enum": [
+                          "read",
+                          "upload",
+                          "read-upload",
+                          "off"
+                        ]
+                      },
+                      "origins": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "a list, or text with one per line or comma"
+                      },
+                      "destination": {
+                        "type": "string"
+                      },
+                      "account": {
+                        "type": "string"
+                      },
+                      "storage_class": {
+                        "enum": [
+                          "STANDARD",
+                          "STANDARD_IA",
+                          "ONEZONE_IA",
+                          "INTELLIGENT_TIERING",
+                          "GLACIER_IR",
+                          "GLACIER",
+                          "DEEP_ARCHIVE"
+                        ]
+                      },
+                      "deletes": {
+                        "enum": [
+                          "no",
+                          "yes"
+                        ]
+                      },
+                      "existing": {
+                        "enum": [
+                          "no",
+                          "yes"
+                        ]
+                      },
+                      "choice": {
+                        "enum": [
+                          "on",
+                          "off",
+                          "only",
+                          "any"
+                        ],
+                        "description": "tiering, scan, table maintenance: on or off; network: only or any"
+                      },
+                      "archive_days": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "whole days, or empty"
+                      },
+                      "deep_days": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "whole days, or empty"
+                      },
+                      "frequency": {
+                        "enum": [
+                          "daily",
+                          "weekly",
+                          "off"
+                        ]
+                      },
+                      "versions": {
+                        "enum": [
+                          "current",
+                          "all"
+                        ]
+                      },
+                      "stop": {
+                        "enum": [
+                          "no",
+                          "yes"
+                        ],
+                        "description": "empty: yes stops emptying"
+                      },
+                      "clean": {
+                        "enum": [
+                          "old",
+                          "uploads",
+                          "idle",
+                          "empty",
+                          "move",
+                          "rule"
+                        ],
+                        "description": "clean-up: which thing"
+                      },
+                      "pick": {
+                        "enum": [
+                          "default",
+                          "longer",
+                          "move",
+                          "empty",
+                          "delete",
+                          "keep",
+                          "stop",
+                          "show"
+                        ],
+                        "description": "clean-up: the answer; it becomes a storage, empty, delete or change plan"
+                      },
+                      "limit_gb": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "limit: whole GB, or off"
+                      },
+                      "owner": {
+                        "type": "string"
+                      },
+                      "purpose": {
+                        "type": "string"
+                      },
+                      "environment": {
+                        "type": "string"
+                      },
+                      "sensitivity": {
+                        "type": "string"
+                      },
+                      "retention": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "never, days, or a preset name"
+                      },
+                      "region": {
+                        "type": "string"
+                      },
+                      "layout": {
+                        "type": "string"
+                      },
+                      "folders": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "a list, or text with one per line or comma"
+                      },
+                      "transitions": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "a list, or text with one per line or comma"
+                      },
+                      "storage": {
+                        "type": "string",
+                        "description": "create or storage: smart, a transition preset, standard, custom (then custom), or keep (storage only)"
+                      },
+                      "custom": {
+                        "type": "string",
+                        "description": "CLASS:DAYS[+CLASS:DAYS...]"
+                      },
+                      "old_version_days": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "whole days, or empty"
+                      },
+                      "upload_days": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "whole days, or empty"
+                      },
+                      "add_folders": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "a list, or text with one per line or comma"
+                      },
+                      "remove_folders": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "a list, or text with one per line or comma"
+                      },
+                      "principal": {
+                        "type": "string",
+                        "description": "grant/revoke: a role or user ARN, an account number, or user:NAME (an Identity Center user of this account)"
+                      },
+                      "mode": {
+                        "enum": [
+                          "read",
+                          "write",
+                          "read-write",
+                          "r",
+                          "w",
+                          "rw",
+                          "replicate",
+                          "admin",
+                          "tags",
+                          "settings"
+                        ],
+                        "description": "grant or revoke: what the access allows; adopt, from the form: tags (only its tags) or settings (its settings too)"
+                      },
+                      "folder": {
+                        "type": "string"
+                      },
+                      "do": {
+                        "enum": [
+                          "add",
+                          "remove",
+                          "grant",
+                          "revoke",
+                          "new",
+                          "namespace",
+                          "maintenance",
+                          "analytics",
+                          "delete"
+                        ],
+                        "description": "access-point: add, remove, grant or revoke (on a point); tables: new, namespace, maintenance, analytics or delete"
+                      },
+                      "namespaces": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "tables new or namespace: namespaces, like sales"
+                      },
+                      "unreferenced_days": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "tables: days before unreferenced files are marked noncurrent"
+                      },
+                      "noncurrent_days": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "tables: days before noncurrent files are deleted"
+                      },
+                      "file_removal": {
+                        "enum": [
+                          "on",
+                          "off"
+                        ],
+                        "description": "tables new: unreferenced file removal"
+                      },
+                      "analytics": {
+                        "enum": [
+                          "no",
+                          "yes"
+                        ],
+                        "description": "tables new: also turn on the analytics integration (from the form with several regions: analytics-REGION, one for each)"
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "create: your own bucket name; tables new: the table bucket's name"
+                      },
+                      "point": {
+                        "type": "string",
+                        "description": "access-point: a short name (add) or the point's full name"
+                      },
+                      "vpc": {
+                        "type": "string",
+                        "description": "access-point add: only requests from this VPC"
+                      },
+                      "who": {
+                        "type": "string",
+                        "description": "grant from the Access card: user/ID or group/SLUG from the list, an Identity Center user name, or a role ARN in this account"
+                      },
+                      "level": {
+                        "enum": [
+                          "read",
+                          "write",
+                          "read-write",
+                          "admin",
+                          "r",
+                          "w",
+                          "rw"
+                        ],
+                        "description": "grant from the Access card (read, write, read-write, admin) or on an access point (read, write, read-write); r, w and rw are saved words, sent by Remove"
+                      },
+                      "other_levels": {
+                        "enum": [
+                          "replace",
+                          "keep"
+                        ],
+                        "description": "grant: what happens to access they already have on the same folder at another level (replace when left out)"
+                      },
+                      "tags": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "key"
+                                  ]
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "tags of your own: rows of {key, value}, a {key: value} object, or key=value text, one per line or comma; a bare word is a key with an empty value"
+                      },
+                      "own_tags": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "key": {
+                                      "type": "string"
+                                    },
+                                    "value": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "key"
+                                  ]
+                                },
+                                {
+                                  "type": "string"
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "change: the bucket's own tags afterwards (rows left out are removed); shapes as tags"
+                      },
+                      "remove_tags": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "a list, or text with one per line or comma"
+                      },
+                      "kind": {
+                        "enum": [
+                          "general",
+                          "express",
+                          "vpce",
+                          "vpc"
+                        ],
+                        "description": "create: general or express; network: vpce (VPC endpoints) or vpc"
+                      },
+                      "ids": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "network only: VPC endpoint or VPC ids"
+                      },
+                      "schedule": {
+                        "enum": [
+                          "daily",
+                          "weekly",
+                          "monthly",
+                          "off"
+                        ],
+                        "description": "backup: how often, or off"
+                      },
+                      "days": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "backup: days each backup is kept (default 35)"
+                      },
+                      "scope": {
+                        "enum": [
+                          "project",
+                          "personal"
+                        ],
+                        "description": "create: a project's bucket or a personal one"
+                      },
+                      "project": {
+                        "type": "string",
+                        "description": "create: the project (scope project) or the short name (personal); without scope, with personal: the New bucket form's Project answer"
+                      },
+                      "personal": {
+                        "type": "string",
+                        "description": "create, from the form: which answer of project means a personal bucket"
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "create or change: what the bucket holds, in a few words"
+                      },
+                      "code": {
+                        "type": "string",
+                        "description": "create: the short code the form suggested for the name"
+                      },
+                      "bucket": {
+                        "type": "string",
+                        "description": "the bucket, when not given at the top of the body"
+                      },
+                      "only_tags": {
+                        "description": "adopt: yes changes only its tags and leaves every setting as it was found",
+                        "oneOf": [
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "on": {
+                        "type": "boolean",
+                        "description": "metrics or lens: true turns it on, false off"
+                      },
+                      "zone": {
+                        "type": "string",
+                        "description": "Availability Zone ID required for Express"
+                      },
+                      "versioning": {
+                        "enum": [
+                          "on"
+                        ],
+                        "description": "Always on for general buckets, unavailable for Express"
+                      },
+                      "object_lock": {
+                        "enum": [
+                          "off",
+                          "governance",
+                          "compliance"
+                        ],
+                        "description": "create (new bucket), or lock (turn it on for an existing bucket; never off again)"
+                      },
+                      "lock_days": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "default: the retention"
+                      },
+                      "protection_locked": {
+                        "type": "boolean",
+                        "description": "create, from the form: true while its Data protection box is locked (no object lock, whatever object_lock and lock_days say); false or left out: they are read"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/apply": {
+      "post": {
+        "summary": "Make a plan's changes; what was done and the read-back",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "plan"
+                ],
+                "properties": {
+                  "plan": {
+                    "type": "object",
+                    "description": "the plan exactly as POST /v1/plan returned it (sealed)"
+                  },
+                  "confirm": {
+                    "type": "string",
+                    "description": "for a removal: the resource's name typed back"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pages/overview/charts": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "summary": "The Overview's charts over time",
+        "parameters": [
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "description": "a range of days",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "7d",
+                "30d",
+                "90d"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "description": "the first day, YYYY-MM-DD (with to)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "description": "the last day, YYYY-MM-DD (with from)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/pages/buckets/{bucket}": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "summary": "One bucket's page",
+        "parameters": [
+          {
+            "name": "bucket",
+            "in": "path",
+            "required": true,
+            "description": "the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account",
+            "in": "query",
+            "required": false,
+            "description": "an organization account's label: the page of that account's bucket",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/pages/buckets/{bucket}/{part}": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "summary": "A card of one bucket: access, who has access, storage, why it grew, export, access points or how to turn off MFA delete",
+        "parameters": [
+          {
+            "name": "bucket",
+            "in": "path",
+            "required": true,
+            "description": "the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "part",
+            "in": "path",
+            "required": true,
+            "description": "the card",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "access",
+                "who",
+                "storage",
+                "growth",
+                "export",
+                "access-points",
+                "mfa-delete"
+              ]
+            }
+          },
+          {
+            "name": "account",
+            "in": "query",
+            "required": false,
+            "description": "an organization account's label (not growth)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "growth: over how many days",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "30",
+                "90"
+              ]
+            }
+          },
+          {
+            "name": "again",
+            "in": "query",
+            "required": false,
+            "description": "who has access: Check again's mark, as the page's own link gives it (1 or 2)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "check",
+            "in": "query",
+            "required": false,
+            "description": "MFA delete: Check it now was pressed; once it is off, the answer is the bucket's page",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "description": "access points: the next page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "access points: words to search for",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/pages/buckets/-/choose": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "summary": "Which bucket?: the buckets S3 does not manage, to choose one",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "part of a name or region",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "description": "the next page of a long list starts after this",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/pages/buckets/-/choose/{bucket}": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "summary": "Why one of those buckets can't be managed, and what to do",
+        "parameters": [
+          {
+            "name": "bucket",
+            "in": "path",
+            "required": true,
+            "description": "the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "again",
+            "in": "query",
+            "required": false,
+            "description": "read that bucket again now",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/v1/pages/buckets/{bucket}/access-points/{point}": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "summary": "One access point of a bucket",
+        "parameters": [
+          {
+            "name": "bucket",
+            "in": "path",
+            "required": true,
+            "description": "the bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "point",
+            "in": "path",
+            "required": true,
+            "description": "the access point's name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account",
+            "in": "query",
+            "required": false,
+            "description": "an organization account's label: the page of that account's bucket",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/pages/tables/{bucket}": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "summary": "One table bucket's page",
+        "parameters": [
+          {
+            "name": "bucket",
+            "in": "path",
+            "required": true,
+            "description": "the table bucket",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "description": "the table bucket's region",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/settings": {
+      "get": {
+        "summary": "The settings' values, waiting lines and status lines",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "put": {
+        "summary": "Save one section (a setting that changes AWS waits for a yes in Needs you)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "section",
+                  "values"
+                ],
+                "properties": {
+                  "section": {
+                    "type": "string"
+                  },
+                  "values": {
+                    "type": "object"
+                  },
+                  "base": {
+                    "type": "string",
+                    "description": "the base GET answered; 409 when someone saved since"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/unused": {
+      "get": {
+        "summary": "The buckets no one read, for the Costs tool: the console reads it and passes it on, never from a browser. Only what is kept; AWS is not asked",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/grew": {
+      "get": {
+        "summary": "The buckets that cost more than some days ago and why, for the Costs tool: the console reads it and passes it on, never from a browser. Only what is kept; AWS is not asked",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "over how many days, 30 to start with",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "30",
+                "90"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/pages/broke": {
+      "get": {
+        "summary": "For the console's Weekly summary: what broke in the last 7 days, from when to when and why. Only what is kept; AWS is not asked",
+        "parameters": [
+          {
+            "name": "example",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "empty",
+                "wrong"
+              ]
+            },
+            "description": "sample mode only: a week in which nothing broke, or one with a failed sign-in"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/catalog": {
+      "get": {
+        "summary": "Every bucket S3 manages, for the Catalog tool, in parts: the console reads them and passes them on, never from a browser. For the console and its admins only. Only what is kept; AWS is not asked",
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "next of the part before; 409 when S3 has a newer list since: start over"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/tags": {
+      "get": {
+        "summary": "The tags on the buckets S3 manages and how many buckets have each value, for the console's list of tags. Only what is kept; AWS is not asked. read_at is null when AWS was never read. own_list: the tags of S3's own settings, as rows of that list",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/unmanaged": {
+      "get": {
+        "summary": "The buckets of the account S3 does not manage, for choosing one: a search in the last check's list, 5 rows and then 50 more at a time. Only what is kept; AWS is not asked",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "part of a name or region"
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "next of the part before"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/manage-many": {
+      "get": {
+        "summary": "Settings, Amazon S3: how many buckets can be managed, the last run, and the choice for buckets made later. Asks AWS nothing",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/manage-many/check": {
+      "post": {
+        "summary": "Look for buckets now: the nightly check, by hand. Answers the cards",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [],
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/manage-many/list": {
+      "get": {
+        "summary": "The buckets S3 doesn't manage, 20 a page, from the last check",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "off",
+                "cant"
+              ]
+            },
+            "description": "off: can be chosen; cant: can't be, with the reason"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "part of a name, a region or a tag"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "from 1; past the end: the last one"
+          }
+        ]
+      }
+    },
+    "/v1/manage-many/notes": {
+      "get": {
+        "summary": "Buckets to know about, 20 a page: left out by the last run, managed with a name that doesn't follow the naming rule, or not to be chosen. Asks AWS nothing",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "part of a name, a region or a reason"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "from 1; past the end: the last one"
+          }
+        ]
+      }
+    },
+    "/v1/pages/manage-many/notes": {
+      "get": {
+        "summary": "Buckets to know about as a CSV file: always every row",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/manage-many/form": {
+      "post": {
+        "summary": "The form for the chosen buckets",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "pick"
+                ],
+                "properties": {
+                  "pick": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/manage-many/plan": {
+      "post": {
+        "summary": "Read the chosen buckets' tags and make the plan. Changes nothing",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "pick",
+                  "fields"
+                ],
+                "properties": {
+                  "pick": {
+                    "type": "object"
+                  },
+                  "fields": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/manage-many/plan/{plan}": {
+      "get": {
+        "summary": "The plan, or how far the reading is",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "plan",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "the plan's id"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "part of a name, a region or a tag"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "from 1; past the end: the last one"
+          }
+        ]
+      }
+    },
+    "/v1/manage-many/plan/{plan}/left-out": {
+      "get": {
+        "summary": "Every bucket the plan leaves out, and why",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "plan",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "the plan's id"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "part of a name, a region or a tag"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "from 1; past the end: the last one"
+          }
+        ]
+      }
+    },
+    "/v1/manage-many/plan/{plan}/leave-out": {
+      "post": {
+        "summary": "The same plan without one bucket, as a new plan",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "plan",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "the plan's id"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "bucket"
+                ],
+                "properties": {
+                  "bucket": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/manage-many/run": {
+      "get": {
+        "summary": "How far the run is, then its result",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "from 1; past the end: the last one"
+          }
+        ]
+      },
+      "post": {
+        "summary": "Add the plan's tags to its buckets",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "plan",
+                  "count"
+                ],
+                "properties": {
+                  "plan": {
+                    "type": "string"
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/manage-many/run/again": {
+      "post": {
+        "summary": "Try the buckets again that are not done",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "run"
+                ],
+                "properties": {
+                  "run": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/manage-many/later": {
+      "put": {
+        "summary": "Buckets made later: choose them yourself, or the nightly check manages them",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "mode"
+                ],
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "choose",
+                      "manage"
+                    ]
+                  },
+                  "fields": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/groups": {
+      "get": {
+        "summary": "Every Identity Center group, by name and ID, read live; admins only",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/group-people": {
+      "get": {
+        "summary": "The people in one Identity Center group, read live; admins only",
+        "parameters": [
+          {
+            "name": "group",
+            "in": "query",
+            "required": true,
+            "description": "the group's name in Identity Center, exactly, or its ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/certificate": {
+      "post": {
+        "summary": "First run, Connect AWS: this computer's certificate (made on the first call)",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/template": {
+      "post": {
+        "summary": "First run, Connect AWS: the CloudFormation template",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "new_account": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/link": {
+      "post": {
+        "summary": "First run, Connect AWS: AWS's page where the setup file is uploaded, with the parameters; link is always empty",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "region": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "certificate": {
+                    "type": "string"
+                  },
+                  "return_key": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/file": {
+      "post": {
+        "summary": "First run, Connect AWS: the setup file to upload: the template written for this computer",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "region": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "return_key": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/parse": {
+      "post": {
+        "summary": "First run, Connect AWS: the account, region and stack a connection value names",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "joint": {
+                    "type": "boolean",
+                    "description": "true when the console made one stack for all tools; left out, the stack is S3's own"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/test": {
+      "post": {
+        "summary": "First run, Connect AWS: the three tests; they reach AWS and change nothing",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "joint": {
+                    "type": "boolean",
+                    "description": "true when the console made one stack for all tools; left out, the stack is S3's own"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/save": {
+      "post": {
+        "summary": "First run, Connect AWS: write this computer's sign-in and the settings",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "joint": {
+                    "type": "boolean",
+                    "description": "true when the console made one stack for all tools; left out, the stack is S3's own"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/where": {
+      "post": {
+        "summary": "Settings, AWS connection: whether this computer is connected, where the stack is on AWS's page, and what stays on the buckets",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/disconnect": {
+      "post": {
+        "summary": "Settings, AWS connection: take this computer's sign-in away; the running service stops using AWS at once",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/pause": {
+      "post": {
+        "summary": "Settings, AWS connection: turn S3 off for now: nothing uses AWS, and this computer keeps its key",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/resume": {
+      "post": {
+        "summary": "Settings, AWS connection: connect again with the kept key, after asking AWS once who this computer is",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/connect/budget": {
+      "post": {
+        "summary": "First run, Connect AWS: the optional monthly budget as AWS has it: null when there is none, a refusal when it can't be read; it asks AWS, and changes nothing there. Kept for five minutes; fresh asks again now",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fresh": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/page": {
+      "get": {
+        "summary": "S3's page, turn on: the words of the seven steps and whether S3 is on; AWS is not asked",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/v1/setup/page/file": {
+      "post": {
+        "summary": "S3's page, turn on: the setup file to upload; change: for the stack that is there already",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "string"
+                  },
+                  "region": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "return_key": {
+                    "type": "string"
+                  },
+                  "change": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/page/part": {
+      "post": {
+        "summary": "S3's page, turn on: S3's part of one setup file for all tools; only a console with one_setup_file on asks for it",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "string"
+                  },
+                  "region": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/page/parse": {
+      "post": {
+        "summary": "S3's page, turn on: the account, region and stack the value from AWS names",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "joint": {
+                    "type": "boolean",
+                    "description": "true when the console made one stack for all tools; left out, the stack is S3's own"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/page/test": {
+      "post": {
+        "summary": "S3's page, turn on: the three tests; they reach AWS and change nothing",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": "string"
+                  },
+                  "joint": {
+                    "type": "boolean",
+                    "description": "true when the console made one stack for all tools; left out, the stack is S3's own"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/setup/page/save": {
+      "post": {
+        "summary": "S3's page, turn on: write this computer's sign-in and the settings",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "405": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": "string"
+                  },
+                  "joint": {
+                    "type": "boolean",
+                    "description": "true when the console made one stack for all tools; left out, the stack is S3's own"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/manage-many/list",
+  "description": "One page of the buckets S3 does not manage, from the last check.",
+  "type": "object",
+  "properties": {
+    "state": {
+      "enum": [
+        "ok",
+        "never",
+        "old"
+      ]
+    },
+    "filter": {
+      "enum": [
+        "off",
+        "cant"
+      ]
+    },
+    "q": {
+      "type": "string"
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "off": {
+          "type": "integer"
+        },
+        "cant": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "off",
+        "cant"
+      ],
+      "additionalProperties": false
+    },
+    "total": {
+      "type": "integer"
+    },
+    "page": {
+      "type": "integer"
+    },
+    "pages": {
+      "type": "integer"
+    },
+    "from": {
+      "type": "integer"
+    },
+    "to": {
+      "type": "integer"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "made": {
+            "type": "string"
+          },
+          "reason": {
+            "enum": [
+              "aws",
+              "own",
+              "tool",
+              "no",
+              "region",
+              "old"
+            ]
+          },
+          "why": {
+            "type": "string"
+          },
+          "help": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "line": {
+                "type": "string"
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "title",
+              "line",
+              "steps"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "bucket",
+          "region",
+          "made"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "state",
+    "filter",
+    "q",
+    "counts",
+    "total",
+    "page",
+    "pages",
+    "from",
+    "to",
+    "rows"
+  ],
+  "additionalProperties": false
+}

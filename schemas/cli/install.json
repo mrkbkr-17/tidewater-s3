@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 install --json",
+  "description": "Plugging the tool into a console.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "done",
+        "planned",
+        "unchanged",
+        "needs-console",
+        "failed"
+      ]
+    },
+    "console_url": {
+      "type": "string"
+    },
+    "plug_in_file": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "ok",
+              "would",
+              "done",
+              "needs",
+              "failed"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "what",
+          "state",
+          "detail"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "service_unit": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "check_timer": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "check_install": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "written": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "service_install": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tag_rules": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "started": {
+          "type": "boolean"
+        },
+        "would_start": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "file",
+        "started",
+        "would_start"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "status",
+    "console_url",
+    "plug_in_file",
+    "message",
+    "steps",
+    "service_unit",
+    "check_timer",
+    "check_install",
+    "written",
+    "service_install",
+    "tag_rules"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+[Unit]
+Description=Tidewater S3 nightly check
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+SuccessExitStatus=3
+ExecStart=/usr/bin/env tw-s3 check --save --json

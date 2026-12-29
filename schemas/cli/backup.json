@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 backup --json",
+  "description": "A plan, and with --apply what was made.",
+  "$ref": "../common.json#/$defs/planned"
+}

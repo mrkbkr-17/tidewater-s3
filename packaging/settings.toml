@@ -1,0 +1,9 @@
+# Settings of Tidewater S3 as a Debian package. Upgrades never change this file; remove keeps it, purge deletes it.
+# Every setting is described in the README ("Settings"). After a change: sudo systemctl restart tidewater-s3
+#
+# Where the package keeps its own files (nothing in anyone's home folder):
+state_dir = "/var/lib/tidewater/s3/state"
+token_file = "/var/lib/tidewater/s3/state/console.token"
+
+# Filled in by setup (tw-s3 setup prints the lines to add):
+# role_arn = "arn:aws:iam::ACCOUNT:role/tidewater-buckets"

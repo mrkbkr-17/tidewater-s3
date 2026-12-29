@@ -1,0 +1,445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 who --json",
+  "description": "Who can reach the bucket.",
+  "type": "object",
+  "properties": {
+    "bucket": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "managed": {
+      "type": "boolean"
+    },
+    "public": {
+      "type": "string"
+    },
+    "public_off": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "account_off": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "policy_bytes": {
+      "type": "integer"
+    },
+    "object_ownership": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "analyzers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "who": {
+            "type": "string"
+          },
+          "principal": {
+            "type": "string"
+          },
+          "access": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string"
+          },
+          "effect": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "sid": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "via": {
+            "type": "string"
+          },
+          "finding": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "who",
+          "access",
+          "where",
+          "effect",
+          "condition",
+          "public"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "identities": {
+      "type": "object",
+      "description": "Who can open the bucket, from the account's permissions.",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "needs_permission",
+            "failed"
+          ]
+        },
+        "read_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "failed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seconds": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "days_old": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "looked": {
+          "type": "integer"
+        },
+        "cannot_open": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "second_check": {
+          "type": "string",
+          "enum": [
+            "done",
+            "partly",
+            "not_allowed",
+            "not_made"
+          ]
+        },
+        "access_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "public": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "public"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "totals": {
+          "type": "object",
+          "properties": {
+            "can_open": {
+              "type": "integer"
+            },
+            "can_read": {
+              "type": "integer"
+            },
+            "can_write": {
+              "type": "integer"
+            },
+            "admin": {
+              "type": "integer"
+            },
+            "not_sure": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "can_open",
+            "can_read",
+            "can_write",
+            "admin",
+            "not_sure"
+          ],
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "person",
+                  "role",
+                  "group",
+                  "account"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "can",
+                  "not_sure"
+                ]
+              },
+              "level": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "limited": {
+                "type": "string"
+              },
+              "level_if": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "limited_if": {
+                "type": "string"
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "policy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "why_unsure": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "only_folder": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "key_stops": {
+                "type": "boolean"
+              },
+              "answers": {
+                "type": "object",
+                "properties": {
+                  "to_read": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "unsure"
+                    ]
+                  },
+                  "to_list": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "unsure"
+                    ]
+                  },
+                  "to_add": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "unsure"
+                    ]
+                  },
+                  "to_delete": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "unsure"
+                    ]
+                  },
+                  "to_change_settings": {
+                    "type": "string",
+                    "enum": [
+                      "yes",
+                      "no",
+                      "unsure"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "arn": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "sign_in": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "used_by": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "people_count": {
+                "type": "integer"
+              },
+              "needs_network": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "kind",
+              "status",
+              "level",
+              "limited",
+              "level_if",
+              "limited_if",
+              "reason",
+              "policy",
+              "why_unsure",
+              "only_folder",
+              "needs_network",
+              "key_stops",
+              "answers"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "key_rules": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "other_account": {
+              "type": "boolean"
+            },
+            "rules_known": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "other_account",
+            "rules_known"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "state",
+        "read_at",
+        "failed_at",
+        "seconds",
+        "days_old",
+        "complete",
+        "looked",
+        "cannot_open",
+        "second_check",
+        "access_points",
+        "totals",
+        "rows",
+        "key_rules"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "bucket",
+    "region",
+    "managed",
+    "public",
+    "public_off",
+    "policy_bytes",
+    "object_ownership",
+    "analyzers",
+    "notes",
+    "entries",
+    "identities"
+  ],
+  "additionalProperties": false
+}

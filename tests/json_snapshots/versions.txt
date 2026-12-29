@@ -1,0 +1,28 @@
+# tw-s3 versions --json
+(document): object
+.asked_time: null or text
+.bucket: text
+.count: whole number
+.entries: list
+.entries[]: object
+.entries[].archive: null
+.entries[].days: whole number
+.entries[].deleted: true/false
+.entries[].latest: true/false
+.entries[].modified: text
+.entries[].size: null or whole number
+.entries[].storage_class: null or text
+.entries[].version_id: text
+.example: true/false
+.first_page: true/false
+.key: text
+.looked_at: whole number
+.next: null or text
+.pick: null or text
+.region: text
+.restore_command: null or text
+.state_then: null or text
+
+# allowed by the schema file, not in these outputs
+.entries[].archive.state
+.entries[].archive.until

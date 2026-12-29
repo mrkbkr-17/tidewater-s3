@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 apply --json",
+  "description": "What applying a plan file did.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "done",
+        "differs",
+        "refused",
+        "failed"
+      ]
+    },
+    "result": {
+      "$ref": "../common.json#/$defs/apply_result"
+    }
+  },
+  "required": [
+    "status",
+    "result"
+  ],
+  "additionalProperties": false
+}

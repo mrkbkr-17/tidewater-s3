@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 history --json",
+  "description": "A number by month.",
+  "type": "object",
+  "properties": {
+    "metric": {
+      "enum": [
+        "data",
+        "cost",
+        "objects",
+        "requests"
+      ]
+    },
+    "label": {
+      "type": "string"
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "range": {
+      "enum": [
+        "90d",
+        "1y",
+        "all"
+      ]
+    },
+    "ranges": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "months": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "short": {
+            "type": "string"
+          },
+          "end": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_year": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "buckets": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "month",
+          "label",
+          "short",
+          "end",
+          "value",
+          "text",
+          "last_year",
+          "partial",
+          "buckets"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "since": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "line": {
+      "type": "string"
+    },
+    "kept": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "metric",
+    "label",
+    "unit",
+    "range",
+    "ranges",
+    "metrics",
+    "months",
+    "stats",
+    "since",
+    "line",
+    "kept"
+  ],
+  "additionalProperties": false
+}

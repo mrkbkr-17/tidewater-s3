@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "/v1/setup/connect/... and /v1/setup/page...: an answer that is not 200",
+  "description": "error: one plain sentence for the page (the same as message); it never holds what was sent. clear: the page empties its box, as what was sent looked like an access key. reason: gone when AWS did not accept this computer (resume). From budget, why it can't be read: AWS did not answer (no_answer), AWS refused (refused), or the budget was changed in AWS to a kind this tool can't show (other_kind). An answer from before the call itself (who may ask, an unknown address) has message only, except under /v1/setup/page.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "error"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string"
+    },
+    "clear": {
+      "const": true
+    },
+    "reason": {
+      "enum": [
+        "gone",
+        "no_answer",
+        "refused",
+        "other_kind"
+      ]
+    },
+    "details": {
+      "$ref": "../common.json#/$defs/support_details"
+    },
+    "support": {
+      "$ref": "../common.json#/$defs/support"
+    }
+  },
+  "required": [
+    "status",
+    "message"
+  ],
+  "additionalProperties": false
+}

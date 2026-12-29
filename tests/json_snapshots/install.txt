@@ -1,0 +1,25 @@
+# tw-s3 install --json
+(document): object
+.check_install: list
+.check_install[]: text
+.check_timer: object
+.check_timer.*: text
+.console_url: text
+.message: text
+.plug_in_file: null
+.service_install: list
+.service_install[]: text
+.service_unit: object
+.service_unit.*: text
+.status: text
+.steps: list
+.steps[]: object
+.steps[].detail: text
+.steps[].state: text
+.steps[].what: text
+.tag_rules: object
+.tag_rules.file: text
+.tag_rules.started: true/false
+.tag_rules.would_start: true/false
+.written: list
+.written[]: text

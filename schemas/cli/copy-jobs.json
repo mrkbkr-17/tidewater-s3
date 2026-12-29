@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 copy-jobs --json",
+  "description": "The bucket's replication, what keeps it from copying, and the one-time copies this tool started.",
+  "type": "object",
+  "properties": {
+    "bucket": {
+      "type": "string"
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "bucket": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "made": {
+            "type": "string"
+          },
+          "ended": {
+            "type": "string"
+          },
+          "file_count": {
+            "type": "integer"
+          },
+          "copied_count": {
+            "type": "integer"
+          },
+          "failed_count": {
+            "type": "integer"
+          },
+          "left_count": {
+            "type": "integer"
+          },
+          "why": {
+            "type": "string"
+          },
+          "report": {
+            "type": "boolean"
+          },
+          "report_at": {
+            "type": "string"
+          },
+          "words": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "status",
+          "state",
+          "bucket",
+          "destination",
+          "made",
+          "ended",
+          "file_count",
+          "copied_count",
+          "failed_count",
+          "left_count",
+          "why",
+          "report",
+          "words"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unread": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "copying": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether a rule is switched on; null when it could not be read."
+        },
+        "rules": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The rules in words, or off; null when they could not be read."
+        },
+        "causes": {
+          "type": "array",
+          "description": "Each cause found that keeps S3 from copying, with what to do.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "says": {
+                "type": "string"
+              },
+              "fix": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "says",
+              "fix"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "key_by_alias": {
+          "type": "array",
+          "description": "A rule of this tool that names the copies' key by its alias: copies work until the alias is deleted. With what to do.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "says": {
+                "type": "string"
+              },
+              "fix": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "says",
+              "fix"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "numbers": {
+          "type": "array",
+          "description": "Failed and waiting copies as S3 counts them; empty without S3 replication metrics.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "details": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value",
+              "details"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "not_seen": {
+          "type": "array",
+          "description": "What could not be looked at or is not counted.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "on",
+        "rules",
+        "causes",
+        "key_by_alias",
+        "numbers",
+        "not_seen"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "bucket",
+    "jobs",
+    "unread",
+    "notes",
+    "copying"
+  ],
+  "additionalProperties": false
+}

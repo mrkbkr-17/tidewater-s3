@@ -1,0 +1,27 @@
+Tidewater S3: removing it from this computer deletes nothing in AWS.
+
+This stays in your AWS account until you delete it. The commands need AWS's command-line tool (the AWS CLI) and a sign-in that may change permissions (IAM). Run them one at a time.
+
+1. your buckets and the files in them [AWS]  HOLDS DATA
+   payroll-dev-use1-n6y8, photos-dev-use1-7584, sales-dev-use1-b7vk; made by you, with tw-s3 or in the console
+   They are yours: keep them unless you want the files gone. AWS charges for them as long as they are there. As the last check found them (3 buckets).
+     aws s3 rb s3://payroll-dev-use1-n6y8   # only an empty bucket goes, earlier versions counted too
+     aws s3 rb s3://photos-dev-use1-7584   # only an empty bucket goes, earlier versions counted too
+     aws s3 rb s3://sales-dev-use1-b7vk   # only an empty bucket goes, earlier versions counted too
+
+2. the stack named tidewater: the role, this computer's own sign-in and the key's name [AWS]
+   stack tidewater (us-east-1), role tidewater-buckets, profile tidewater-buckets-connect, trust anchor tidewater-buckets-machine-6a3d0f21, alias/tidewater-buckets; made by Connect AWS, in the console's setup
+   Free. On AWS's own page: CloudFormation, region us-east-1, the stack named tidewater, Delete. Until it is gone, whoever has this computer's key can sign in as the role, and apt remove leaves that key on this computer (apt purge deletes it). Any other computer that uses the role is cut off too. When the setup file was uploaded, AWS made a bucket to hold it, with a name that starts with cf-templates-. It stays too. Files uploaded for other stacks are in the same bucket, so look before you delete it.
+     aws cloudformation delete-stack --stack-name tidewater --region us-east-1
+
+3. the key for buckets marked confidential or restricted [AWS]  HOLDS DATA
+   alias/tidewater-buckets (us-east-1); made by Connect AWS, in the console's setup
+   About $1 a month. Deleting the stack takes this name away and leaves the key, so files locked with it can still be read. Files locked with a key can never be read again once the key is deleted: only for a key no bucket or backup uses. AWS waits 30 days; aws kms cancel-key-deletion undoes it until then.
+     aws resourcegroupstaggingapi get-resources --resource-type-filters kms:key --tag-filters Key=ManagedBy,Values=tidewater-s3/setup,tidewater-buckets/setup --region us-east-1   # reads only: the key's ARN
+     aws kms schedule-key-deletion --key-id KEY-ARN --pending-window-in-days 30 --region us-east-1
+
+This stays on this computer:
+
+- The system user tidewater, which the console and other Tidewater packages use. Once none is left, remove it with: sudo userdel tidewater
+- Lines about Tidewater in the system log. Some name a bucket. The system clears them as they get old.
+- Until a purge: the settings and the notes of past checks and changes, with your AWS account number in them. sudo apt purge tidewater-s3 deletes them. The console's own setup note goes with sudo apt purge tidewater-console.

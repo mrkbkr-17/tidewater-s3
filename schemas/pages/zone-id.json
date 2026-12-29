@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/zone-id",
+  "description": "How to find the zone ID of a data center in AWS.",
+  "$ref": "../common.json#/$defs/aws_steps_page"
+}

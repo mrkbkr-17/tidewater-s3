@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 setup --json",
+  "description": "The roles, keys and log buckets the tool needs.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "planned",
+        "nothing to do",
+        "done",
+        "refused",
+        "failed"
+      ]
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "calls": {
+          "type": "array",
+          "items": {
+            "$ref": "../common.json#/$defs/call"
+          }
+        },
+        "already": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "refused": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "settings": {
+          "description": "Lines for the settings file, by setting.",
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "role_check": {
+          "type": "object",
+          "properties": {
+            "exists": {
+              "type": "boolean"
+            },
+            "adds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "drops": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "others": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "unsure": {
+              "description": "True when setup cannot tell whether the setup file made the role; it then leaves its permissions alone.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "exists",
+            "adds",
+            "drops"
+          ],
+          "additionalProperties": false
+        },
+        "then": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "account_id",
+        "calls",
+        "already",
+        "refused",
+        "settings"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "done",
+            "refused",
+            "failed"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "calls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "ok": {
+                "type": "boolean"
+              },
+              "error": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "region",
+              "ok"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "message",
+        "calls"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "status",
+    "plan"
+  ],
+  "additionalProperties": false
+}

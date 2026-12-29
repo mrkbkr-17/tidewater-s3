@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/unused",
+  "description": "The buckets no one read, for the Costs tool, in the shape every tool sends (the toolkit's unused.py). null is not known, never 0. amount: dollars a month at list price, as text. same_as: a fingerprint of the bucket's ARN. words: why there is no list; empty when state is ok. account: a mark of the AWS account the buckets are in, never its number; left out when it is not known. key: the name of the console's key that same_as was made with, never the key; left out when the console brings none.",
+  "type": "object",
+  "properties": {
+    "from": {
+      "const": "s3"
+    },
+    "state": {
+      "enum": [
+        "ok",
+        "never",
+        "failed"
+      ]
+    },
+    "words": {
+      "type": "string"
+    },
+    "read_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "account": {
+      "type": "string",
+      "pattern": "^1\\.[0-9a-f]{32}\\.[0-9a-f]{32}$"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "things": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^s3:"
+          },
+          "same_as": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{16}$"
+            },
+            "minItems": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "const": "Bucket"
+          },
+          "why": {
+            "type": "string"
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project": {
+            "type": "null"
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amount": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9]+(\\.[0-9]+)?$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^/p/"
+          }
+        },
+        "required": [
+          "id",
+          "same_as",
+          "name",
+          "kind",
+          "why",
+          "region",
+          "project",
+          "owner",
+          "amount",
+          "url"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "from",
+    "state",
+    "words",
+    "read_at",
+    "things"
+  ],
+  "additionalProperties": false
+}

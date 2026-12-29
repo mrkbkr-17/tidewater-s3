@@ -1,0 +1,12 @@
+# any command that is refused or fails, with --json
+(document): object
+.details?: text
+.error: text
+.message: text
+.problems?: object
+.problems.*: text
+.status: text
+.support?: object
+.support.at: text
+.support.extended_request_id: text
+.support.request_id: text

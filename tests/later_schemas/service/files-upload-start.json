@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POST /v1/files/upload/start",
+  "description": "An upload begun or carried on (send its pieces), a name that is already there (ask the person), or an empty file saved.",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "started"
+        },
+        "bucket": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "upload": {
+          "type": "string"
+        },
+        "part_bytes": {
+          "type": "integer"
+        },
+        "parts": {
+          "type": "integer"
+        },
+        "size": {
+          "type": "integer"
+        },
+        "replace": {
+          "type": "boolean"
+        },
+        "sent": {
+          "description": "Only when an upload is carried on: the numbers of the pieces AWS has whole. Send the others.",
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "sent_bytes": {
+          "description": "With sent: how many bytes those are.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "status",
+        "bucket",
+        "key",
+        "upload",
+        "part_bytes",
+        "parts",
+        "size",
+        "replace"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "exists"
+        },
+        "bucket": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "upload": {
+          "type": "string"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "enum": [
+                  "replace",
+                  "keep-both",
+                  "skip"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "what": {
+                "type": "string"
+              },
+              "after": {
+                "description": "What to say once this choice is made, when it calls nothing.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "what"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "bucket",
+        "key",
+        "message",
+        "choices"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "done"
+        },
+        "bucket": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer"
+        },
+        "replaced": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "version_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "bucket",
+        "key",
+        "bytes",
+        "replaced",
+        "message"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

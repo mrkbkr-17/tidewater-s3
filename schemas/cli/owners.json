@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 owners --json",
+  "description": "The known owners. A list, not an object.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      },
+      "kind": {
+        "type": "string"
+      },
+      "buckets": {
+        "type": "integer"
+      },
+      "you": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "value",
+      "label",
+      "kind",
+      "buckets",
+      "you"
+    ],
+    "additionalProperties": false
+  }
+}

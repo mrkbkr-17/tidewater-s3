@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Any /v1 address: an answer that is not 200",
+  "description": "One plain message; problems by field when a request is refused (422). At the level View (docs/setup-levels.md) every request that would change something is a 403 whose error is the sentence itself.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "error",
+        "refused"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "problems": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "error": {
+      "enum": [
+        "uploads-full",
+        "aws-sign-in",
+        "aws-trouble",
+        "other-sign-in",
+        "upload-gone",
+        "Tidewater may only view your buckets. To change that, choose “Change what it may do” in Settings > Amazon S3."
+      ]
+    },
+    "details": {
+      "$ref": "../common.json#/$defs/support_details"
+    },
+    "support": {
+      "$ref": "../common.json#/$defs/support"
+    }
+  },
+  "required": [
+    "status",
+    "message"
+  ],
+  "additionalProperties": false
+}

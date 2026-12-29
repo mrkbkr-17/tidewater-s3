@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/regions",
+  "description": "The regions in service.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "list"
+    },
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          },
+          "open": {
+            "$ref": "../common.json#/$defs/page_address"
+          },
+          "action": {
+            "$ref": "../common.json#/$defs/action"
+          },
+          "details": {
+            "type": "string"
+          },
+          "line": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string"
+          },
+          "rich": {
+            "$ref": "../common.json#/$defs/rich"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "status",
+          "tone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "empty": {
+      "type": "string"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/action"
+      }
+    },
+    "board": {
+      "description": "The cards above the list; left out with nothing to count.",
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/board_row"
+      }
+    },
+    "head": {
+      "$ref": "../common.json#/$defs/head"
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "line",
+    "rows",
+    "empty",
+    "actions"
+  ],
+  "additionalProperties": false
+}

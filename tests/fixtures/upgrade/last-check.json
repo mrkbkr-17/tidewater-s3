@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-15T03:00:00Z",
+  "error": null,
+  "result": {
+    "managed": 1, "counts": {"ok": 1}, "clean": true, "errors": [], "unmanaged_skipped": 0,
+    "buckets": [{"bucket": "example-project", "region": "eu-west-1", "status": "ok",
+                 "message": "As the recipe says.", "differences": []}]
+  }
+}

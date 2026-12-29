@@ -1,0 +1,12 @@
+# tw-s3 tips --json
+(document): object
+.at: text
+.tips: list
+.tips[]: object
+.tips[].bucket: text
+.tips[].how: text
+.tips[].kind: text
+.tips[].saving: number
+.tips[].title: text
+.tips[].why: text
+.total_saving: number

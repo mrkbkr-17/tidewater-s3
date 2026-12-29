@@ -1,0 +1,31 @@
+# tw-s3 uninstall --json
+(document): object
+.account_id: text
+.kind: text
+.not_listed: text
+.parts: list
+.parts[]: object
+.parts[].found: null or true/false
+.parts[].holds_data: true/false
+.parts[].id: text
+.parts[].made_by: text
+.parts[].names: list
+.parts[].names[]: text
+.parts[].note: text
+.parts[].paths: list
+.parts[].paths[]: text
+.parts[].steps: list
+.parts[].steps[]: text
+.parts[].what: text
+.parts[].where: text
+.regions: list
+.regions[]: text
+.removes_nothing: true/false
+.status: text
+
+# allowed by the schema file, not in these outputs
+.about
+.half_made
+.may_be_missing
+.stays
+.stays_here

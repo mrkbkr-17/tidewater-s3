@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 get --json",
+  "description": "A file downloaded.",
+  "type": "object",
+  "properties": {
+    "bucket": {
+      "type": "string"
+    },
+    "key": {
+      "type": "string"
+    },
+    "version_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "file": {
+      "type": "string"
+    },
+    "bytes": {
+      "type": "integer"
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "checked": {
+      "enum": [
+        "sha256",
+        "checksum",
+        "parts",
+        "length"
+      ],
+      "description": "What was compared: the file's SHA-256, another checksum of the whole file (s3_checksum says which), one of its parts, or only its length."
+    },
+    "s3_checksum": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The checksum S3 keeps for the file, as S3 writes it; null when it gave none.",
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "of": {
+          "enum": [
+            "whole",
+            "parts"
+          ]
+        }
+      },
+      "required": [
+        "algorithm",
+        "value",
+        "of"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "type": "boolean"
+    },
+    "agreed_to_pay": {
+      "type": "boolean",
+      "description": "--agree-to-pay was given for another account's bucket."
+    },
+    "requester_pays": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "The bucket is Requester Pays. With agreed_to_pay: S3 said it charged your account. Null when it could not be read."
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What is worth knowing about this download: it was carried on from bytes downloaded earlier, or the file changed since a partial download and it started again."
+    }
+  },
+  "required": [
+    "bucket",
+    "key",
+    "version_id",
+    "file",
+    "bytes",
+    "sha256",
+    "checked",
+    "s3_checksum",
+    "example"
+  ],
+  "additionalProperties": false
+}

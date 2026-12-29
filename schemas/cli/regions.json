@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 regions --json",
+  "description": "The regions in service.",
+  "type": "object",
+  "properties": {
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string"
+          },
+          "default": {
+            "type": "boolean"
+          },
+          "new_buckets": {
+            "type": "boolean"
+          },
+          "kms_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "access_log_bucket": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sensitivities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "region",
+          "default",
+          "new_buckets",
+          "kms_key",
+          "access_log_bucket",
+          "sensitivities"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "regions"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 network --json",
+  "description": "With no choice: the bucket's network rule. With only or any: a plan.",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "ids"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "changed_by_hand": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "changed_by_hand"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "in_policy": {
+          "type": "boolean"
+        },
+        "words": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bucket",
+        "region",
+        "rule",
+        "in_policy",
+        "words"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$ref": "../common.json#/$defs/planned"
+    }
+  ]
+}

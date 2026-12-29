@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/buckets/{bucket}/access-points",
+  "description": "A bucket's access points.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "list"
+    },
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          },
+          "open": {
+            "$ref": "../common.json#/$defs/page_address"
+          },
+          "action": {
+            "$ref": "../common.json#/$defs/action"
+          },
+          "details": {
+            "type": "string"
+          },
+          "facets": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string"
+              },
+              "network": {
+                "type": "string"
+              },
+              "made": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "mode",
+              "network",
+              "made"
+            ],
+            "additionalProperties": false
+          },
+          "search": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "status",
+          "tone",
+          "facets"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "empty": {
+      "type": "string"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/action"
+      }
+    },
+    "noun": {
+      "$ref": "../common.json#/$defs/noun"
+    },
+    "search": {
+      "$ref": "../common.json#/$defs/search"
+    },
+    "filters": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/filter"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/fact"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/link"
+      }
+    },
+    "details": {
+      "type": "string"
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "line",
+    "rows",
+    "empty",
+    "actions",
+    "noun",
+    "search",
+    "filters",
+    "facts",
+    "links"
+  ],
+  "additionalProperties": false
+}

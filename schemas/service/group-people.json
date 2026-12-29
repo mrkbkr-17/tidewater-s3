@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/group-people",
+  "description": "The people in one Identity Center group, read live and never kept. Admins only.",
+  "type": "object",
+  "properties": {
+    "group": {
+      "type": "string"
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "user_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "user_name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "complete": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "group",
+    "people",
+    "complete"
+  ],
+  "additionalProperties": false
+}

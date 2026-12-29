@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/needs, with the console's own header",
+  "description": "What the console reads for its messages while no page is open: an admin's items, without anything to press.",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "asked_aws": {
+      "description": "Whether giving this answer called AWS: never, here.",
+      "const": false
+    },
+    "read_at": {
+      "description": "When the last nightly check that ran was, in UTC; null before the first.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "items",
+    "asked_aws",
+    "read_at"
+  ],
+  "additionalProperties": false
+}

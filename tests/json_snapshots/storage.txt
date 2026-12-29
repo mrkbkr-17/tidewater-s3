@@ -1,0 +1,87 @@
+# tw-s3 storage --json
+(document): object
+.bucket?: text
+.facts?: list
+.facts[]: object
+.facts[].label: text
+.facts[].value: text
+.plan?: object
+.plan.account_id: text
+.plan.action: text
+.plan.before: object
+.plan.before.encryption: object
+.plan.before.encryption.algorithm: text
+.plan.before.encryption.kms_key: null
+.plan.before.lifecycle: object
+.plan.before.lifecycle.*: object
+.plan.before.logging: object
+.plan.before.logging.bucket: text
+.plan.before.logging.prefix: text
+.plan.before.object_ownership: text
+.plan.before.policy: object
+.plan.before.policy.Statement: list
+.plan.before.policy.Version: text
+.plan.before.public_access_block: object
+.plan.before.public_access_block.BlockPublicAcls: true/false
+.plan.before.public_access_block.BlockPublicPolicy: true/false
+.plan.before.public_access_block.IgnorePublicAcls: true/false
+.plan.before.public_access_block.RestrictPublicBuckets: true/false
+.plan.before.tags: object
+.plan.before.tags.*: text
+.plan.before.versioning: text
+.plan.bucket: text
+.plan.calls: list
+.plan.calls[]: object
+.plan.calls[].operation: text
+.plan.calls[].parameters: object
+.plan.calls[].purpose: text
+.plan.calls[].service: text
+.plan.checksum: text
+.plan.created_by: text
+.plan.expected: object
+.plan.expected.encryption: object
+.plan.expected.encryption.algorithm: text
+.plan.expected.encryption.kms_key: null
+.plan.expected.lifecycle: object
+.plan.expected.lifecycle.*: object
+.plan.expected.logging: object
+.plan.expected.logging.bucket: text
+.plan.expected.logging.prefix: text
+.plan.expected.object_ownership: text
+.plan.expected.policy: object
+.plan.expected.policy.Statement: list
+.plan.expected.policy.Version: text
+.plan.expected.public_access_block: object
+.plan.expected.public_access_block.BlockPublicAcls: true/false
+.plan.expected.public_access_block.BlockPublicPolicy: true/false
+.plan.expected.public_access_block.IgnorePublicAcls: true/false
+.plan.expected.public_access_block.RestrictPublicBuckets: true/false
+.plan.expected.tags: object
+.plan.expected.tags.*: text
+.plan.expected.versioning: text
+.plan.kind: text
+.plan.notes: list
+.plan.notes[]: text
+.plan.region: text
+.plan.request: object
+.plan.request.description: text
+.plan.request.environment: text
+.plan.request.folders: list
+.plan.request.folders[]: text
+.plan.request.owner: text
+.plan.request.project: text
+.plan.request.purpose: text
+.plan.request.region: text
+.plan.request.retention_days: whole number
+.plan.request.scope: text
+.plan.request.sensitivity: text
+.plan.request.transitions: list
+.plan.request.transitions[]: text
+.plan.version: whole number
+.plan_file?: null
+.region?: text
+.status: text
+
+# allowed by the schema file, not in these outputs
+.plan.calls[].region
+.result

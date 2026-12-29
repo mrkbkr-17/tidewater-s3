@@ -1,0 +1,581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 settings --json",
+  "description": "Every setting by name, in the settings file's order; with --upgrade, the lines of the settings file this version no longer uses.",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "name_pattern": {
+          "type": "string"
+        },
+        "reserved_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "environments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sensitivities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kms_sensitivities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "event_accounts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "grant_accounts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kms_keys": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "access_log_buckets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "min_retention_days": {
+          "type": "integer"
+        },
+        "max_retention_days": {
+          "type": "integer"
+        },
+        "retention_presets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "old_version_days": {
+          "type": "integer"
+        },
+        "unfinished_upload_days": {
+          "type": "integer"
+        },
+        "transition_presets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "layouts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "managed_by": {
+          "type": "string"
+        },
+        "extra_tags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "plugin_id": {
+          "type": "string"
+        },
+        "menu_label": {
+          "type": "string"
+        },
+        "serve_host": {
+          "type": "string"
+        },
+        "serve_port": {
+          "type": "integer"
+        },
+        "serve_url": {
+          "type": "string"
+        },
+        "token_file": {
+          "type": "string"
+        },
+        "state_dir": {
+          "type": "string"
+        },
+        "check_time": {
+          "type": "string"
+        },
+        "stale_check_hours": {
+          "type": "integer"
+        },
+        "stats_refresh_hours": {
+          "type": "integer"
+        },
+        "express_cents_per_hundred_gb": {
+          "type": "integer"
+        },
+        "request_metrics_cents_per_month": {
+          "type": "integer"
+        },
+        "account_id": {
+          "type": "string"
+        },
+        "role_arn": {
+          "type": "string"
+        },
+        "endpoint_url": {
+          "type": "string"
+        },
+        "org_accounts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "org_accounts_from": {
+          "type": "string"
+        },
+        "org_role_arn": {
+          "type": "string"
+        },
+        "org_refresh_hours": {
+          "type": "integer"
+        },
+        "org_role_name": {
+          "type": "string"
+        },
+        "org_trusted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "role_name": {
+          "type": "string"
+        },
+        "role_trusted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kms_alias": {
+          "type": "string"
+        },
+        "log_bucket_pattern": {
+          "type": "string"
+        },
+        "log_retention_days": {
+          "type": "integer"
+        },
+        "console_url": {
+          "type": "string"
+        },
+        "aws_console_domain": {
+          "type": "string"
+        },
+        "console_start": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kms_everywhere": {
+          "type": "boolean"
+        },
+        "account_regional_names": {
+          "type": "boolean"
+        },
+        "backup_role_name": {
+          "type": "string"
+        },
+        "backup_role_arn": {
+          "type": "string"
+        },
+        "backup_vault": {
+          "type": "string"
+        },
+        "backup_cents_per_gb_month": {
+          "type": "integer"
+        },
+        "cost_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tag_suggestions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tag_rules_file": {
+          "type": "string"
+        },
+        "naming_file": {
+          "type": "string"
+        },
+        "tip_min_saving_cents": {
+          "type": "integer"
+        },
+        "monthly_budget_dollars": {
+          "type": "integer"
+        },
+        "tip_growth_percent": {
+          "type": "integer"
+        },
+        "size_limit_gb": {
+          "type": "integer"
+        },
+        "size_limits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "size_warn_percent": {
+          "type": "integer"
+        },
+        "cors_any_origin": {
+          "type": "boolean"
+        },
+        "cors_max_age_seconds": {
+          "type": "integer"
+        },
+        "access_point_pattern": {
+          "type": "string"
+        },
+        "owner_people": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "owner_groups": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "owners_from_buckets": {
+          "type": "boolean"
+        },
+        "owner_directory": {
+          "type": "string"
+        },
+        "identity_store_id": {
+          "type": "string"
+        },
+        "identity_center_region": {
+          "type": "string"
+        },
+        "directory_refresh_hours": {
+          "type": "integer"
+        },
+        "group_grants": {
+          "type": "boolean"
+        },
+        "group_roles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "replication_role_name": {
+          "type": "string"
+        },
+        "replication_role_arn": {
+          "type": "string"
+        },
+        "replication_accounts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "replication_transfer_cents_per_gb": {
+          "type": "integer"
+        },
+        "tiering_archive_days": {
+          "type": "integer"
+        },
+        "tiering_deep_days": {
+          "type": "integer"
+        },
+        "inventory_prefix": {
+          "type": "string"
+        },
+        "storage_lens_prefix": {
+          "type": "string"
+        },
+        "storage_lens_report": {
+          "type": "boolean"
+        },
+        "access_log_reads": {
+          "type": "boolean"
+        },
+        "forgotten_after_days": {
+          "type": "integer"
+        },
+        "exposure_weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "share_link_max_hours": {
+          "type": "integer"
+        },
+        "scan_buckets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scan_cents_per_gb": {
+          "type": "integer"
+        },
+        "scan_deny_threats": {
+          "type": "boolean"
+        },
+        "network_default": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "tables_unreferenced_days": {
+          "type": "integer"
+        },
+        "tables_noncurrent_days": {
+          "type": "integer"
+        },
+        "tables_storage_class": {
+          "type": "string"
+        },
+        "tables_cents_per_hundred_gb_month": {
+          "type": "integer"
+        },
+        "runner_user_name": {
+          "type": "string"
+        },
+        "sample": {
+          "type": "boolean"
+        },
+        "home_lead": {
+          "type": "boolean"
+        },
+        "default_environment": {
+          "type": "string"
+        },
+        "default_sensitivity": {
+          "type": "string"
+        },
+        "default_retention": {
+          "type": "string"
+        },
+        "never_delete": {
+          "type": "boolean"
+        },
+        "default_storage": {
+          "type": "string"
+        },
+        "request_metrics_offer": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name_pattern",
+        "reserved_names",
+        "environments",
+        "sensitivities",
+        "kms_sensitivities",
+        "regions",
+        "event_accounts",
+        "grant_accounts",
+        "kms_keys",
+        "access_log_buckets",
+        "min_retention_days",
+        "max_retention_days",
+        "retention_presets",
+        "old_version_days",
+        "unfinished_upload_days",
+        "transition_presets",
+        "layouts",
+        "managed_by",
+        "extra_tags",
+        "plugin_id",
+        "menu_label",
+        "serve_host",
+        "serve_port",
+        "serve_url",
+        "token_file",
+        "state_dir",
+        "check_time",
+        "stale_check_hours",
+        "stats_refresh_hours",
+        "express_cents_per_hundred_gb",
+        "request_metrics_cents_per_month",
+        "account_id",
+        "role_arn",
+        "endpoint_url",
+        "org_accounts",
+        "org_accounts_from",
+        "org_role_arn",
+        "org_refresh_hours",
+        "org_role_name",
+        "org_trusted",
+        "role_name",
+        "role_trusted",
+        "kms_alias",
+        "log_bucket_pattern",
+        "log_retention_days",
+        "console_url",
+        "aws_console_domain",
+        "console_start",
+        "kms_everywhere",
+        "account_regional_names",
+        "backup_role_name",
+        "backup_role_arn",
+        "backup_vault",
+        "backup_cents_per_gb_month",
+        "cost_tags",
+        "required_tags",
+        "tag_suggestions",
+        "tag_rules_file",
+        "naming_file",
+        "tip_min_saving_cents",
+        "monthly_budget_dollars",
+        "tip_growth_percent",
+        "size_limit_gb",
+        "size_limits",
+        "size_warn_percent",
+        "cors_any_origin",
+        "cors_max_age_seconds",
+        "access_point_pattern",
+        "owner_people",
+        "owner_groups",
+        "owners_from_buckets",
+        "owner_directory",
+        "identity_store_id",
+        "identity_center_region",
+        "directory_refresh_hours",
+        "group_grants",
+        "group_roles",
+        "replication_role_name",
+        "replication_role_arn",
+        "replication_accounts",
+        "replication_transfer_cents_per_gb",
+        "tiering_archive_days",
+        "tiering_deep_days",
+        "inventory_prefix",
+        "storage_lens_prefix",
+        "storage_lens_report",
+        "access_log_reads",
+        "forgotten_after_days",
+        "exposure_weights",
+        "share_link_max_hours",
+        "scan_buckets",
+        "scan_cents_per_gb",
+        "scan_deny_threats",
+        "network_default",
+        "tables_unreferenced_days",
+        "tables_noncurrent_days",
+        "tables_storage_class",
+        "tables_cents_per_hundred_gb_month",
+        "runner_user_name",
+        "sample",
+        "home_lead",
+        "default_environment",
+        "default_sensitivity",
+        "default_retention",
+        "never_delete",
+        "default_storage",
+        "request_metrics_offer"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "nothing to do",
+            "planned",
+            "done"
+          ]
+        },
+        "settings_file": {
+          "type": "string"
+        },
+        "retired": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "setting": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer"
+              },
+              "why": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "setting",
+              "line",
+              "why"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "backup": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "settings_file",
+        "retired",
+        "backup"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

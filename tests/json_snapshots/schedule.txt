@@ -1,0 +1,10 @@
+# tw-s3 schedule --json
+(document): object
+.at: text
+.files: object
+.files.*: text
+.install: list
+.install[]: text
+.kind: text
+.written: list
+.written[]: text

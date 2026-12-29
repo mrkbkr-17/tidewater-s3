@@ -1,0 +1,1 @@
+30 2 * * * mkdir -p "$HOME"/.local/state/tidewater-buckets && PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin" tw-s3 check --save --json >>"$HOME"/.local/state/tidewater-buckets/check.log 2>&1

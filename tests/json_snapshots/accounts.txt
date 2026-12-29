@@ -1,0 +1,19 @@
+# tw-s3 accounts --json
+(document): object
+.accounts: list
+.accounts[]: object
+.accounts[].from: text
+.accounts[].id: text
+.accounts[].label: text
+.accounts[].name: text
+.left_out: list
+.left_out[]: object
+.left_out[].id: text
+.left_out[].label: text
+.left_out[].name: text
+.left_out[].state: text
+.left_out[].words: text
+.organization_accounts: whole number
+.problem: null
+.read_at: text
+.source: text

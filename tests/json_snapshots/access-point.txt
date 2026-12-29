@@ -1,0 +1,102 @@
+# tw-s3 access-point --json
+(document): object
+.access_points?: list
+.access_points[]: object
+.access_points[].allows: list
+.access_points[].allows[]: text
+.access_points[].anyone: text
+.access_points[].bucket_network: text
+.access_points[].folder: text
+.access_points[].grants: list
+.access_points[].grants[]: object
+.access_points[].grants[].mode: text
+.access_points[].grants[].principal: text
+.access_points[].grants[].who: text
+.access_points[].managed: true/false
+.access_points[].mode: text
+.access_points[].name: text
+.access_points[].network: text
+.access_points[].problems: list
+.access_points[].status: text
+.access_points[].vpc: text
+.bucket?: text
+.multi_region?: list
+.multi_region_note?: text
+.plan?: object
+.plan.account_id: text
+.plan.action: text
+.plan.before: object
+.plan.before.point: object
+.plan.before.point.bucket?: text
+.plan.before.point.exists: true/false
+.plan.before.point.name: text
+.plan.before.point.network?: text
+.plan.before.point.policy?: object
+.plan.before.point.public_access_block?: object
+.plan.before.point.tags?: object
+.plan.before.point.vpc?: text
+.plan.before.tags: object
+.plan.before.tags.*: text
+.plan.bucket: text
+.plan.calls: list
+.plan.calls[]: object
+.plan.calls[].operation: text
+.plan.calls[].parameters: object
+.plan.calls[].purpose: text
+.plan.calls[].service: text
+.plan.checksum: text
+.plan.created_by: text
+.plan.expected: object
+.plan.expected.bucket_policy: object
+.plan.expected.bucket_policy.Statement: list
+.plan.expected.bucket_policy.Version: text
+.plan.expected.point: object
+.plan.expected.point.bucket?: text
+.plan.expected.point.exists: true/false
+.plan.expected.point.network?: text
+.plan.expected.point.policy?: object
+.plan.expected.point.public_access_block?: object
+.plan.expected.point.tags?: object
+.plan.expected.point.vpc?: text
+.plan.kind: text
+.plan.notes: list
+.plan.notes[]: text
+.plan.region: text
+.plan.request: object
+.plan.request.do: text
+.plan.request.folder?: text
+.plan.request.mode?: text
+.plan.request.point: text
+.plan.request.short: text
+.plan.request.vpc?: text
+.plan.version: whole number
+.plan_file?: null
+.region?: text
+.result?: object
+.result.bucket: text
+.result.calls: list
+.result.calls[]: object
+.result.calls[].ok: true/false
+.result.calls[].operation: text
+.result.differences: list
+.result.message: text
+.result.plan_checksum: text
+.result.region: text
+.result.status: text
+.result.undo_file: text
+.status?: text
+
+# allowed by the schema file, not in these outputs
+.access_points[].problems[]
+.multi_region[]
+.multi_region_error
+.multi_region_why
+.plan.calls[].region
+.result.calls[].error
+.result.calls[].job_id
+.result.calls[].skipped
+.result.calls[].support
+.result.details
+.result.differences[]
+.result.not_made
+.result.support

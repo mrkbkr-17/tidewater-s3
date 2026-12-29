@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/accounts",
+  "description": "Every account's buckets.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "list"
+    },
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          },
+          "open": {
+            "$ref": "../common.json#/$defs/page_address"
+          },
+          "action": {
+            "$ref": "../common.json#/$defs/action"
+          },
+          "details": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "status",
+          "tone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "empty": {
+      "type": "string"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/action"
+      }
+    },
+    "head": {
+      "description": "No age: the accounts are read when the page opens.",
+      "type": "object",
+      "properties": {
+        "needs": {
+          "description": "How many things need the person who asks, the same number on every tab.",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "needs"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "line",
+    "rows",
+    "empty",
+    "actions"
+  ],
+  "additionalProperties": false
+}

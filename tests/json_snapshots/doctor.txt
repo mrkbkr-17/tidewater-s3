@@ -1,0 +1,16 @@
+# tw-s3 doctor --json
+(document): object
+.kind: text
+.missing: list
+.missing[]: text
+.not_set_up: list
+.not_set_up[]: text
+.parts: list
+.parts[]: object
+.parts[].id: text
+.parts[].state: text
+.parts[].steps: list
+.parts[].steps[]: text
+.parts[].what: text
+.parts[].words: text
+.status: text

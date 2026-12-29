@@ -1,0 +1,26 @@
+# tw-s3 reads --json
+(document): object
+.after_days: whole number
+.as_of: text
+.dollars: number
+.errors: list
+.forgotten: list
+.forgotten[]: text
+.gb: number
+.line: text
+.rows: list
+.rows[]: object
+.rows[].bucket: text
+.rows[].covered: null or whole number
+.rows[].days: null or whole number
+.rows[].dollars: null or number
+.rows[].gb: null or number
+.rows[].last_read: null or text
+.rows[].line: text
+.rows[].logged_since: null or text
+.rows[].state: text
+.unit: text
+.value: whole number
+
+# allowed by the schema file, not in these outputs
+.errors[]

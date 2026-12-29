@@ -1,0 +1,23 @@
+# tw-s3 rm --json
+(document): object
+.bucket: text
+.bytes?: whole number
+.carry_on?: null
+.delete_marker?: text
+.deleted_count?: whole number
+.example: true/false
+.failed?: list
+.file_count?: whole number
+.folder?: text
+.folder_marker_count?: whole number
+.key?: text
+.not_sent?: whole number
+.status: text
+.stopped?: null
+.unclear?: list
+.undo_note?: null
+
+# allowed by the schema file, not in these outputs
+.failed[]
+.notes
+.unclear[]

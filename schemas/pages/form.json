@@ -1,0 +1,617 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/forms/{key}",
+  "description": "Every form, whatever its key: its fields, and the plan body they go into.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "form"
+    },
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "text",
+              "number",
+              "choice",
+              "choices",
+              "check",
+              "list",
+              "hidden"
+            ]
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "short": {
+                  "type": "string"
+                },
+                "disabled": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "description": "The sentence under a choice drawn as a card.",
+                  "type": "string"
+                },
+                "suggested": {
+                  "description": "The mark Suggested.",
+                  "const": true
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "default": {
+            "type": "string"
+          },
+          "help": {
+            "type": "string"
+          },
+          "help_typed": {
+            "description": "help with {answer} where the words typed in this field go, while they are typed; a console without it shows help.",
+            "type": "string"
+          },
+          "help_link": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "url"
+            ],
+            "additionalProperties": false
+          },
+          "allow_other": {
+            "type": "boolean"
+          },
+          "other": {
+            "type": "object",
+            "properties": {
+              "entry": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "placeholder": {
+                "type": "string"
+              },
+              "help": {
+                "type": "string"
+              },
+              "wrong": {
+                "type": "string"
+              },
+              "inline": {
+                "description": "The own answer is a plain box under the list.",
+                "const": true
+              }
+            },
+            "additionalProperties": false
+          },
+          "pattern": {
+            "type": "string"
+          },
+          "suggest": {
+            "type": "string"
+          },
+          "search": {
+            "type": "boolean"
+          },
+          "placeholder": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "group_line": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "width": {
+            "enum": [
+              "half",
+              "full"
+            ]
+          },
+          "locked": {
+            "type": "object",
+            "properties": {
+              "line": {
+                "type": "string"
+              },
+              "button": {
+                "type": "string"
+              },
+              "confirm": {
+                "type": "string"
+              },
+              "warning": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "key": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "vary": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "placeholder": {
+                      "type": "string"
+                    },
+                    "default": {
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "help": {
+                      "type": "string"
+                    },
+                    "hide": {
+                      "description": "The field's own choice values left out while the other field holds this answer.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    },
+                    "allow_other": {
+                      "description": "No own answer while the other field holds this one.",
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "placeholder",
+                    "default",
+                    "required",
+                    "help"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "field",
+              "values"
+            ],
+            "additionalProperties": false
+          },
+          "pairs": {
+            "type": "boolean"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "locked": {
+                  "type": "boolean"
+                },
+                "from": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "quick_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "add_label": {
+            "type": "string"
+          },
+          "key_label": {
+            "type": "string"
+          },
+          "value_label": {
+            "type": "string"
+          },
+          "drawn": {
+            "description": "Each choice as a box with its line; an older console draws a pull-down.",
+            "const": "cards"
+          },
+          "missing": {
+            "description": "Said when a required field is empty.",
+            "type": "string"
+          },
+          "wrong": {
+            "description": "Said when the typed text does not fit pattern.",
+            "type": "string"
+          },
+          "only_when": {
+            "description": "Drawn, checked and sent only while the other field holds one of these answers.",
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "field",
+              "values"
+            ],
+            "additionalProperties": false
+          },
+          "required_then": {
+            "description": "Required then stands beside the label while the other field holds one of these answers. Words only.",
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "field",
+              "values"
+            ],
+            "additionalProperties": false
+          },
+          "row": {
+            "description": "Fields with the same key stand in one row under Already set for you.",
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "off": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "line": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "field",
+                  "values",
+                  "line"
+                ],
+                "additionalProperties": false
+              },
+              "says": {
+                "description": "What the closed row says for this field's answer; other for an answer not named, with {answer} in it.",
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "other": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "values"
+                ],
+                "additionalProperties": false
+              },
+              "needs": {
+                "description": "What the closed row says while this field has no answer and needs one.",
+                "type": "string"
+              },
+              "untouched": {
+                "description": "What the closed row says while every field in it still has the answer it opened with.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "ask_first": {
+            "description": "Locked rows without a value or a from are asked for on top of the form.",
+            "const": true
+          },
+          "hint_first": {
+            "type": "string"
+          },
+          "help_card": {
+            "description": "What the round ? beside the label opens. Words between backticks are code.",
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "see": {
+                "type": "string"
+              },
+              "different": {
+                "type": "string"
+              },
+              "good_to_know": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "open": {
+                "description": "The page with the same steps, for a console that draws it in place of the card's words.",
+                "$ref": "../common.json#/$defs/page_address"
+              },
+              "open_with": {
+                "description": "The field whose answer goes along in open's query, under its own name.",
+                "const": "region"
+              }
+            },
+            "required": [
+              "title",
+              "lines",
+              "steps",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "suffix": {
+            "description": "Drawn after the name while the other field holds the answer; never sent.",
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "field",
+              "values"
+            ],
+            "additionalProperties": false
+          },
+          "source": {
+            "const": "tags"
+          },
+          "skip": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "was": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "submit": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "plan": {
+          "$ref": "../common.json#/$defs/plan_body"
+        }
+      },
+      "required": [
+        "label",
+        "plan"
+      ],
+      "additionalProperties": false
+    },
+    "chips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "look": {
+      "description": "The calm layout, for this form only.",
+      "const": "calm"
+    },
+    "promise": {
+      "description": "The quiet line under the name; more is its link.",
+      "type": "object",
+      "properties": {
+        "line": {
+          "type": "string"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "more": {
+          "type": "string"
+        },
+        "when": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "line": {
+                    "type": "string"
+                  },
+                  "points": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "line",
+                  "points"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "field",
+            "values"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "line",
+        "more",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "intro": {
+      "description": "What the thing is, under the name on a calm form that has a promise too.",
+      "type": "string"
+    },
+    "foot": {
+      "description": "The last line above the buttons.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "fields",
+    "submit"
+  ],
+  "additionalProperties": false
+}

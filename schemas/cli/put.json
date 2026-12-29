@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 put --json",
+  "description": "A file uploaded. resumed_parts: how many of its parts were in S3 already, with --resume. checked: what was compared with the SHA-256 S3 keeps.",
+  "type": "object",
+  "properties": {
+    "bucket": {
+      "type": "string"
+    },
+    "key": {
+      "type": "string"
+    },
+    "bytes": {
+      "type": "integer"
+    },
+    "parts": {
+      "type": "integer"
+    },
+    "resumed_parts": {
+      "type": "integer"
+    },
+    "sha256": {
+      "type": "string"
+    },
+    "checked": {
+      "enum": [
+        "sha256",
+        "parts",
+        "arrival"
+      ]
+    },
+    "version_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "example": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "bucket",
+    "key",
+    "bytes",
+    "parts",
+    "resumed_parts",
+    "sha256",
+    "checked",
+    "version_id",
+    "example"
+  ],
+  "additionalProperties": false
+}

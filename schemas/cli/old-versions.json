@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 old-versions --json",
+  "description": "What old versions cost a month at list prices: all of them, by age (oldest first; days since they were replaced or deleted), and the --limit oldest by name. trim: what a rule that removes them after days would do, at S3's next daily run and in 30 days, against the rules there now; nothing is saved. rules_now and in_30_days_now are null when the sign-in may not read the bucket's rules. more: there are others past --limit, counted but not named. cut: the bucket has more versions than were listed, so the numbers are too low.",
+  "type": "object",
+  "properties": {
+    "bucket": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "prefix": {
+      "type": "string"
+    },
+    "count": {
+      "type": "integer"
+    },
+    "bytes": {
+      "type": "integer"
+    },
+    "monthly_cost": {
+      "type": "number"
+    },
+    "file_count": {
+      "type": "integer"
+    },
+    "by_age": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from_days": {
+            "type": "integer"
+          },
+          "to_days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "count": {
+            "type": "integer"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "monthly_cost": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "from_days",
+          "to_days",
+          "count",
+          "bytes",
+          "monthly_cost"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "old_versions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "version_id": {
+            "type": "string"
+          },
+          "replaced_at": {
+            "type": "string"
+          },
+          "days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "storage_class": {
+            "type": "string"
+          },
+          "monthly_cost": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "key",
+          "version_id",
+          "replaced_at",
+          "days",
+          "bytes",
+          "storage_class",
+          "monthly_cost"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "more": {
+      "type": "boolean"
+    },
+    "cut": {
+      "type": "boolean"
+    },
+    "rules_now": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "trim": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer"
+        },
+        "trims_more": {
+          "type": "boolean"
+        },
+        "lifecycle_rule": {
+          "type": "object",
+          "description": "The rule as S3 takes it; not saved.",
+          "additionalProperties": true
+        },
+        "next_run": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer"
+            },
+            "bytes": {
+              "type": "integer"
+            },
+            "monthly_cost": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "count",
+            "bytes",
+            "monthly_cost"
+          ],
+          "additionalProperties": false
+        },
+        "in_30_days": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "integer"
+            },
+            "bytes": {
+              "type": "integer"
+            },
+            "monthly_cost": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "count",
+            "bytes",
+            "monthly_cost"
+          ],
+          "additionalProperties": false
+        },
+        "early_delete_cost": {
+          "type": "number"
+        },
+        "in_30_days_now": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer"
+            },
+            "bytes": {
+              "type": "integer"
+            },
+            "monthly_cost": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "count",
+            "bytes",
+            "monthly_cost"
+          ],
+          "additionalProperties": false
+        },
+        "command": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "days",
+        "trims_more",
+        "lifecycle_rule",
+        "next_run",
+        "in_30_days",
+        "early_delete_cost",
+        "in_30_days_now",
+        "command"
+      ],
+      "additionalProperties": false
+    },
+    "example": {
+      "type": "boolean"
+    },
+    "versioning": {
+      "enum": [
+        "Enabled",
+        "Suspended",
+        "off",
+        null
+      ]
+    },
+    "file": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "With --file: the one file these numbers are of."
+    },
+    "delete_marker_count": {
+      "type": "integer",
+      "description": "Delete markers among them, which are not in count."
+    }
+  },
+  "required": [
+    "bucket",
+    "region",
+    "prefix",
+    "file",
+    "delete_marker_count",
+    "count",
+    "bytes",
+    "monthly_cost",
+    "file_count",
+    "by_age",
+    "old_versions",
+    "more",
+    "cut",
+    "rules_now",
+    "versioning",
+    "trim",
+    "example"
+  ],
+  "additionalProperties": false
+}

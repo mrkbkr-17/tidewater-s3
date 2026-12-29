@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/overview",
+  "description": "The Overview, and the card that leads Home.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "summary"
+    },
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          },
+          "details": {
+            "type": "string"
+          },
+          "of": {
+            "type": "number"
+          },
+          "context": {
+            "type": "string"
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          }
+        },
+        "required": [
+          "label",
+          "value",
+          "tone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          },
+          "line": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "tone",
+          "line"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "activity": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/event"
+      }
+    },
+    "board": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/board_row"
+      }
+    },
+    "head": {
+      "$ref": "../common.json#/$defs/head"
+    },
+    "needs_first": {
+      "description": "Draw Needs you at the top of the page. clear: what stands after \"Nothing needs you.\", sent only when it is true.",
+      "type": "object",
+      "properties": {
+        "clear": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "asks": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "../common.json#/$defs/tone"
+        },
+        "line": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "count",
+        "title",
+        "tone",
+        "line"
+      ],
+      "additionalProperties": false
+    },
+    "hero": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "../common.json#/$defs/tone"
+        },
+        "line": {
+          "type": "string"
+        },
+        "window": {
+          "type": "string"
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "tiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "details": {
+                "type": "string"
+              },
+              "context": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "label",
+        "value",
+        "tone",
+        "line"
+      ],
+      "additionalProperties": false
+    },
+    "timeline": {
+      "$ref": "../common.json#/$defs/timeline"
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "line",
+    "cards",
+    "board",
+    "head",
+    "asks",
+    "hero"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 tips --json",
+  "description": "Ways to spend less, from the kept numbers.",
+  "type": "object",
+  "properties": {
+    "at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "total_saving": {
+      "type": "number"
+    },
+    "tips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "saving": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "how": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bucket",
+          "kind",
+          "saving",
+          "title",
+          "why",
+          "how"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "at",
+    "total_saving",
+    "tips"
+  ],
+  "additionalProperties": false
+}

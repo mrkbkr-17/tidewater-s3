@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 openapi --json",
+  "description": "The service's OpenAPI 3.1 document, the same as openapi.json (its own shape is OpenAPI's).",
+  "type": "object",
+  "required": [
+    "openapi",
+    "info",
+    "paths",
+    "components"
+  ]
+}

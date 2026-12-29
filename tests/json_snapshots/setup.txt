@@ -1,0 +1,23 @@
+# tw-s3 setup --json
+(document): object
+.plan: object
+.plan.account_id: text
+.plan.already: list
+.plan.already[]: text
+.plan.calls: list
+.plan.calls[]: object
+.plan.calls[].operation: text
+.plan.calls[].parameters: object
+.plan.calls[].purpose: text
+.plan.calls[].region: text
+.plan.calls[].service: text
+.plan.refused: list
+.plan.settings: object
+.plan.settings.role_arn: text
+.status: text
+
+# allowed by the schema file, not in these outputs
+.plan.refused[]
+.plan.role_check
+.plan.then
+.result

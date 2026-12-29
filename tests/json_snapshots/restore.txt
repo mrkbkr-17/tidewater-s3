@@ -1,0 +1,24 @@
+# tw-s3 restore --json
+(document): object
+.bucket: text
+.bytes: whole number
+.example: true/false
+.from_version: text
+.key: text
+.notes: list
+.notes[]: text
+.parts: whole number
+.replaced_without_id: null
+.status: text
+.version_id: text
+
+# allowed by the schema file, not in these outputs
+.carry_on
+.failed
+.file_count
+.folder
+.not_sent
+.restored_count
+.stopped
+.there_count
+.undo_note

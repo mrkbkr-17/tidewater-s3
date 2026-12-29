@@ -1,0 +1,11 @@
+# tw-s3 regions --json
+(document): object
+.regions: list
+.regions[]: object
+.regions[].access_log_bucket: text
+.regions[].default: true/false
+.regions[].kms_key: text
+.regions[].new_buckets: true/false
+.regions[].region: text
+.regions[].sensitivities: list
+.regions[].sensitivities[]: text

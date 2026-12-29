@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/buckets/-/choose",
+  "description": "Which bucket?: the buckets S3 does not manage, to choose one, a part at a time. A row that can be chosen has the button; one that can't has line (why) and open (what to do).",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "list"
+    },
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          },
+          "line": {
+            "type": "string"
+          },
+          "open": {
+            "$ref": "../common.json#/$defs/page_address"
+          },
+          "action": {
+            "$ref": "../common.json#/$defs/action"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "status",
+          "tone"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "empty": {
+      "type": "string"
+    },
+    "actions": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "noun": {
+      "$ref": "../common.json#/$defs/noun"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/link"
+      }
+    },
+    "paged": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "../common.json#/$defs/page_address"
+        },
+        "search": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "placeholder": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "value",
+            "placeholder"
+          ],
+          "additionalProperties": false
+        },
+        "total": {
+          "type": "integer"
+        },
+        "from": {
+          "type": "integer"
+        },
+        "to": {
+          "type": "integer"
+        },
+        "previous": {
+          "$ref": "../common.json#/$defs/page_address"
+        },
+        "next": {
+          "$ref": "../common.json#/$defs/page_address"
+        }
+      },
+      "required": [
+        "source",
+        "search",
+        "total",
+        "from",
+        "to"
+      ],
+      "additionalProperties": false,
+      "description": "The search and the foot; previous and next are whole addresses, left out at the ends."
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "line",
+    "rows",
+    "empty",
+    "actions",
+    "noun",
+    "links",
+    "paged"
+  ],
+  "additionalProperties": false
+}

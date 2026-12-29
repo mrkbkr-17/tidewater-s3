@@ -1,0 +1,8 @@
+# tw-s3 serve --json
+(document): object
+.open: true/false
+.plugin_id: text
+.sample: true/false
+.status: text
+.url: text
+.version: text

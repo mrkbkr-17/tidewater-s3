@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 uploads --json",
+  "description": "Uploads in parts that were never finished, the biggest cost first. parts, bytes and monthly_cost are null when the sign-in may not read an upload's parts; monthly_cost is dollars at list prices. more: there are others past --limit. rules_now: the bucket's rules that clear unfinished uploads, in words; null when the sign-in may not read them. clears_at: when a rule lets S3 clear the upload, null when none does or the rules are not known; overdue: that time has passed and S3 has not cleared it yet.",
+  "type": "object",
+  "properties": {
+    "bucket": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "prefix": {
+      "type": "string"
+    },
+    "count": {
+      "type": "integer"
+    },
+    "more": {
+      "type": "boolean"
+    },
+    "bytes": {
+      "type": "integer"
+    },
+    "monthly_cost": {
+      "type": "number"
+    },
+    "rules_now": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "uploads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "upload_id": {
+            "type": "string"
+          },
+          "started_at": {
+            "type": "string"
+          },
+          "days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "parts": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "storage_class": {
+            "type": "string"
+          },
+          "monthly_cost": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "clears_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "overdue": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "upload_id",
+          "started_at",
+          "days",
+          "parts",
+          "bytes",
+          "storage_class",
+          "monthly_cost",
+          "clears_at",
+          "overdue"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "example": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "bucket",
+    "region",
+    "prefix",
+    "count",
+    "more",
+    "bytes",
+    "monthly_cost",
+    "rules_now",
+    "uploads",
+    "example"
+  ],
+  "additionalProperties": false
+}

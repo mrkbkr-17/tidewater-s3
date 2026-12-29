@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/buckets/{bucket}/access",
+  "description": "How to reach a bucket.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "detail"
+    },
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string",
+      "description": "The card's first sentence, above its buttons: where to go just to look at the files."
+    },
+    "status": {
+      "type": "string"
+    },
+    "tone": {
+      "$ref": "../common.json#/$defs/tone"
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/fact"
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/event"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/action"
+      }
+    },
+    "details": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/link"
+      }
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "facts",
+    "history",
+    "actions",
+    "links"
+  ],
+  "additionalProperties": false
+}

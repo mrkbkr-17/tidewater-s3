@@ -1,0 +1,143 @@
+# tw-s3 check --json
+(document): object
+.buckets: list
+.buckets[]: object
+.buckets[].bucket: text
+.buckets[].description?: text
+.buckets[].differences: list
+.buckets[].differences[]: object
+.buckets[].differences[].expected: object or text
+.buckets[].differences[].found: object or text
+.buckets[].differences[].setting: text
+.buckets[].emptying?: text
+.buckets[].environment: text
+.buckets[].exposure: object
+.buckets[].exposure.encryption: text
+.buckets[].exposure.kms_expected: true/false
+.buckets[].exposure.other_accounts: whole number
+.buckets[].exposure.other_by_grant: whole number
+.buckets[].exposure.public_off: list
+.buckets[].exposure.public_policy: true/false
+.buckets[].exposure.tls_only: true/false
+.buckets[].fix_plan?: object
+.buckets[].fix_plan.account_id: text
+.buckets[].fix_plan.action: text
+.buckets[].fix_plan.before: object
+.buckets[].fix_plan.before.encryption: object
+.buckets[].fix_plan.before.encryption.algorithm: text
+.buckets[].fix_plan.before.encryption.kms_key: null
+.buckets[].fix_plan.before.lifecycle: object
+.buckets[].fix_plan.before.lifecycle.*: object
+.buckets[].fix_plan.before.logging: object
+.buckets[].fix_plan.before.logging.bucket: text
+.buckets[].fix_plan.before.logging.prefix: text
+.buckets[].fix_plan.before.object_ownership: text
+.buckets[].fix_plan.before.policy: object
+.buckets[].fix_plan.before.policy.Statement: list
+.buckets[].fix_plan.before.policy.Version: text
+.buckets[].fix_plan.before.public_access_block: object
+.buckets[].fix_plan.before.public_access_block.BlockPublicAcls: true/false
+.buckets[].fix_plan.before.public_access_block.BlockPublicPolicy: true/false
+.buckets[].fix_plan.before.public_access_block.IgnorePublicAcls: true/false
+.buckets[].fix_plan.before.public_access_block.RestrictPublicBuckets: true/false
+.buckets[].fix_plan.before.tags: object
+.buckets[].fix_plan.before.tags.*: text
+.buckets[].fix_plan.before.versioning: text
+.buckets[].fix_plan.bucket: text
+.buckets[].fix_plan.calls: list
+.buckets[].fix_plan.calls[]: object
+.buckets[].fix_plan.calls[].operation: text
+.buckets[].fix_plan.calls[].parameters: object
+.buckets[].fix_plan.calls[].purpose: text
+.buckets[].fix_plan.calls[].service: text
+.buckets[].fix_plan.checksum: text
+.buckets[].fix_plan.created_by: text
+.buckets[].fix_plan.expected: object
+.buckets[].fix_plan.expected.encryption: object
+.buckets[].fix_plan.expected.encryption.algorithm: text
+.buckets[].fix_plan.expected.encryption.kms_key: null
+.buckets[].fix_plan.expected.lifecycle: object
+.buckets[].fix_plan.expected.lifecycle.*: object
+.buckets[].fix_plan.expected.logging: object
+.buckets[].fix_plan.expected.logging.bucket: text
+.buckets[].fix_plan.expected.logging.prefix: text
+.buckets[].fix_plan.expected.object_ownership: text
+.buckets[].fix_plan.expected.policy: object
+.buckets[].fix_plan.expected.policy.Statement: list
+.buckets[].fix_plan.expected.policy.Version: text
+.buckets[].fix_plan.expected.public_access_block: object
+.buckets[].fix_plan.expected.public_access_block.BlockPublicAcls: true/false
+.buckets[].fix_plan.expected.public_access_block.BlockPublicPolicy: true/false
+.buckets[].fix_plan.expected.public_access_block.IgnorePublicAcls: true/false
+.buckets[].fix_plan.expected.public_access_block.RestrictPublicBuckets: true/false
+.buckets[].fix_plan.expected.tags: object
+.buckets[].fix_plan.expected.tags.*: text
+.buckets[].fix_plan.expected.versioning: text
+.buckets[].fix_plan.kind: text
+.buckets[].fix_plan.notes: list
+.buckets[].fix_plan.region: text
+.buckets[].fix_plan.request: object
+.buckets[].fix_plan.request.description: text
+.buckets[].fix_plan.request.environment: text
+.buckets[].fix_plan.request.folders: list
+.buckets[].fix_plan.request.owner: text
+.buckets[].fix_plan.request.purpose: text
+.buckets[].fix_plan.request.region: text
+.buckets[].fix_plan.request.retention_days: whole number
+.buckets[].fix_plan.request.scope: text
+.buckets[].fix_plan.request.sensitivity: text
+.buckets[].fix_plan.request.transitions: list
+.buckets[].fix_plan.version: whole number
+.buckets[].grants?: list
+.buckets[].grants[]: text
+.buckets[].kind?: text
+.buckets[].message: text
+.buckets[].old_version_days?: whole number
+.buckets[].owner: text
+.buckets[].region: text
+.buckets[].retention_days?: whole number
+.buckets[].scan?: object
+.buckets[].scan.scans: whole number
+.buckets[].scan.threats: whole number
+.buckets[].size_limit_gb?: number
+.buckets[].status: text
+.buckets[].tags: object
+.buckets[].tags.*: text
+.buckets[].transitions?: list
+.buckets[].transitions[]: text
+.buckets[].upload_days?: whole number
+.buckets[].zone?: text
+.clean: true/false
+.counts: object
+.counts.*: whole number
+.errors: list
+.managed: whole number
+.plan_files?: object
+.status: text
+.unmanaged: list
+.unmanaged[]: object
+.unmanaged[].bucket: text
+.unmanaged[].created: text
+.unmanaged[].managed_by?: text
+.unmanaged[].reason: text
+.unmanaged[].region: text
+.unmanaged_skipped: whole number
+
+# allowed by the schema file, not in these outputs
+.buckets[].access_points
+.buckets[].as_found
+.buckets[].cors
+.buckets[].exposure.account_off
+.buckets[].exposure.acl_accounts
+.buckets[].exposure.open_points
+.buckets[].exposure.public_acl
+.buckets[].exposure.public_off[]
+.buckets[].fix_plan.calls[].region
+.buckets[].fix_plan.notes[]
+.buckets[].fix_plan_error
+.buckets[].policy_size
+.buckets[].scan_blocks
+.errors[]
+.not_kept
+.plan_files.*
+.refused

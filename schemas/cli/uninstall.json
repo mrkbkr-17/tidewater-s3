@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 uninstall --json",
+  "description": "What the tool made, and how to take it away by hand.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string"
+    },
+    "status": {
+      "const": "listed"
+    },
+    "removes_nothing": {
+      "const": true
+    },
+    "stays": {
+      "const": true
+    },
+    "half_made": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "may_be_missing": {
+      "type": "string"
+    },
+    "about": {
+      "type": "string"
+    },
+    "stays_here": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string"
+          },
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "made_by": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": "string"
+          },
+          "holds_data": {
+            "type": "boolean"
+          },
+          "found": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "where",
+          "what",
+          "names",
+          "made_by",
+          "steps",
+          "note",
+          "holds_data",
+          "found",
+          "paths"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "not_listed": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "status",
+    "removes_nothing",
+    "account_id",
+    "regions",
+    "parts",
+    "not_listed"
+  ],
+  "additionalProperties": false
+}

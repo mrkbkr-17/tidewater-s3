@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/buckets",
+  "description": "Every managed bucket.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "list"
+    },
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "../common.json#/$defs/tone"
+          },
+          "open": {
+            "$ref": "../common.json#/$defs/page_address"
+          },
+          "action": {
+            "$ref": "../common.json#/$defs/action"
+          },
+          "details": {
+            "type": "string"
+          },
+          "facets": {
+            "type": "object",
+            "properties": {
+              "region": {
+                "type": "string"
+              },
+              "environment": {
+                "type": "string"
+              },
+              "owner": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "general",
+                  "express"
+                ]
+              }
+            },
+            "required": [
+              "region"
+            ],
+            "additionalProperties": false
+          },
+          "side": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "words": {
+            "type": "string"
+          },
+          "line": {
+            "type": "string"
+          },
+          "ink": {
+            "type": "string"
+          },
+          "rich": {
+            "$ref": "../common.json#/$defs/rich"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "status",
+          "tone",
+          "facets"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "empty": {
+      "type": "string"
+    },
+    "empty_next": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "link"
+      ],
+      "additionalProperties": false
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/action"
+      }
+    },
+    "noun": {
+      "$ref": "../common.json#/$defs/noun"
+    },
+    "search": {
+      "$ref": "../common.json#/$defs/search"
+    },
+    "filters": {
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/filter"
+      }
+    },
+    "board": {
+      "description": "The cards above the list; left out with nothing to count.",
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/board_row"
+      }
+    },
+    "head": {
+      "$ref": "../common.json#/$defs/head"
+    },
+    "example": {
+      "description": "There in sample mode only.",
+      "const": true
+    },
+    "links": {
+      "description": "Choose a bucket, while there is one S3 does not manage.",
+      "type": "array",
+      "items": {
+        "$ref": "../common.json#/$defs/link"
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "line",
+    "rows",
+    "empty",
+    "actions",
+    "noun",
+    "search",
+    "filters"
+  ],
+  "additionalProperties": false
+}

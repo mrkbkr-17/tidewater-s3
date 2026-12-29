@@ -1,0 +1,25 @@
+# tw-s3 apply --json
+(document): object
+.result: object
+.result.bucket: text
+.result.calls: list
+.result.calls[]: object
+.result.calls[].ok: true/false
+.result.calls[].operation: text
+.result.differences: list
+.result.message: text
+.result.plan_checksum: text
+.result.region: text
+.result.status: text
+.result.undo_file: text
+.status: text
+
+# allowed by the schema file, not in these outputs
+.result.calls[].error
+.result.calls[].job_id
+.result.calls[].skipped
+.result.calls[].support
+.result.details
+.result.differences[]
+.result.not_made
+.result.support

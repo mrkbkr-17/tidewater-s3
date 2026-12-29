@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 sizes --json",
+  "description": "Each bucket's size against its limit.",
+  "type": "object",
+  "properties": {
+    "at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "over": {
+      "type": "integer"
+    },
+    "buckets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string"
+          },
+          "size_gb": {
+            "type": "number"
+          },
+          "limit_gb": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "number"
+          },
+          "state": {
+            "enum": [
+              "ok",
+              "near",
+              "over"
+            ]
+          }
+        },
+        "required": [
+          "bucket",
+          "size_gb",
+          "limit_gb",
+          "source",
+          "percent",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "at",
+    "over",
+    "buckets"
+  ],
+  "additionalProperties": false
+}

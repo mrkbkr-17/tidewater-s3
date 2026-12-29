@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POST /v1/needs/{id}/answer",
+  "description": "What the pick did: hidden until a time, done, or a plan to look at.",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "snoozed"
+        },
+        "until": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "until"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "done",
+            "dropped"
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "plan",
+            "nothing to do"
+          ]
+        },
+        "plan": {
+          "$ref": "../common.json#/$defs/plan"
+        },
+        "shown": {
+          "description": "The plan with policies as JSON, for reading.",
+          "$ref": "../common.json#/$defs/plan"
+        },
+        "summary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bucket": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "confirm_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "apply": {
+          "const": "/v1/apply"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "confirm_label": {
+          "type": "string"
+        },
+        "warn": {
+          "description": "It turns something off: the console draws it red.",
+          "const": true
+        }
+      },
+      "required": [
+        "status",
+        "plan",
+        "shown",
+        "summary",
+        "steps",
+        "details",
+        "notes",
+        "bucket",
+        "region",
+        "action",
+        "confirm_name",
+        "apply"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

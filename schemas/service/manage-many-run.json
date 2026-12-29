@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/manage-many/run",
+  "description": "How far the run is, then its result. Also the answer of the POST that starts it and of Try again. running has run, state, of, done, failed and message only.",
+  "type": "object",
+  "properties": {
+    "run": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "running",
+        "done",
+        "stopped"
+      ]
+    },
+    "of": {
+      "type": "integer"
+    },
+    "done": {
+      "type": "integer"
+    },
+    "failed": {
+      "type": "integer"
+    },
+    "waiting": {
+      "type": "integer"
+    },
+    "again": {
+      "type": "integer"
+    },
+    "unsure": {
+      "type": "boolean"
+    },
+    "all": {
+      "type": "boolean"
+    },
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "later": {
+      "enum": [
+        "choose",
+        "manage"
+      ]
+    },
+    "problems": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "from": {
+          "type": "integer"
+        },
+        "to": {
+          "type": "integer"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bucket": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              },
+              "what": {
+                "type": "string"
+              },
+              "again": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "bucket",
+              "why",
+              "what",
+              "again"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "total",
+        "page",
+        "pages",
+        "from",
+        "to",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "left_out": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "buckets": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "reason",
+              "why",
+              "count",
+              "buckets"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "total",
+        "groups"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "run",
+    "state",
+    "of",
+    "done",
+    "failed",
+    "message"
+  ],
+  "additionalProperties": false
+}

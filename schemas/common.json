@@ -1,0 +1,2744 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3: the parts the other schemas share",
+  "$defs": {
+    "tone": {
+      "description": "How a thing is doing: the console's four tones.",
+      "enum": [
+        "ok",
+        "attention",
+        "broken",
+        "idle"
+      ]
+    },
+    "page_address": {
+      "description": "A page of this service the console can open.",
+      "type": "string",
+      "pattern": "^/v1/pages/[a-z]"
+    },
+    "form_address": {
+      "description": "A form of this service the console can open.",
+      "type": "string",
+      "pattern": "^/v1/forms/[a-z]"
+    },
+    "call": {
+      "description": "One AWS call of a plan.",
+      "type": "object",
+      "properties": {
+        "service": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "parameters": {
+          "description": "The AWS call's own parameters, as AWS names them.",
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service",
+        "operation",
+        "purpose",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "description": "A plan, as its plan file holds it. A new bucket's plan has no action and no before.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "created_by": {
+          "type": "string"
+        },
+        "bucket": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "account_id": {
+          "type": "string"
+        },
+        "request": {
+          "description": "What was asked for; its keys depend on the action.",
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "calls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/call"
+          }
+        },
+        "expected": {
+          "description": "The settings as they should read back; its keys depend on the action.",
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "action": {
+          "type": "string"
+        },
+        "before": {
+          "description": "The settings before the change; its keys depend on the action.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {}
+        },
+        "checksum": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "version",
+        "created_by",
+        "bucket",
+        "region",
+        "account_id",
+        "request",
+        "calls",
+        "expected",
+        "notes",
+        "checksum"
+      ],
+      "additionalProperties": false
+    },
+    "difference": {
+      "type": "object",
+      "properties": {
+        "setting": {
+          "type": "string"
+        },
+        "expected": {
+          "description": "The setting's value, as AWS gives it."
+        },
+        "found": {
+          "description": "The setting's value, as AWS gives it."
+        }
+      },
+      "required": [
+        "setting",
+        "expected",
+        "found"
+      ],
+      "additionalProperties": false
+    },
+    "apply_result": {
+      "description": "What an apply did and what it read back.",
+      "type": "object",
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "done",
+            "differs",
+            "refused",
+            "failed"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "calls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string"
+              },
+              "ok": {
+                "type": "boolean"
+              },
+              "error": {
+                "type": "string"
+              },
+              "skipped": {
+                "type": "boolean"
+              },
+              "job_id": {
+                "type": "string"
+              },
+              "support": {
+                "$ref": "#/$defs/support"
+              }
+            },
+            "required": [
+              "operation",
+              "ok"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "differences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/difference"
+          }
+        },
+        "plan_checksum": {
+          "type": "string"
+        },
+        "not_made": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "undo_file": {
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/support_details"
+        },
+        "support": {
+          "$ref": "#/$defs/support"
+        }
+      },
+      "required": [
+        "bucket",
+        "region",
+        "status",
+        "message",
+        "calls",
+        "differences",
+        "plan_checksum"
+      ],
+      "additionalProperties": false
+    },
+    "planned": {
+      "description": "A command that plans: status planned or nothing to do; with --apply, the apply's status and its result.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "planned",
+            "nothing to do",
+            "done",
+            "differs",
+            "refused",
+            "failed"
+          ]
+        },
+        "plan": {
+          "$ref": "#/$defs/plan"
+        },
+        "plan_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result": {
+          "$ref": "#/$defs/apply_result"
+        }
+      },
+      "required": [
+        "status",
+        "plan",
+        "plan_file"
+      ],
+      "additionalProperties": false
+    },
+    "plan_body": {
+      "description": "The POST /v1/plan body a button or form sends (openapi.json describes every field).",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "bucket": {
+          "type": "string"
+        },
+        "refusal": {
+          "const": "plain"
+        },
+        "account": {
+          "type": "string"
+        },
+        "savings_tip": {
+          "type": "string"
+        },
+        "on": {
+          "type": "boolean"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "description": "A button: it sends a plan body or opens a form, never both.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "plan": {
+          "$ref": "#/$defs/plan_body"
+        },
+        "form": {
+          "$ref": "#/$defs/form_address"
+        },
+        "ask_first": {
+          "type": "boolean"
+        },
+        "undo": {
+          "type": "string"
+        },
+        "confirm_name": {
+          "type": "string"
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "warn": {
+          "description": "It turns something off: the console draws it red.",
+          "const": true
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "ask_first"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "plan"
+          ]
+        },
+        {
+          "required": [
+            "form"
+          ]
+        }
+      ]
+    },
+    "button": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "open": {
+          "$ref": "#/$defs/page_address"
+        },
+        "action": {
+          "$ref": "#/$defs/action"
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "in_place": {
+          "description": "The answer is drawn in the page's place, not in a card.",
+          "const": true
+        },
+        "settings": {
+          "const": true,
+          "description": "The console opens this tool's own settings page; open is for a console that doesn't know this."
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "open"
+          ]
+        },
+        {
+          "required": [
+            "action"
+          ]
+        }
+      ]
+    },
+    "fact": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "details": {
+          "type": "string"
+        },
+        "copy": {
+          "type": "boolean"
+        },
+        "group": {
+          "type": "string"
+        },
+        "group_line": {
+          "type": "string"
+        },
+        "fold": {
+          "type": "boolean",
+          "description": "Closed at first: one row with the label and details; pressed, the value opens (console 0.3.0-11 and later)."
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "string"
+        },
+        "what": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "details": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "what"
+      ],
+      "additionalProperties": false
+    },
+    "link": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "open": {
+          "$ref": "#/$defs/page_address"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "new_window": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "string"
+        },
+        "in_place": {
+          "description": "The answer is drawn in the page's place, not in a card.",
+          "const": true
+        },
+        "settings": {
+          "const": true,
+          "description": "The console opens this tool's own settings page; open is for a console that doesn't know this."
+        }
+      },
+      "required": [
+        "key",
+        "label"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "open"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
+      ]
+    },
+    "filter": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "key",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "noun": {
+      "type": "object",
+      "properties": {
+        "one": {
+          "type": "string"
+        },
+        "many": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "one",
+        "many"
+      ],
+      "additionalProperties": false
+    },
+    "search": {
+      "type": "object",
+      "properties": {
+        "placeholder": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "placeholder"
+      ],
+      "additionalProperties": false
+    },
+    "segment": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "ink": {
+          "type": "string"
+        },
+        "display": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "lanes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "ink": {
+                "type": "string"
+              },
+              "spans": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    },
+                    "what": {
+                      "type": "string"
+                    },
+                    "tone": {
+                      "$ref": "#/$defs/tone"
+                    },
+                    "ink": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "spans"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "totals": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "lanes"
+      ],
+      "additionalProperties": false
+    },
+    "missing": {
+      "type": "object",
+      "properties": {
+        "line": {
+          "type": "string"
+        },
+        "settings": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "line"
+      ],
+      "additionalProperties": false
+    },
+    "needs_choice": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "what": {
+          "type": "string"
+        },
+        "suggested": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "what",
+        "suggested"
+      ],
+      "additionalProperties": false
+    },
+    "status_line": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "line": {
+          "type": "string"
+        },
+        "details": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "tone",
+        "line"
+      ],
+      "additionalProperties": false
+    },
+    "point": {
+      "description": "[time, number], null where nothing was measured.",
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string"
+        },
+        {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      ],
+      "items": false,
+      "minItems": 2
+    },
+    "panel_hero": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "hero"
+        },
+        "number": {
+          "description": "false: no big number, as the total stands elsewhere on the page. value is still sent, for an older console.",
+          "const": false
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "line": {
+          "type": "string"
+        },
+        "legend": {
+          "type": "string"
+        },
+        "range": {
+          "type": "string"
+        },
+        "ranges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "line": {
+                "type": "string"
+              },
+              "series": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "forecast": {
+                "type": "object",
+                "properties": {
+                  "points": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "end": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "points",
+                  "label",
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "line",
+              "series",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "over": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "segments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/segment"
+              }
+            },
+            "line": {
+              "type": "string"
+            },
+            "tone": {
+              "$ref": "#/$defs/tone"
+            },
+            "button": {
+              "$ref": "#/$defs/button"
+            }
+          },
+          "required": [
+            "over",
+            "title"
+          ],
+          "additionalProperties": false
+        },
+        "empty": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "line": {
+              "type": "string"
+            },
+            "button": {
+              "$ref": "#/$defs/button"
+            }
+          },
+          "required": [
+            "title",
+            "line"
+          ],
+          "additionalProperties": false
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "panel_stat": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "stat"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "of": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "button": {
+          "$ref": "#/$defs/button"
+        },
+        "open": {
+          "$ref": "#/$defs/page_address"
+        },
+        "change": {
+          "type": "object",
+          "properties": {
+            "direction": {
+              "enum": [
+                "up",
+                "down"
+              ]
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "direction",
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        "meter": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "of": {
+              "type": "number"
+            },
+            "tone": {
+              "$ref": "#/$defs/tone"
+            }
+          },
+          "required": [
+            "value",
+            "of"
+          ],
+          "additionalProperties": false
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "panel_tile": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "tile"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "of": {
+          "type": "string"
+        },
+        "corner": {
+          "type": "string"
+        },
+        "corner_tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "line": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "pop": {
+          "$ref": "#/$defs/popup"
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "label"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "line"
+          ]
+        },
+        {
+          "required": [
+            "missing"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "panel_note": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "note"
+        },
+        "key": {
+          "type": "string"
+        },
+        "over": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "button": {
+          "$ref": "#/$defs/button"
+        },
+        "details": {
+          "type": "string"
+        },
+        "card": {
+          "description": "In the middle of a card, for a page with nothing on it.",
+          "const": true
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "panel_budget": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "budget"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "spent": {
+          "type": "number"
+        },
+        "forecast": {
+          "type": "number"
+        },
+        "of": {
+          "type": "number"
+        },
+        "line": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "spent",
+        "of"
+      ],
+      "additionalProperties": false
+    },
+    "panel_split": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "split"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "line": {
+          "type": "string"
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "segments"
+      ],
+      "additionalProperties": false
+    },
+    "panel_figures": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "figures"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "corner": {
+          "type": "string"
+        },
+        "corner_tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "button": {
+          "$ref": "#/$defs/button"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "line": {
+                "type": "string"
+              },
+              "figure": {
+                "type": "string"
+              },
+              "tone": {
+                "$ref": "#/$defs/tone"
+              },
+              "missing": {
+                "type": "string"
+              },
+              "button": {
+                "$ref": "#/$defs/button"
+              },
+              "note": {
+                "description": "A short word where the button would be.",
+                "type": "string"
+              },
+              "go": {
+                "description": "The row's name leads to that tab, with these words in its address.",
+                "type": "object",
+                "properties": {
+                  "tab": {
+                    "type": "string"
+                  },
+                  "ask": {
+                    "type": "object",
+                    "properties": {
+                      "open": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "open"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "tab",
+                  "ask"
+                ],
+                "additionalProperties": false
+              },
+              "meter": {
+                "description": "A bar before the figure: this part of the whole.",
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "of": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "value",
+                  "of"
+                ],
+                "additionalProperties": false
+              },
+              "cells": {
+                "description": "With look columns: the row's words in each column. One left out is not known.",
+                "type": "object",
+                "properties": {
+                  "day": {
+                    "type": "string"
+                  },
+                  "size": {
+                    "type": "string"
+                  },
+                  "cost": {
+                    "type": "string"
+                  },
+                  "files": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        },
+        "empty": {
+          "type": "string"
+        },
+        "search": {
+          "description": "The tool's own search over these rows: the page is asked again with this word.",
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "placeholder": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "placeholder"
+          ],
+          "additionalProperties": false
+        },
+        "pager": {
+          "type": "object",
+          "properties": {
+            "page": {
+              "type": "integer"
+            },
+            "pages": {
+              "type": "integer"
+            },
+            "ask": {
+              "description": "The word that asks for another page of these rows.",
+              "type": "string"
+            },
+            "from": {
+              "type": "integer"
+            },
+            "to": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            },
+            "previous": {
+              "type": "boolean"
+            },
+            "next": {
+              "type": "boolean"
+            },
+            "previous_label": {
+              "type": "string"
+            },
+            "next_label": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "page",
+            "pages",
+            "ask",
+            "from",
+            "to",
+            "total",
+            "previous",
+            "next",
+            "previous_label",
+            "next_label"
+          ],
+          "additionalProperties": false
+        },
+        "look": {
+          "description": "columns: the rows as a small table.",
+          "const": "columns"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "mono": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "key",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "title"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "rows"
+          ]
+        },
+        {
+          "required": [
+            "missing"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "panel_ranked": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ranked"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "pick": {
+          "type": "string"
+        },
+        "switch": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "empty": {
+                "type": "string"
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "display": {
+                      "type": "string"
+                    },
+                    "open": {
+                      "$ref": "#/$defs/page_address"
+                    },
+                    "ink": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "value",
+                    "display"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "title",
+              "rows"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "switch"
+      ],
+      "additionalProperties": false
+    },
+    "panel_trend": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "trend"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "pill": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "line": {
+                "type": "string"
+              },
+              "series": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "key",
+              "title",
+              "line"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "paid": {
+          "type": "object",
+          "properties": {
+            "line": {
+              "type": "string"
+            },
+            "price": {
+              "type": "string"
+            },
+            "button": {
+              "$ref": "#/$defs/button"
+            }
+          },
+          "required": [
+            "line"
+          ],
+          "additionalProperties": false
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "panel_timeline": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "timeline"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "sub": {
+          "type": "string"
+        },
+        "lanes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "ink": {
+                "type": "string"
+              },
+              "spans": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    },
+                    "to": {
+                      "type": "string"
+                    },
+                    "what": {
+                      "type": "string"
+                    },
+                    "tone": {
+                      "$ref": "#/$defs/tone"
+                    },
+                    "ink": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "spans"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "totals": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "lanes"
+      ],
+      "additionalProperties": false
+    },
+    "panel_stacked": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "stacked"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        },
+        "empty": {
+          "type": "string"
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "ink": {
+                "type": "string"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "label",
+              "points"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "series"
+      ],
+      "additionalProperties": false
+    },
+    "panel_lanes": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "lanes"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "max": {
+          "type": "number"
+        },
+        "line": {
+          "type": "string"
+        },
+        "ticks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "number"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "at",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "zone": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "number"
+            },
+            "label": {
+              "type": "string"
+            },
+            "tone": {
+              "$ref": "#/$defs/tone"
+            }
+          },
+          "required": [
+            "from"
+          ],
+          "additionalProperties": false
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "display": {
+                "type": "string"
+              },
+              "size": {
+                "type": "number"
+              },
+              "ink": {
+                "type": "string"
+              },
+              "tone": {
+                "$ref": "#/$defs/tone"
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "max",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "panel_bars": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "bars"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "corner": {
+          "type": "string"
+        },
+        "button": {
+          "$ref": "#/$defs/button"
+        },
+        "switches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "pick": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "pick",
+              "items"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "when": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "readouts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "string"
+                    },
+                    "tone": {
+                      "$ref": "#/$defs/tone"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "ghost": {
+                      "type": "number"
+                    },
+                    "display": {
+                      "type": "string"
+                    },
+                    "parts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "ink": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "$ref": "#/$defs/tone"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "axis": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "legend": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "ink": {
+                      "type": "string"
+                    },
+                    "tone": {
+                      "$ref": "#/$defs/tone"
+                    },
+                    "ghost": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "line": {
+                "type": "string"
+              },
+              "empty": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "columns"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "views"
+      ],
+      "additionalProperties": false
+    },
+    "panel_segbars": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "segbars"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "tone": {
+                "$ref": "#/$defs/tone"
+              },
+              "open": {
+                "$ref": "#/$defs/page_address"
+              },
+              "segments": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/segment"
+                }
+              }
+            },
+            "required": [
+              "label",
+              "segments"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "panel_cards": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "cards"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        },
+        "empty": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "line": {
+                "type": "string"
+              },
+              "figures": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "string"
+                    },
+                    "tone": {
+                      "$ref": "#/$defs/tone"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "button": {
+                "$ref": "#/$defs/button"
+              }
+            },
+            "required": [
+              "title",
+              "figures"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "panel_events": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "events"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "corner": {
+          "type": "string"
+        },
+        "empty": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string"
+              },
+              "tone": {
+                "$ref": "#/$defs/tone"
+              },
+              "details": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "panel_kpis": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "kpis"
+        },
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "charts": {
+          "type": "string"
+        },
+        "charts_title": {
+          "type": "string"
+        },
+        "button": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "tone": {
+                "$ref": "#/$defs/tone"
+              },
+              "line": {
+                "type": "string"
+              },
+              "series": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "warn": {
+                "type": "number"
+              },
+              "metric": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        }
+      },
+      "required": [
+        "kind",
+        "key",
+        "title",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "panel": {
+      "description": "One panel of the Overview's board, by its kind.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/panel_hero"
+        },
+        {
+          "$ref": "#/$defs/panel_stat"
+        },
+        {
+          "$ref": "#/$defs/panel_tile"
+        },
+        {
+          "$ref": "#/$defs/panel_note"
+        },
+        {
+          "$ref": "#/$defs/panel_budget"
+        },
+        {
+          "$ref": "#/$defs/panel_split"
+        },
+        {
+          "$ref": "#/$defs/panel_figures"
+        },
+        {
+          "$ref": "#/$defs/panel_ranked"
+        },
+        {
+          "$ref": "#/$defs/panel_trend"
+        },
+        {
+          "$ref": "#/$defs/panel_timeline"
+        },
+        {
+          "$ref": "#/$defs/panel_stacked"
+        },
+        {
+          "$ref": "#/$defs/panel_lanes"
+        },
+        {
+          "$ref": "#/$defs/panel_bars"
+        },
+        {
+          "$ref": "#/$defs/panel_segbars"
+        },
+        {
+          "$ref": "#/$defs/panel_cards"
+        },
+        {
+          "$ref": "#/$defs/panel_events"
+        },
+        {
+          "$ref": "#/$defs/panel_kpis"
+        }
+      ]
+    },
+    "board_row": {
+      "type": "object",
+      "properties": {
+        "panels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/panel"
+          }
+        },
+        "widths": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "under": {
+          "description": "The row stands under the list.",
+          "const": true
+        }
+      },
+      "required": [
+        "panels"
+      ],
+      "additionalProperties": false
+    },
+    "popup": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/$defs/tone"
+        },
+        "aside": {
+          "$ref": "#/$defs/panel"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/board_row"
+          }
+        }
+      },
+      "required": [
+        "title",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "head": {
+      "type": "object",
+      "properties": {
+        "needs": {
+          "type": "integer"
+        },
+        "fresh": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "tone": {
+              "$ref": "#/$defs/tone"
+            },
+            "details": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "text",
+            "tone"
+          ],
+          "additionalProperties": false
+        },
+        "check": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "tone": {
+              "$ref": "#/$defs/tone"
+            },
+            "details": {
+              "type": "string"
+            },
+            "action": {
+              "$ref": "#/$defs/action"
+            }
+          },
+          "required": [
+            "text",
+            "tone"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "needs",
+        "fresh"
+      ],
+      "additionalProperties": false
+    },
+    "rich": {
+      "description": "A row in the needs-you look: small figures, and which of its facets to show.",
+      "type": "object",
+      "properties": {
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "facets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "figures"
+      ],
+      "additionalProperties": false
+    },
+    "support": {
+      "description": "For a support case: the request ID, extended request ID (S3's x-amz-id-2, when AWS gave one) and time (UTC) of the AWS answer behind a refusal. Only when there was one.",
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string"
+        },
+        "extended_request_id": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "at"
+      ],
+      "additionalProperties": false
+    },
+    "support_details": {
+      "description": "The support fields in words, shown under the message: never part of it.",
+      "type": "string"
+    },
+    "aws_steps": {
+      "description": "Steps on AWS's own pages. A console that does not know them draws the page's facts, which say the same.",
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "account": {
+          "description": "The account Tidewater manages.",
+          "const": "managed"
+        },
+        "number": {
+          "description": "Its number, for an admin only.",
+          "type": "string",
+          "pattern": "^[0-9]{12}$"
+        },
+        "line": {
+          "type": "string"
+        },
+        "account_line": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "line": {
+                "description": "Words between backticks are code.",
+                "type": "string"
+              },
+              "copy": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "button": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string",
+                    "pattern": "^https://"
+                  },
+                  "direct": {
+                    "description": "Always the plain address: only the root user can open the page.",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "label",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "check": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "open": {
+                    "$ref": "#/$defs/page_address"
+                  },
+                  "said": {
+                    "description": "What the last look found.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label",
+                  "open"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "undo": {
+          "type": "string"
+        },
+        "task": {
+          "type": "string"
+        },
+        "prompt": {
+          "description": "The whole prompt for an AI assistant: a fixed text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "account",
+        "line",
+        "steps",
+        "task",
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "aws_steps_page": {
+      "type": "object",
+      "properties": {
+        "contract": {
+          "const": "v1"
+        },
+        "kind": {
+          "const": "detail"
+        },
+        "title": {
+          "type": "string"
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fact"
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/action"
+          }
+        },
+        "details": {
+          "type": "string"
+        },
+        "aws_steps": {
+          "$ref": "#/$defs/aws_steps"
+        },
+        "example": {
+          "description": "There in sample mode only.",
+          "const": true
+        }
+      },
+      "required": [
+        "contract",
+        "kind",
+        "title",
+        "facts",
+        "history",
+        "actions",
+        "details"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "tw-s3 schedule --json",
+  "description": "The nightly check's timer files, by file name.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "enum": [
+        "systemd",
+        "cron"
+      ]
+    },
+    "at": {
+      "type": "string"
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "written": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "install": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "kind",
+    "at",
+    "files",
+    "written",
+    "install"
+  ],
+  "additionalProperties": false
+}

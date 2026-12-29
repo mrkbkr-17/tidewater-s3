@@ -1,0 +1,51 @@
+# tw-s3 network --json
+(document): object
+.bucket?: text
+.in_policy?: true/false
+.plan?: object
+.plan.account_id: text
+.plan.action: text
+.plan.before: object
+.plan.before.policy: object
+.plan.before.policy.Statement: list
+.plan.before.policy.Version: text
+.plan.before.tags: object
+.plan.before.tags.*: text
+.plan.bucket: text
+.plan.calls: list
+.plan.calls[]: object
+.plan.calls[].operation: text
+.plan.calls[].parameters: object
+.plan.calls[].purpose: text
+.plan.calls[].service: text
+.plan.checksum: text
+.plan.created_by: text
+.plan.expected: object
+.plan.expected.policy: object
+.plan.expected.policy.Statement: list
+.plan.expected.policy.Version: text
+.plan.expected.tags: object
+.plan.expected.tags.*: text
+.plan.kind: text
+.plan.notes: list
+.plan.notes[]: text
+.plan.region: text
+.plan.request: object
+.plan.request.choice: text
+.plan.request.ids: list
+.plan.request.ids[]: text
+.plan.request.kind: text
+.plan.version: whole number
+.plan_file?: null
+.region?: text
+.rule?: null or object
+.rule.ids: list
+.rule.ids[]: text
+.rule.kind: text
+.status?: text
+.words?: text
+
+# allowed by the schema file, not in these outputs
+.plan.calls[].region
+.result
+.rule.changed_by_hand

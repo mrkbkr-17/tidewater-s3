@@ -1,0 +1,11 @@
+# tw-s3 put --json
+(document): object
+.bucket: text
+.bytes: whole number
+.checked: text
+.example: true/false
+.key: text
+.parts: whole number
+.resumed_parts: whole number
+.sha256: text
+.version_id: text

@@ -1,0 +1,45 @@
+# tw-s3 inventory --json
+(document): object
+.plan: object
+.plan.account_id: text
+.plan.action: text
+.plan.before: object
+.plan.before.inventory: list
+.plan.before.tags: object
+.plan.before.tags.*: text
+.plan.bucket: text
+.plan.calls: list
+.plan.calls[]: object
+.plan.calls[].operation: text
+.plan.calls[].parameters: object
+.plan.calls[].purpose: text
+.plan.calls[].service: text
+.plan.checksum: text
+.plan.created_by: text
+.plan.expected: object
+.plan.expected.inventory: null or object
+.plan.expected.inventory.account: text
+.plan.expected.inventory.bucket: text
+.plan.expected.inventory.enabled: true/false
+.plan.expected.inventory.encryption: list
+.plan.expected.inventory.fields: list
+.plan.expected.inventory.folder: text
+.plan.expected.inventory.format: text
+.plan.expected.inventory.frequency: text
+.plan.expected.inventory.id: text
+.plan.expected.inventory.prefix: text
+.plan.expected.inventory.versions: text
+.plan.kind: text
+.plan.notes: list
+.plan.notes[]: text
+.plan.region: text
+.plan.request: object
+.plan.request.frequency: text
+.plan.request.versions: text
+.plan.version: whole number
+.plan_file: null
+.status: text
+
+# allowed by the schema file, not in these outputs
+.plan.calls[].region
+.result

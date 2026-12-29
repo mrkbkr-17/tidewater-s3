@@ -1,0 +1,148 @@
+# tw-s3 settings --json
+(document): object
+.access_log_buckets?: object
+.access_log_buckets.*: text
+.access_log_reads?: true/false
+.access_point_pattern?: text
+.account_id?: text
+.account_regional_names?: true/false
+.aws_console_domain?: text
+.backup?: null or text
+.backup_cents_per_gb_month?: whole number
+.backup_role_arn?: text
+.backup_role_name?: text
+.backup_vault?: text
+.check_time?: text
+.console_start?: list
+.console_start[]: text
+.console_url?: text
+.cors_any_origin?: true/false
+.cors_max_age_seconds?: whole number
+.cost_tags?: list
+.cost_tags[]: text
+.default_environment?: text
+.default_retention?: text
+.default_sensitivity?: text
+.default_storage?: text
+.directory_refresh_hours?: whole number
+.endpoint_url?: text
+.environments?: list
+.environments[]: text
+.event_accounts?: list
+.exposure_weights?: object
+.exposure_weights.*: whole number
+.express_cents_per_hundred_gb?: whole number
+.extra_tags?: object
+.forgotten_after_days?: whole number
+.grant_accounts?: list
+.grant_accounts[]: text
+.group_grants?: true/false
+.group_roles?: object
+.group_roles.*: text
+.home_lead?: true/false
+.identity_center_region?: text
+.identity_store_id?: text
+.inventory_prefix?: text
+.kms_alias?: text
+.kms_everywhere?: true/false
+.kms_keys?: object
+.kms_keys.*: text
+.kms_sensitivities?: list
+.kms_sensitivities[]: text
+.layouts?: object
+.layouts.*: list
+.layouts.*[]: text
+.log_bucket_pattern?: text
+.log_retention_days?: whole number
+.managed_by?: text
+.max_retention_days?: whole number
+.menu_label?: text
+.min_retention_days?: whole number
+.monthly_budget_dollars?: whole number
+.name_pattern?: text
+.naming_file?: text
+.network_default?: object
+.never_delete?: true/false
+.old_version_days?: whole number
+.org_accounts?: object
+.org_accounts.*: text
+.org_accounts_from?: text
+.org_refresh_hours?: whole number
+.org_role_arn?: text
+.org_role_name?: text
+.org_trusted?: list
+.owner_directory?: text
+.owner_groups?: object
+.owner_groups.*: text
+.owner_people?: object
+.owner_people.*: text
+.owners_from_buckets?: true/false
+.plugin_id?: text
+.regions?: list
+.regions[]: text
+.replication_accounts?: list
+.replication_accounts[]: text
+.replication_role_arn?: text
+.replication_role_name?: text
+.replication_transfer_cents_per_gb?: whole number
+.request_metrics_cents_per_month?: whole number
+.request_metrics_offer?: true/false
+.required_tags?: list
+.required_tags[]: text
+.reserved_names?: list
+.retention_presets?: object
+.retention_presets.*: whole number
+.retired?: list
+.retired[]: object
+.retired[].line: whole number
+.retired[].setting: text
+.retired[].why: text
+.role_arn?: text
+.role_name?: text
+.role_trusted?: list
+.runner_user_name?: text
+.sample?: true/false
+.scan_buckets?: list
+.scan_cents_per_gb?: whole number
+.scan_deny_threats?: true/false
+.sensitivities?: list
+.sensitivities[]: text
+.serve_host?: text
+.serve_port?: whole number
+.serve_url?: text
+.settings_file?: text
+.share_link_max_hours?: whole number
+.size_limit_gb?: whole number
+.size_limits?: object
+.size_limits.*: whole number
+.size_warn_percent?: whole number
+.stale_check_hours?: whole number
+.state_dir?: text
+.stats_refresh_hours?: whole number
+.status?: text
+.storage_lens_prefix?: text
+.storage_lens_report?: true/false
+.tables_cents_per_hundred_gb_month?: whole number
+.tables_noncurrent_days?: whole number
+.tables_storage_class?: text
+.tables_unreferenced_days?: whole number
+.tag_rules_file?: text
+.tag_suggestions?: list
+.tiering_archive_days?: whole number
+.tiering_deep_days?: whole number
+.tip_growth_percent?: whole number
+.tip_min_saving_cents?: whole number
+.token_file?: text
+.transition_presets?: object
+.transition_presets.*: text
+.unfinished_upload_days?: whole number
+
+# allowed by the schema file, not in these outputs
+.event_accounts[]
+.extra_tags.*
+.network_default.*
+.org_trusted[]
+.reserved_names[]
+.role_trusted[]
+.scan_buckets[]
+.tag_suggestions[]

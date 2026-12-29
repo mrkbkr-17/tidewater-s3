@@ -1,0 +1,55 @@
+# tw-s3 old-versions --json
+(document): object
+.bucket: text
+.by_age: list
+.by_age[]: object
+.by_age[].bytes: whole number
+.by_age[].count: whole number
+.by_age[].from_days: whole number
+.by_age[].monthly_cost: number
+.by_age[].to_days: null or whole number
+.bytes: whole number
+.count: whole number
+.cut: true/false
+.delete_marker_count: whole number
+.example: true/false
+.file: null or text
+.file_count: whole number
+.monthly_cost: number
+.more: true/false
+.old_versions: list
+.old_versions[]: object
+.old_versions[].bytes: whole number
+.old_versions[].days: whole number
+.old_versions[].key: text
+.old_versions[].monthly_cost: number
+.old_versions[].replaced_at: text
+.old_versions[].storage_class: text
+.old_versions[].version_id: text
+.prefix: text
+.region: text
+.rules_now: list
+.rules_now[]: text
+.trim: object
+.trim.command: text
+.trim.days: whole number
+.trim.early_delete_cost: number
+.trim.in_30_days: object
+.trim.in_30_days.bytes: whole number
+.trim.in_30_days.count: whole number
+.trim.in_30_days.monthly_cost: number
+.trim.in_30_days_now: object
+.trim.in_30_days_now.bytes: whole number
+.trim.in_30_days_now.count: whole number
+.trim.in_30_days_now.monthly_cost: number
+.trim.lifecycle_rule: object
+.trim.lifecycle_rule.*: object or text
+.trim.lifecycle_rule.*.ExpiredObjectDeleteMarker?: true/false
+.trim.lifecycle_rule.*.NoncurrentDays?: whole number
+.trim.lifecycle_rule.*.Prefix?: text
+.trim.next_run: object
+.trim.next_run.bytes: whole number
+.trim.next_run.count: whole number
+.trim.next_run.monthly_cost: number
+.trim.trims_more: true/false
+.versioning: text

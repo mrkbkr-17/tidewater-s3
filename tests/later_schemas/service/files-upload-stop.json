@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POST /v1/files/upload/stop",
+  "description": "An upload stopped and its pieces cleared at S3.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "const": "stopped"
+    },
+    "bucket": {
+      "type": "string"
+    },
+    "key": {
+      "type": "string"
+    },
+    "cleared": {
+      "type": "boolean"
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "bucket",
+    "key",
+    "cleared",
+    "message"
+  ],
+  "additionalProperties": false
+}

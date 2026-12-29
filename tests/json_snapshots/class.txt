@@ -1,0 +1,18 @@
+# tw-s3 class --json
+(document): object
+.bucket: text
+.bytes: whole number
+.early_delete_cost: number
+.example: true/false
+.from_class: text
+.from_version: text
+.key: text
+.minimum_days: whole number
+.notes: list
+.notes[]: text
+.parts: whole number
+.region: text
+.status: text
+.to_class: text
+.undo: text
+.version_id: null or text

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /v1/pages/broke",
+  "description": "What broke in S3 in the last 7 days, for the console's Weekly summary. From what is kept; AWS is not asked.",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "broke"
+    },
+    "title": {
+      "type": "string"
+    },
+    "days": {
+      "const": 7
+    },
+    "by": {
+      "const": "time"
+    },
+    "looks_for": {
+      "description": "All that S3 looks for here. No items means none of these, not that nothing at all broke.",
+      "type": "array",
+      "items": {
+        "enum": [
+          "sign-in",
+          "key",
+          "copies"
+        ]
+      }
+    },
+    "first": {
+      "description": "From when on all of it is known. null: not known.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last": {
+      "type": "string"
+    },
+    "read_at": {
+      "description": "The last check that ran, in UTC. null: none yet.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unread": {
+      "description": "Sentences on what may be missing.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "items": {
+      "description": "Still broken first, then the newest: what broke or worked again in the 7 days, and what broke earlier and is still broken.",
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "description": "sign-in: AWS refuses the tool's sign-in. key: S3 cannot use a bucket's encryption key. copies: something stops S3 from copying a bucket's files.",
+            "enum": [
+              "sign-in",
+              "key",
+              "copies"
+            ]
+          },
+          "thing": {
+            "description": "The bucket, or AWS sign-in.",
+            "type": "string"
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "what": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "start": {
+            "description": "In UTC.",
+            "type": "string"
+          },
+          "start_or_before": {
+            "description": "That is when it was first seen: say or before.",
+            "type": "boolean"
+          },
+          "end": {
+            "description": "When it was seen to work again, in UTC. null: not known to work again.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "end_or_before": {
+            "type": "boolean"
+          },
+          "page": {
+            "description": "The page of this tool that shows it.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "thing",
+          "region",
+          "what",
+          "why",
+          "start",
+          "start_or_before",
+          "end",
+          "end_or_before",
+          "page"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sample": {
+      "const": true
+    },
+    "example": {
+      "const": true
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "title",
+    "days",
+    "by",
+    "looks_for",
+    "first",
+    "last",
+    "read_at",
+    "unread",
+    "items"
+  ],
+  "additionalProperties": false
+}

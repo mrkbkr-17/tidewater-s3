@@ -1,0 +1,36 @@
+# Disabled until explicitly enabled. Publish only versions matching the tag.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  release:
+    if: ${{ vars.RELEASE_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: s3
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - working-directory: s3
+        run: |
+          version=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          test "v$version" = "$GITHUB_REF_NAME"
+          scripts/check.sh
+      - working-directory: s3
+        run: |
+          uv build --no-sources
+          # The toolkit must already be on the index for both uv and pipx.
+          uv tool install dist/*.whl
+          "$(uv tool dir --bin)/tw-s3" --version
+      - working-directory: s3
+        run: uv publish --trusted-publishing always

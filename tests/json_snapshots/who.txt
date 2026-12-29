@@ -1,0 +1,82 @@
+# tw-s3 who --json
+(document): object
+.account_off: list
+.analyzers: list
+.analyzers[]: text
+.bucket: text
+.entries: list
+.entries[]: object
+.entries[].access: text
+.entries[].condition: text
+.entries[].effect: text
+.entries[].finding?: text
+.entries[].level?: text
+.entries[].note?: text
+.entries[].principal?: text
+.entries[].public: true/false
+.entries[].sid?: text
+.entries[].source: text
+.entries[].via?: text
+.entries[].where: text
+.entries[].who: text
+.identities: object
+.identities.access_points: list
+.identities.cannot_open: null
+.identities.complete: true/false
+.identities.days_old: null
+.identities.failed_at: null
+.identities.key_rules: null
+.identities.looked: whole number
+.identities.read_at: text
+.identities.rows: list
+.identities.rows[]: object
+.identities.rows[].answers: object
+.identities.rows[].arn: text
+.identities.rows[].key_stops: true/false
+.identities.rows[].kind: text
+.identities.rows[].level: null
+.identities.rows[].level_if: text
+.identities.rows[].limited: text
+.identities.rows[].limited_if: text
+.identities.rows[].name: text
+.identities.rows[].needs_network: true/false
+.identities.rows[].only_folder: text
+.identities.rows[].policy: null
+.identities.rows[].reason: text
+.identities.rows[].status: text
+.identities.rows[].why_unsure: text
+.identities.second_check: text
+.identities.seconds: null
+.identities.state: text
+.identities.totals: object
+.identities.totals.admin: whole number
+.identities.totals.can_open: whole number
+.identities.totals.can_read: whole number
+.identities.totals.can_write: whole number
+.identities.totals.not_sure: whole number
+.identities.version: whole number
+.managed: true/false
+.notes: list
+.notes[]: text
+.object_ownership: null or text
+.policy_bytes: whole number
+.public: text
+.public_off: list
+.public_off[]: text
+.region: text
+
+# allowed by the schema file, not in these outputs
+.account_off[]
+.identities.access_points[]
+.identities.key_rules.other_account
+.identities.key_rules.rules_known
+.identities.rows[].answers.to_add
+.identities.rows[].answers.to_change_settings
+.identities.rows[].answers.to_delete
+.identities.rows[].answers.to_list
+.identities.rows[].answers.to_read
+.identities.rows[].people_count
+.identities.rows[].role
+.identities.rows[].sign_in
+.identities.rows[].source
+.identities.rows[].used_by
